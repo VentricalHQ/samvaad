@@ -57,3 +57,38 @@ def test_an_empty_transcript_is_written_as_empty_text_not_dropped(tmp_path):
     write_wav(tmp_path / "a.wav")
     rows = asyncio.run(sr.run([{"id": "t1", "wav": str(tmp_path / "a.wav")}], SimpleNamespace(sarvam_api_key="unused"), client=FakeClient("")))
     assert rows[0]["text"] == ""  # the scoreboard counts it as a miss: a skipped turn would be an error there
+
+
+def test_a_run_over_the_cap_is_refused_before_any_request(tmp_path):
+    import pytest
+
+    write_wav(tmp_path / "a.wav", seconds=60.0, rate=8000)  # one minute: about Rs 0.59
+    client = FakeClient()
+    rows = [{"id": "t1", "wav": str(tmp_path / "a.wav")}]
+    with pytest.raises(sr.OverBudget, match="nothing was sent"):
+        asyncio.run(sr.run(rows, SimpleNamespace(sarvam_api_key="unused"), client=client, max_inr=0.5))
+    assert client.speech_to_text.calls == []
+    assert len(asyncio.run(sr.run(rows, SimpleNamespace(sarvam_api_key="unused"), client=client, max_inr=1.0))) == 1
+
+
+def test_the_estimate_counts_minutes_of_audio_at_the_rate():
+    minutes, inr = sr.estimate([b"\0\0" * 16000 * 30] * 2)  # two 30-second turns
+    assert minutes == 1.0 and round(inr, 2) == 0.59
+
+
+def test_dry_run_needs_no_key_and_sends_nothing(tmp_path, capsys):
+    write_wav(tmp_path / "a.wav", seconds=30.0)
+    m = tmp_path / "m.jsonl"
+    m.write_text('{"id": "t1", "wav": "%s"}\n' % (tmp_path / "a.wav"))
+    assert sr.main(["--manifest", str(m), "--dry-run"]) == 0
+    assert "nothing sent" in capsys.readouterr().out
+
+
+def test_a_real_run_without_a_cap_is_refused(tmp_path):
+    import pytest
+
+    write_wav(tmp_path / "a.wav")
+    m = tmp_path / "m.jsonl"
+    m.write_text('{"id": "t1", "wav": "%s"}\n' % (tmp_path / "a.wav"))
+    with pytest.raises(SystemExit, match="--max-inr is required"):
+        sr.main(["--manifest", str(m), "--out", str(tmp_path / "o.jsonl")])
