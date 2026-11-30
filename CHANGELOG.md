@@ -9,6 +9,7 @@ All notable changes to Samvaad are recorded here. The format follows [Keep a Cha
 - Repository health files: `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS`, issue and pull request templates.
 - Automation: Dependabot configuration, a CI workflow (Python tests, console tests and build, Docker build) and a CodeQL workflow.
 - Phase 0 scoreboard: `python -m voice_agent.evals.scoreboard` scores each listener on the same fixed turns for error rate (WER, CER, entity accuracy), latency against a draft budget, and independence. See `docs/scoreboard.md`.
+- `python -m voice_agent.evals.sarvam_runner` writes the scoreboard's results file for the current Sarvam listener (tested against a fake client).
 - `docs/roadmap.md`.
 
 ### Changed

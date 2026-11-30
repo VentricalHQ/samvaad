@@ -42,7 +42,7 @@ Digit kinds (`phone`, `pincode`, `amount`, `number`) are matched on the digits o
 {"id": "t1", "engine": "suno", "text": "...", "ms": 320, "first_partial_ms": 410}
 ```
 
-`ms` is the listener's time for the turn. `first_partial_ms` is optional and needs a streaming run. Suno and Whisper results come from `scripts/suno_transcribe.py --engine indic|whisper` on a manifest of the same turns. A runner that writes the same format for the current third-party listener is not built yet.
+`ms` is the listener's time for the turn. `first_partial_ms` is optional and needs a streaming run. Suno and Whisper results come from `scripts/suno_transcribe.py --engine indic|whisper` on a manifest of the same turns. The current third-party listener (Sarvam) comes from `python -m voice_agent.evals.sarvam_runner --manifest turns.jsonl --out sarvam.jsonl`, which reads the same manifest and sends each turn through the call the agent itself makes. It needs `SARVAM_API_KEY`, sends the audio to Sarvam and costs Sarvam's rate, so use it only on audio you may send there. Its `ms` is one request's time, network included, so it is **not comparable** with the streaming listener's time to final, and it has no first-partial number (the column shows n/a). It is tested against a fake client and has **not yet been run against the real API**.
 
 ## The test set
 
@@ -66,5 +66,5 @@ No real results are committed yet. The first run on the real test set will go he
 ## What is left for the Phase 0 gate
 
 - Build the real test set locally and run Suno, Whisper and the current third-party listener over it.
-- A runner that writes the results format for the third-party listener.
+- Run the Sarvam runner once on the real set (it is only tested against a fake client), and decide how to compare its latency fairly: a streaming run would give it a real first-partial number.
 - Confirm or change the latency budget, then commit the first results table.
