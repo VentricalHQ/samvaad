@@ -27,7 +27,7 @@ export type BundleComponent = { family: string; family_name?: string | null; ver
 
 export type ModelSummary = {
   origin?: string | null; // trained | backfilled (was `status` on older servers)
-  display?: string | null; // "Samvaad Intent 2.0.0 · stable · current"
+  display?: string | null; // "Samvaad Samjho 2.0.0 · stable · current"
   family_name?: string | null;
   components?: BundleComponent[] | null; // a bundle's intent and chooser
   changelog?: Changelog | null;

@@ -55,8 +55,8 @@ Samvaad is released as one bundle with one version, even though it has three par
 | Part of the 2.4.0 bundle | What it does | Version |
 |---|---|---|
 | **Samvaad Likho** (writer) | Writes the words of a reply within the controller's decision; a LoRA fine-tune of Qwen3-1.7B, behind a per-call toggle | `0.4.0` |
-| **Reply chooser** | Picks the best approved line among the candidates the controller offers | `1.1.0` |
-| **Intent model** | Reads what the customer meant, in the controller's own vocabulary (answer, objection, callback, do-not-call, and so on) | `2.3.0` |
+| **Samvaad Chuno** (chooses) | Picks the best approved line among the candidates the controller offers | `1.1.0` |
+| **Samvaad Samjho** (understands) | Reads what the customer meant, in the controller's own vocabulary (answer, objection, callback, do-not-call, and so on) | `2.3.0` |
 
 ### Voice components
 
@@ -67,12 +67,12 @@ Samvaad is released as one bundle with one version, even though it has three par
 
 ### Everything else in the repo
 
-Scripts, the engine and the console are versioned on their own, because a script can change without the engine changing.
+The engine and the console carry the release version. Scripts are versioned on their own, because a script can change without the engine changing.
 
 | Component | What it is | Version | Where |
 |---|---|---|---|
-| **Agent engine** | Call controller, parsers, speech and NLU layers, FastAPI server | `0.1.0` | [`src/voice_agent/`](src/voice_agent) |
-| **Operator console** | React + Vite web app to run calls, edit scripts, review and correct | `0.1.0` | [`console/`](console) |
+| **Agent engine** | Call controller, parsers, speech and NLU layers, FastAPI server | `2.4.0` | [`src/voice_agent/`](src/voice_agent) |
+| **Operator console** | React + Vite web app to run calls, edit scripts, review and correct | `2.4.0` | [`console/`](console) |
 | **Script: SOP family** | Approved lines, questions and objection answers that follow the sales SOP gate order | `12.2.1` | [`content/v9/`](content/v9) |
 | **Script: own family** | The shorter, conversation-first script from top-performing calls; still captures every SOP field | `10.6.1` | [`content/v10_own/`](content/v10_own) |
 | **Earlier scripts** | Kept so past calls can be replayed against the script they used | `1.0.1` to `8.0.0` | [`content/`](content) `v1/` to `v8/` |

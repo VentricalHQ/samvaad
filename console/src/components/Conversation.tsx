@@ -33,7 +33,7 @@ function Avatar({ letter }: { letter: string }) {
 // Samvaad's judgement under a bot line: "agrees", or what it would have said instead. Grey when it is only guessing; the top three on hover.
 function JudgementChip({ j }: { j: Judgement }) {
   const c = j.chooser, top = c.ranked[0];
-  const tip = [`${c.chooser_version ? `Samvaad Chooser ${c.chooser_version}: ` : "Samvaad: "}${c.agree ? "agrees with the bot" : "would have said something else"}${c.guess ? " (only guessing: little to go on)" : ""}`,
+  const tip = [`${c.chooser_version ? `Samvaad Chuno ${c.chooser_version}: ` : "Samvaad: "}${c.agree ? "agrees with the bot" : "would have said something else"}${c.guess ? " (only guessing: little to go on)" : ""}`,
     `The bot said: ${lineName(c.controller_pick)}`, "Samvaad's top three:", ...c.ranked.map((r, i) => `${i + 1}. ${lineName(r.id)} ${r.score.toFixed(2)}`)].join("\n");
   const tone = c.guess ? "bg-surface-2 text-subtle" : c.agree ? "bg-success-bg text-success-fg" : "bg-warning-bg text-warning-fg";
   return (
