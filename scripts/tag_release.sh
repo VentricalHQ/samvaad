@@ -11,8 +11,6 @@ tags=(
   "suno-v0.2.0|Samvaad Suno 0.2.0 (experimental)"
   "engine-v2.4.0|Agent engine 2.4.0"
   "console-v2.4.0|Operator console 2.4.0"
-  "script-sop-v12.2.1|Script, SOP family 12.2.1"
-  "script-own-v10.6.1|Script, own family 10.6.1"
 )
 for entry in "${tags[@]}"; do
   git tag -a "${entry%%|*}" -m "${entry#*|}" "$commit"
