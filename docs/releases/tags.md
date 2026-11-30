@@ -15,3 +15,5 @@ The bundle tag is `v2.4.0`. Component tags use `<component>-v<version>` and poin
 | `script-own-v10.6.1` | Script: own family (`content/v10_own/`) |
 
 Create them on the release commit with `scripts/tag_release.sh`, then push with `git push origin --tags`.
+
+Scripts under `content/` are not tagged. They carry their own `script_version` and changelog in the repo.
