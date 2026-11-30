@@ -1250,8 +1250,11 @@ class CallSession:
         self._cancel_silence()
         self._cancel_speech_timer()
         self._cancel_bc()
-        for task in list(self._spec_tasks):
+        spec = list(self._spec_tasks)
+        for task in spec:
             task.cancel()
+        if spec:
+            await asyncio.gather(*spec, return_exceptions=True)  # cancelled, so this returns at once; none outlives the call
         if self._hold_task is not None:
             self._hold_task.cancel()
         self.player.stop()
