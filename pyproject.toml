@@ -36,6 +36,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 testpaths = ["tests"]
-pythonpath = ["tests"]
+pythonpath = [".", "tests"]
 addopts = "-m 'not live'"
 markers = ["live: hits real Sarvam services (deselect with -m 'not live')"]
