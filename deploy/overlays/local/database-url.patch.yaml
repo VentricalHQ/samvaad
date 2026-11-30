@@ -1,0 +1,18 @@
+# APPLIED. Gives the voice-agent pod DATABASE_URL (the in-cluster postgres Service) so the script store keeps its versions in
+# Postgres and the console's Script page can edit. Without it the store serves the packaged yaml read-only.
+#
+# To enable (after the Postgres is up: deploy/local/postgres-up.sh creates the Secret voice-agent-postgres), add this file to the patches of
+# deploy/overlays/local/kustomization.yaml:
+#     - path: database-url.patch.yaml
+#       target: {kind: Deployment, name: voice-agent}
+# then `kubectl apply -k deploy/overlays/local` and restart the pod. The first start creates the script_versions table (migration 005,
+# idempotent) and seeds 1.0.0 from the packaged yaml as the live version. $(POSTGRES_PASSWORD) is expanded by Kubernetes from the env entry
+# above it; the password is hex, so it needs no URL escaping.
+- op: add
+  path: /spec/template/spec/containers/0/env
+  value:
+    - name: POSTGRES_PASSWORD
+      valueFrom:
+        secretKeyRef: {name: voice-agent-postgres, key: POSTGRES_PASSWORD}
+    - name: DATABASE_URL
+      value: postgresql://voice_agent:$(POSTGRES_PASSWORD)@postgres:5432/voice_agent

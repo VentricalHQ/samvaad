@@ -1,0 +1,8 @@
+# Ashwin's real call: "अरे माँ कसम" made the bot say only "जैसा मैंने बताया,". An exclamation is filler: the question is asked again.
+name: Ashwin
+lines: [haan, haan, haan, haan, "अरे माँ कसम", "3000", mere naam par, lanter 400 sqft, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000}
+  bot_lines_absent: [faq_again_prefix, question_noted]

@@ -1,0 +1,9 @@
+# The meter is in the father's name: only the house is asked about (not the meter again), after the required items.
+name: Ashwin
+lines: [haan, haan, haan, haan, "3000", papa ke naam pe hai, lanter, 400 sqft, independent house, "411038", haan, doosra, nahi]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {meter_status: family, name_match: self, slot: 2}
+  bot_lines: [ask_house_name]
+  bot_lines_absent: [ask_name_match]

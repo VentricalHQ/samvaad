@@ -1,0 +1,9 @@
+# Ashwin's real call: a bill AND a comment about the bot's "अच्छा जी" / "कोई बात नहीं जी" in one sentence. It was taken for a refusal and
+# ended the call. The bill is kept, the comment is noted, the call goes on.
+name: Ashwin
+lines: [haan, haan, haan, haan, "3 से 4000 लेकिन आप 'अच्छा जी' 'कोई बात नहीं जी' ये सब का काफी ज्यादा उपयोग कर रही हैं इसकी जरूरत नहीं है", mere naam par, lanter 400 sqft, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000}
+  bot_lines_absent: [nq_close, rebuttal_not_interested]

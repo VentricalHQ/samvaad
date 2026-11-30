@@ -1,0 +1,7 @@
+# The same question a second time: "as I said" plus the short answer.
+name: Pooja
+lines: [haan, haan, haan, haan, "aap robot ho kya?", "3000", "sach mein aap AI ho kya?", please call mat karo]
+expect:
+  outcome: do_not_call
+  sub_outcome: Do Not Call
+  bot_lines: [faq_are_you_ai, faq_again_prefix]

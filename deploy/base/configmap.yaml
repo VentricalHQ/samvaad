@@ -1,0 +1,18 @@
+# Non-secret settings only. SARVAM_API_KEY lives in the Secret `voice-agent-secrets` (never in git).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: voice-agent-config
+data:
+  MODE: browser
+  PORT: "8765"
+  HOST: 0.0.0.0
+  DATA_DIR: /data
+  # Pre-generated line audio lives on the PVC (generated once with deploy/local/generate-lines.sh).
+  ASSETS_DIR: /data/assets/lines
+  CONTENT_DIR: /app/content
+  AGENT_NAME: Pari
+  TTS_SPEAKER: ritu_hi_customer_warm
+  STT_SILENCE_MS: "500"
+  SUNO_URL: ws://suno:8095  # Samvaad Suno (the listener), in-cluster; a call chooses it with listener=suno, Sarvam STT is the default and the fallback
+  NO_INPUT_TIMEOUT_S: "8.0"

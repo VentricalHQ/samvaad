@@ -1,0 +1,7 @@
+# A refusal gets one rebuttal and the open question again; a second refusal is respected.
+name: Jaya
+lines: [haan, haan, interested nahi hoon, nahi chahiye]
+expect:
+  outcome: not_qualified
+  sub_outcome: Not Interested
+  bot_lines: [rebuttal_not_interested, ask_open, nq_close]

@@ -1,0 +1,303 @@
+# Seed for the objections library (DATA_DIR/objections.json). Each row is applied once per deployment (objections_seeded.json), so new rows
+# are added to an existing library and edits or deletions are kept.
+# Built from evals/objections.jsonl (examples, and the look-alikes mapped to the type they resemble) and the bot's own
+# rebuttal_*/reassure_* lines in lead_qualification.yaml (normal variants). Unmappable negatives (plain answers, fillers) are left out.
+- {type: price, kind: example, text: solar toh bahut mehenga hota hai}
+- {type: price, kind: example, text: 'itna mehenga? hum afford nahi kar sakte'}
+- {type: price, kind: example, text: budget nahi hai abhi}
+- {type: price, kind: example, text: पैसे नहीं हैं अभी इतने}
+- {type: price, kind: example, text: it's too expensive for us}
+- {type: price, kind: example, text: पैनल बहुत महंगे आते हैं}
+- {type: price, kind: example, text: costly lagta hai mujhe ye sab}
+- {type: price, kind: example, text: itna paisa nahi hai mere paas lagane ke liye}
+- {type: price, kind: example, text: 'kitna kharcha aayega? bahut mehenga hoga'}
+- {type: price, kind: example, text: yeh toh expensive hai yaar}
+- {type: price, kind: example, text: 'mehenga hai, abhi nahi ho payega'}
+- {type: price, kind: example, text: ghar ka budget tight chal raha hai}
+- {type: price, kind: example, text: afford nahi hoga hum se}
+- {type: price, kind: example, text: 'लाखों का खर्चा है, हम नहीं कर सकते'}
+- {type: price, kind: example, text: paise ki dikkat hai abhi}
+- {type: monsoon, kind: example, text: 'baarish mein kaam karta hai kya?'}
+- {type: monsoon, kind: example, text: barish ke mausam mein toh bijli nahi banegi na}
+- {type: monsoon, kind: example, text: monsoon mein kya hoga}
+- {type: monsoon, kind: example, text: 'बारिश में दिक्कत नहीं होगी?'}
+- {type: monsoon, kind: example, text: 'badlon wale din kaam karta hai?'}
+- {type: monsoon, kind: example, text: 'cloudy weather mein panel chalte hain?'}
+- {type: monsoon, kind: example, text: सर्दी और बारिश में output कम हो जाता होगा}
+- {type: monsoon, kind: example, text: bohot baarish hoti hai hamare yahan}
+- {type: monsoon, kind: example, text: 'बरसात में पैनल खराब नहीं होंगे?'}
+- {type: monsoon, kind: example, text: monsoon season mein solar ka kya fayda}
+- {type: monsoon, kind: example, text: baarish mein toh kuch nahi milega}
+- {type: monsoon, kind: example, text: 'धूप कम रहती है हमारे यहाँ, बादल रहते हैं'}
+- {type: monsoon, kind: example, text: barish ke din bijli kaise banegi}
+- {type: monsoon, kind: example, text: rainy season mein toh dikkat hogi na}
+- {type: monsoon, kind: example, text: 'what happens in the monsoon, there is no sun'}
+- {type: maintenance, kind: example, text: maintenance kaun karega}
+- {type: maintenance, kind: example, text: 'safai karni padegi roz?'}
+- {type: maintenance, kind: example, text: देखभाल कौन करेगा}
+- {type: maintenance, kind: example, text: 'panel kharab ho jayenge toh repair kaun karega?'}
+- {type: maintenance, kind: example, text: zyada maintenance hota hoga na}
+- {type: maintenance, kind: example, text: rakhrakhav mushkil hoga}
+- {type: maintenance, kind: example, text: रखरखाव का झंझट रहता है}
+- {type: maintenance, kind: example, text: service kaun dega baad mein}
+- {type: maintenance, kind: example, text: 'dhool mitti se kharab ho jate hain na, safai kaun karega'}
+- {type: maintenance, kind: example, text: panels ko saaf kaun karega}
+- {type: maintenance, kind: example, text: maintenance ki tension hai}
+- {type: maintenance, kind: example, text: bahut jhanjhat hai maintenance ka}
+- {type: maintenance, kind: example, text: मेंटेनेंस का खर्चा कितना आएगा}
+- {type: maintenance, kind: example, text: install ke baad koi dekhne aayega ya nahi}
+- {type: maintenance, kind: example, text: who will maintain and clean the panels}
+- {type: roof_safety, kind: example, text: chhat leak ho jayegi}
+- {type: roof_safety, kind: example, text: छत खराब हो जाएगी}
+- {type: roof_safety, kind: example, text: 'chhat purani hai, bhaar sehegi?'}
+- {type: roof_safety, kind: example, text: drilling se chhat kamzor ho jaegi}
+- {type: roof_safety, kind: example, text: leakage ka darr hai}
+- {type: roof_safety, kind: example, text: chhat tapakne lagegi}
+- {type: roof_safety, kind: example, text: panel ke weight se chhat toot jayegi}
+- {type: roof_safety, kind: example, text: पैनल लगाने से छत में सीलन आ जाएगी}
+- {type: roof_safety, kind: example, text: roof damage ho jata hai solar lagane se}
+- {type: roof_safety, kind: example, text: 'chhat pe holes karne padenge, paani aayega'}
+- {type: roof_safety, kind: example, text: 'छत पुरानी है, डर लगता है'}
+- {type: roof_safety, kind: example, text: 'bahut weight hota hai, chhat bardasht karegi?'}
+- {type: roof_safety, kind: example, text: seepage ho gaya toh kaun zimmedar}
+- {type: roof_safety, kind: example, text: roof ko nuksaan toh nahi hoga}
+- {type: roof_safety, kind: example, text: chhat kamzor hai meri}
+- {type: think_later, kind: example, text: soch ke batata hoon}
+- {type: think_later, kind: example, text: sochna padega thoda}
+- {type: think_later, kind: example, text: soch kar bataunga}
+- {type: think_later, kind: example, text: I will think about it}
+- {type: think_later, kind: example, text: let me think}
+- {type: think_later, kind: example, text: सोच के बताता हूँ}
+- {type: think_later, kind: example, text: sochenge hum}
+- {type: think_later, kind: example, text: 'abhi decide nahi kiya, sochna hai'}
+- {type: think_later, kind: example, text: thoda time dijiye sochne ke liye}
+- {type: think_later, kind: example, text: main sochkar call karunga}
+- {type: think_later, kind: example, text: pehle sochna padega}
+- {type: think_later, kind: example, text: mujhe kuch din sochne do}
+- {type: think_later, kind: example, text: मैं सोचूँगा इस बारे में}
+- {type: think_later, kind: example, text: will think and let you know}
+- {type: think_later, kind: example, text: 'dekhte hain, soch ke bolenge'}
+- {type: ask_family, kind: example, text: ghar walon se puchna padega}
+- {type: ask_family, kind: example, text: family se baat karni padegi}
+- {type: ask_family, kind: example, text: parivar se puchh kar bataunga}
+- {type: ask_family, kind: example, text: beta se puchna padega}
+- {type: ask_family, kind: example, text: पत्नी से पूछना पड़ेगा}
+- {type: ask_family, kind: example, text: husband se discuss karna hoga}
+- {type: ask_family, kind: example, text: papa se puchna padega pehle}
+- {type: ask_family, kind: example, text: mummy ko batana padega}
+- {type: ask_family, kind: example, text: ghar mein sab se baat karke bataunga}
+- {type: ask_family, kind: example, text: मेरे भाई से पूछना होगा}
+- {type: ask_family, kind: example, text: my wife has to agree first}
+- {type: ask_family, kind: example, text: 'अकेले decide नहीं कर सकता, घरवालों से पूछूँगा'}
+- {type: ask_family, kind: example, text: wife se baat karni hai}
+- {type: ask_family, kind: example, text: bete ki raay leni padegi}
+- {type: ask_family, kind: example, text: sab ki sehmati chahiye}
+- {type: competitor, kind: example, text: tata power se baat chal rahi hai}
+- {type: competitor, kind: example, text: already quote mil gaya hai}
+- {type: competitor, kind: example, text: dusri company se baat ho gayi}
+- {type: competitor, kind: example, text: Adani wale aaye the}
+- {type: competitor, kind: example, text: waaree se le rahe hain}
+- {type: competitor, kind: example, text: doosri company ne kam price bataya}
+- {type: competitor, kind: example, text: another company ne quote diya hai}
+- {type: competitor, kind: example, text: हमने पहले ही एक कंपनी से बात कर ली है}
+- {type: competitor, kind: example, text: other vendor se compare kar rahe hain}
+- {type: competitor, kind: example, text: luminous se baat ho rahi hai}
+- {type: competitor, kind: example, text: ek aur company ka representative aaya tha}
+- {type: competitor, kind: example, text: kisi aur se quotation le liya}
+- {type: competitor, kind: example, text: टाटा पावर वाले से बात हो रही है}
+- {type: competitor, kind: example, text: we are talking to another company}
+- {type: competitor, kind: example, text: pehle se hi kisi se baat kar li hai}
+- {type: trust, kind: example, text: pata nahi aap genuine ho ya fraud}
+- {type: trust, kind: example, text: bharosa nahi hota in companies pe}
+- {type: trust, kind: example, text: scam toh nahi hai na}
+- {type: trust, kind: example, text: भरोसा नहीं है}
+- {type: trust, kind: example, text: dhokha ho jata hai aise}
+- {type: trust, kind: example, text: fake company lagti hai}
+- {type: trust, kind: example, text: 'is SolarSquare genuine?'}
+- {type: trust, kind: example, text: aap log fraud toh nahi ho}
+- {type: trust, kind: example, text: log paise lekar bhaag jate hain}
+- {type: trust, kind: example, text: kya guarantee hai ki aap real ho}
+- {type: trust, kind: example, text: कंपनी सही है ये कैसे मानें}
+- {type: trust, kind: example, text: विश्वास नहीं होता}
+- {type: trust, kind: example, text: 'do I trust you? how do I know you are legit'}
+- {type: trust, kind: example, text: pehle bhi ek company ne thaga tha}
+- {type: trust, kind: example, text: 'legit hai kya ye?'}
+- {type: not_interested, kind: example, text: interested nahi hoon}
+- {type: not_interested, kind: example, text: nahi chahiye}
+- {type: not_interested, kind: example, text: mujhe is mein interest nahi hai}
+- {type: not_interested, kind: example, text: not interested}
+- {type: not_interested, kind: example, text: रुचि नहीं है}
+- {type: not_interested, kind: example, text: jarurat nahi hai solar ki}
+- {type: not_interested, kind: example, text: mujhe nahi lena}
+- {type: not_interested, kind: example, text: dhanyavaad par nahi chahiye}
+- {type: not_interested, kind: example, text: 'filhaal rehne dijiye, dhanyavaad'}
+- {type: not_interested, kind: example, text: koi interest nahi hai mujhe}
+- {type: not_interested, kind: example, text: 'no thanks, not for me'}
+- {type: not_interested, kind: example, text: मुझे नहीं चाहिए}
+- {type: not_interested, kind: example, text: iski zaroorat nahi hai}
+- {type: not_interested, kind: example, text: 'please rehne do, mujhe nahi karwana'}
+- {type: not_interested, kind: example, text: 'naa, nahi karna hai'}
+- {type: price, kind: negative, text: bijli ka bill bahut zyada aata hai}
+- {type: price, kind: negative, text: bill mehenga aata hai isliye solar dekh raha hoon}
+- {type: price, kind: negative, text: light bill 8000 tak aa jata hai garmi mein}
+- {type: price, kind: negative, text: AC ki wajah se bill kaafi aata hai}
+- {type: price, kind: negative, text: 'bill se pareshan hoon, kam karna hai'}
+- {type: price, kind: negative, text: electricity expensive ho gayi hai ab}
+- {type: price, kind: negative, text: बिजली का बिल बहुत ज्यादा आता है इसलिए}
+- {type: price, kind: negative, text: हर महीने बिल बढ़ता ही जा रहा है}
+- {type: think_later, kind: negative, text: agle saal tak sochenge}
+- {type: think_later, kind: negative, text: do teen mahine baad lagwane ka sochenge}
+- {type: think_later, kind: negative, text: is saal ke end tak karwa lenge}
+- {type: think_later, kind: negative, text: sochenge kuch mahine baad}
+- {type: think_later, kind: negative, text: 'abhi nahi, diwali ke baad dekhenge'}
+- {type: not_interested, kind: negative, text: please call mat karo}
+- {type: not_interested, kind: negative, text: phone mat karna dobara}
+- {type: not_interested, kind: negative, text: mera number list se hata do apna}
+- {type: not_interested, kind: negative, text: don't call me again}
+- {type: not_interested, kind: negative, text: dobara call mat karna mujhe}
+- {type: think_later, kind: negative, text: 'abhi busy hoon, baad mein call karna'}
+- {type: think_later, kind: negative, text: kal shaam ko call kijiye}
+- {type: think_later, kind: negative, text: thodi der baad phone karna}
+- {type: think_later, kind: negative, text: 'I''m driving, call me later'}
+- {type: think_later, kind: negative, text: baad mein baat karte hain}
+- {type: think_later, kind: negative, text: 'abhi time nahi hai, callback karo'}
+- {type: price, kind: negative, text: 'EMI milega kya?'}
+- {type: maintenance, kind: negative, text: 'installation mein kitna time lagta hai?'}
+- {type: price, kind: negative, text: 'subsidy ke liye kya documents chahiye?'}
+- {type: maintenance, kind: negative, text: 'warranty kitni hoti hai?'}
+- {type: price, kind: negative, text: 'visit free hai kya?'}
+- {type: price, kind: negative, text: 'loan kaise milta hai aap logon se?'}
+- {type: trust, kind: negative, text: 'company kab se kaam kar rahi hai?'}
+- {type: trust, kind: negative, text: 'aap kaun si company ho?'}
+- {type: price, kind: rebuttal, text: 'समझ सकती हूँ। Financing के options से शुरू में कम पैसे लगते हैं, terms expert बताएँगे।', script: 5}
+- {type: price, kind: rebuttal, text: 'सही सवाल है। खर्चा छत और बिल पर तय होता है, expert visit पर बताएँगे।', script: 5}
+- {type: price, kind: rebuttal, text: 'बिल्कुल। EMI के options हैं, expert visit पर सब बताएँगे।', script: 5}
+- {type: monsoon, kind: rebuttal, text: 'बादल या बारिश में भी panels बिजली बनाते हैं, बस थोड़ी कम।', script: 3}
+- {type: monsoon, kind: rebuttal, text: 'बारिश में बिजली थोड़ी कम बनती है, और grid backup भी रहता है।', script: 2}
+- {type: maintenance, kind: rebuttal, text: 'After-sales service मिलती है, सफ़ाई और health checks के साथ।', script: 3}
+- {type: maintenance, kind: rebuttal, text: 'Maintenance हमारी team देखती है, सफ़ाई और health check समेत।', script: 2}
+- {type: roof_safety, kind: rebuttal, text: 'सही चिंता है। Installation से पहले छत का structural assessment होता है।', script: 5}
+- {type: roof_safety, kind: rebuttal, text: 'Mounting तेज़ हवा को ध्यान में रखकर बनी है, IIT Bombay से approved।', script: 3}
+- {type: roof_safety, kind: rebuttal, text: 'सही चिंता है। पहली visit में team छत जाँचकर ही design बनाती है।', script: 5}
+- {type: think_later, kind: rebuttal, text: 'कोई बात नहीं। Visit free है, कोई commitment नहीं।', script: 5}
+- {type: think_later, kind: rebuttal, text: 'बिल्कुल। Visit देखकर आप खुद decide कर सकते हैं।', script: 3}
+- {type: think_later, kind: rebuttal, text: 'ज़रूर सोचिए। Visit से सोचने के लिए पूरी जानकारी मिल जाएगी।', script: 3}
+- {type: ask_family, kind: rebuttal, text: 'ज़रूर। Visit पर परिवार भी साथ बैठ सकता है।', script: 3}
+- {type: ask_family, kind: rebuttal, text: 'बिल्कुल, सब मिलकर तय करें। Visit पर सब पूछ लीजिए।', script: 3}
+- {type: ask_family, kind: rebuttal, text: 'ज़रूर। पहली visit में बस छत दिखानी है, घर का कोई भी हो तो चलेगा।', script: 3}
+- {type: competitor, kind: rebuttal, text: 'ज़रूर compare कीजिए। बस हमारा free design भी देख लीजिए।', script: 3}
+- {type: competitor, kind: rebuttal, text: 'बिल्कुल। हमारा free design देखकर आराम से तुलना कीजिए।', script: 5}
+- {type: trust, kind: rebuttal, text: 'आपकी चिंता सही है। Design से installation और maintenance तक हम खुद देखते हैं।', script: 5}
+- {type: trust, kind: rebuttal, text: 'समझ सकती हूँ। Visit free है, आप खुद देखकर भरोसा कीजिए।', script: 2}
+- {type: trust, kind: rebuttal, text: 'पूरी तसल्ली कीजिए। Visit पर team से सब पूछिए, फिर तय कीजिए।', script: 3}
+- {type: not_interested, kind: rebuttal, text: 'कोई बात नहीं। बस इतना कि visit free है, कोई commitment नहीं।', script: 5}
+- {type: not_interested, kind: rebuttal, text: 'समझ सकती हूँ। चाहें तो एक बार free visit से देख लीजिए।', script: 5}
+- {type: not_interested, kind: rebuttal, text: 'कोई बात नहीं। Visit बस जानकारी के लिए है, अभी कुछ तय नहीं करना।', script: 5}
+- {type: price, kind: reassure, text: 'Visit free है, कोई commitment नहीं.', script: 3}
+- {type: price, kind: reassure, text: 'Financing के options भी हैं, expert समझा देंगे.', script: 2}
+- {type: monsoon, kind: reassure, text: 'बादल में भी panels चलते हैं.', script: 3}
+- {type: monsoon, kind: reassure, text: Grid backup भी रहता है., script: 2}
+- {type: maintenance, kind: reassure, text: Service और सफ़ाई हमारी team देखती है., script: 2}
+- {type: maintenance, kind: reassure, text: 'After-sales service भी मिलती है.', script: 3}
+- {type: roof_safety, kind: reassure, text: 'Installation से पहले छत जाँची जाती है.', script: 3}
+- {type: roof_safety, kind: reassure, text: Structure तेज़ हवा के लिए बनी है., script: 2}
+- {type: trust, kind: reassure, text: 'Visit free है, आप खुद देख लीजिए.', script: 3}
+- {type: trust, kind: reassure, text: हमारे बहुत से customers संतुष्ट हैं., script: 2}
+# The intent types (annoyance, feedback, hurry, hold, callback, dont_know, dnc, wrong_person, repeat): examples from the evals and the parser keyword lists.
+- {type: dnc, kind: example, text: please call mat karo}
+- {type: dnc, kind: example, text: कॉल मत करो}
+- {type: dnc, kind: example, text: 'bola na mujhe baar baar phone mat karna, number hata do apna list se'}
+- {type: wrong_person, kind: example, text: wrong number hai}
+- {type: callback, kind: example, text: 'abhi gaadi chala raha hoon, safar mein hoon'}
+- {type: callback, kind: example, text: baad mein baat karte hain}
+- {type: repeat, kind: example, text: 'क्या बोला आपने?'}
+- {type: repeat, kind: example, text: phir se boliye}
+- {type: repeat, kind: example, text: samjha nahi}
+- {type: repeat, kind: example, text: suna nahi}
+- {type: repeat, kind: example, text: 'sorry?'}
+- {type: repeat, kind: example, text: awaaz nahi aayi}
+- {type: repeat, kind: example, text: dobara boliye}
+- {type: callback, kind: example, text: baad mein call karna}
+- {type: callback, kind: example, text: kal phone kijiye abhi busy hoon}
+- {type: dont_know, kind: example, text: वो तो मुझे नहीं पता}
+- {type: dont_know, kind: example, text: यह भी नहीं पता}
+- {type: dont_know, kind: example, text: pata nahi}
+- {type: dont_know, kind: example, text: idea nahi}
+- {type: dont_know, kind: example, text: मालूम नहीं}
+- {type: annoyance, kind: example, text: आप बहुत सवाल पूछ रहे हैं}
+- {type: annoyance, kind: example, text: इतने सवाल क्यों पूछ रहे हो}
+- {type: annoyance, kind: example, text: बहुत परेशान कर रहे हो}
+- {type: annoyance, kind: example, text: aap itne sawal kyun puch rahe ho}
+- {type: annoyance, kind: example, text: bahut sawal pooch rahe ho yaar}
+- {type: annoyance, kind: example, text: pareshan kar diya aapne}
+- {type: annoyance, kind: example, text: tang aa gaya hoon}
+- {type: annoyance, kind: example, text: kitne sawal puchoge}
+- {type: annoyance, kind: example, text: bore kar rahe ho}
+- {type: annoyance, kind: example, text: फिर वही सवाल}
+- {type: annoyance, kind: example, text: क्या यार कितना पूछोगे}
+- {type: feedback, kind: example, text: आपका pronunciation गलत है}
+- {type: feedback, kind: example, text: pause नहीं लिया आपने}
+- {type: feedback, kind: example, text: आप बहुत तेज़ बोल रही हैं}
+- {type: feedback, kind: example, text: धीरे बोलिए}
+- {type: feedback, kind: example, text: robot जैसा लग रहा है}
+- {type: feedback, kind: example, text: आपकी आवाज़ robot जैसी है}
+- {type: feedback, kind: example, text: speak slowly please}
+- {type: feedback, kind: example, text: you sound like a robot}
+- {type: feedback, kind: example, text: आप 'अच्छा जी' बहुत use कर रही हैं}
+- {type: feedback, kind: example, text: bahut tez bol rahi ho}
+- {type: hurry, kind: example, text: जल्दी बात कीजिए}
+- {type: hurry, kind: example, text: जल्दी बताइए क्या पूछना है}
+- {type: hurry, kind: example, text: 'time नहीं है ज्यादा, जल्दी बोलिए'}
+- {type: hurry, kind: example, text: jaldi baat kijiye}
+- {type: hurry, kind: example, text: jaldi bataiye kya puchna hai}
+- {type: hurry, kind: example, text: short mein bataiye}
+- {type: hurry, kind: example, text: quickly boliye}
+- {type: hurry, kind: example, text: time nahi hai zyada jaldi karo}
+- {type: hurry, kind: example, text: 'ठीक है, बोलिए पर जल्दी कीजिए'}
+- {type: hold, kind: example, text: एक मिनट}
+- {type: hold, kind: example, text: एक सेकंड रुकिए}
+- {type: hold, kind: example, text: रुकिए मैं देखता हूँ}
+- {type: hold, kind: example, text: ek minute ruko}
+- {type: hold, kind: example, text: ek second}
+- {type: hold, kind: example, text: dekh ke batata hoon}
+- {type: hold, kind: example, text: check karke batati hoon}
+- {type: hold, kind: example, text: bill nikalta hoon}
+- {type: hold, kind: example, text: hold kijiye}
+- {type: hold, kind: example, text: abhi dekhta hoon}
+- {type: hold, kind: example, text: wait a minute}
+- {type: hold, kind: example, text: just a moment}
+- {type: callback, kind: example, text: 'abhi busy hoon, baad mein call karna'}
+- {type: callback, kind: example, text: kal shaam ko call kijiye}
+- {type: callback, kind: example, text: thodi der baad phone karna}
+- {type: callback, kind: example, text: 'I''m driving, call me later'}
+- {type: callback, kind: example, text: 'abhi time nahi hai, callback karo'}
+- {type: callback, kind: example, text: अभी बिज़ी हूँ बाद में कॉल करना}
+- {type: callback, kind: example, text: कल सुबह फोन कीजिए}
+- {type: callback, kind: example, text: शाम को call करना}
+- {type: callback, kind: example, text: Saturday evening call karna}
+- {type: wrong_person, kind: example, text: गलत नंबर है}
+- {type: wrong_person, kind: example, text: ye number kisi aur ka hai}
+- {type: wrong_person, kind: example, text: मेरा नाम राहुल नहीं है}
+- {type: wrong_person, kind: example, text: koi Rahul nahi yahan}
+- {type: wrong_person, kind: example, text: वो घर पर नहीं हैं}
+- {type: wrong_person, kind: example, text: galat aadmi hai}
+- {type: wrong_person, kind: example, text: नहीं गलत आदमी}
+- {type: wrong_person, kind: example, text: यह राहुल नहीं हैं}
+- {type: dnc, kind: example, text: call mat karo}
+- {type: dnc, kind: example, text: mujhe dobara phone mat karna}
+- {type: dnc, kind: example, text: number hata do mera}
+- {type: dnc, kind: example, text: stop calling me}
+- {type: dnc, kind: example, text: remove my number}
+- {type: dnc, kind: example, text: फोन मत करना दोबारा}
+- {type: dnc, kind: example, text: नंबर हटा दो}
+- {type: dont_know, kind: example, text: नहीं पता}
+- {type: dont_know, kind: example, text: पता नहीं}
+- {type: dont_know, kind: example, text: I don't know}
+- {type: dont_know, kind: example, text: idea nahi hai}
+- {type: dont_know, kind: example, text: mujhe nahi pata}
+- {type: dont_know, kind: example, text: pata nahi kitna aata hai}
+- {type: repeat, kind: example, text: kya bola}
+- {type: repeat, kind: example, text: फिर से बोलिए}
+- {type: repeat, kind: example, text: samajh nahi aaya}
+- {type: repeat, kind: example, text: आवाज़ नहीं आई}
+- {type: repeat, kind: example, text: say that again}

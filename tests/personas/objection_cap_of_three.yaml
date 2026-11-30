@@ -1,0 +1,8 @@
+# Trust, maintenance and roof safety each get a rebuttal (three in total); a fourth concern is accepted as the decision.
+name: Lalit
+lines: [haan, pata nahi aap genuine ho ya fraud, maintenance kaun karega, chhat leak ho jayegi, bahut mehenga hai]
+expect:
+  outcome: not_qualified
+  sub_outcome: Not Interested
+  fields: {objections: [trust, maintenance, roof_safety, price]}
+  bot_lines: [rebuttal_trust, rebuttal_maintenance, rebuttal_roof_safety, nq_close]

@@ -1,0 +1,8 @@
+# Customer asks if it is a robot mid-call: honest FAQ answer, then the same question again, and the call carries on.
+name: Rajesh
+lines: [haan, haan, haan, haan, "3000", "aap robot ho kya?", haan hai, lanter, 400 sqft, society hai, nahi]
+expect:
+  outcome: callback
+  sub_outcome: Routed - Society/Commercial
+  fields: {bill_amount: 3000, property_type: society}
+  bot_lines: [faq_are_you_ai]

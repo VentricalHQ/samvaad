@@ -1,0 +1,6 @@
+name: Anil
+lines: [haan, haan, haan, haan, "3000", haan hai, lanter, 400 sqft, society hai, nahi]
+expect:
+  outcome: callback
+  sub_outcome: Routed - Society/Commercial
+  fields: {property_type: society}

@@ -1,0 +1,8 @@
+# Another company: a rebuttal first (no longer an instant end); the second time is a respectful close.
+name: Imran
+lines: [haan, tata power se baat chal rahi hai, dusri company se quote mil gaya hai]
+expect:
+  outcome: not_qualified
+  sub_outcome: Lost to Competitor
+  fields: {objections: [competitor]}
+  bot_lines: [rebuttal_competitor, nq_close]

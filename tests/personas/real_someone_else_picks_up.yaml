@@ -1,0 +1,9 @@
+# Ashwin's real call: "नहीं, मेरा नाम राहुल नहीं है", then "नहीं, मेरे से बात हो सकती है" became a wrong number. Someone willing to talk is not one.
+name: Rahul
+lines: ["नहीं, मेरा नाम राहुल नहीं है", "नहीं, मेरे से बात हो सकती है", haan, haan, haan, "3000", mere naam par, lanter 400 sqft, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {spoke_with: other, bill_amount: 3000}
+  bot_lines: [ask_who_speaking]
+  bot_lines_absent: [wrong_number_close]

@@ -1,0 +1,66 @@
+# The ONLY facts the Natural-mode responder may state about SolarSquare. Same approved set as the
+# rebuttals: no saving, guarantee, offer or urgency, and no figure except the few Ashwin approved on 2026-11-28
+# (2015, 1000 engineers, rating 4.8, 25 years, 170 km/h; both the website and the knowledge base state them).
+# Not spoken, left to the consultant: customer and city counts, AMC and warranty years, prices, discounts, GST, generation, insurance, timelines, upfront share, roof and bill cutoffs.
+facts:
+  - id: free_visit
+    # Ashwin 2026-11-27: the quotation is given in the FIRST free visit (the consultant surveys the house and calculates the estimate)
+    text: "पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है. visit free है और इसमें कोई commitment नहीं है."
+  - id: financing
+    text: "collateral-free loan और zero interest EMI के options उपलब्ध हैं. exact terms और eligibility expert visit पर बताई जाती हैं."
+  - id: end_to_end
+    text: "SolarSquare design से लेकर installation, subsidy का paperwork और maintenance तक सब खुद संभालती है."
+  - id: after_sales
+    text: "installation के बाद after-sales service और regular maintenance मिलती है, जिसमें सफ़ाई और health checks शामिल हैं."
+  - id: structural_check
+    text: "installation से पहले छत का structural assessment किया जाता है."
+  - id: wind
+    text: "mounting structure तेज़ हवा को ध्यान में रखकर design की जाती है और IIT Bombay ने इसे 170 km/h तक की हवा के लिए approve किया है."
+  - id: weather
+    text: "बादल या बारिश में भी panels बिजली बनाते हैं, बस थोड़ी कम, और grid backup भी रहता है."
+  - id: subsidy_process
+    text: "subsidy के कागज़ी process में SolarSquare मदद करती है. eligibility सरकार के नियमों पर निर्भर है, और मौजूदा subsidy status consultant visit पर बताएगा."
+  - id: customers
+    text: "हमारे बहुत से customers संतुष्ट हैं."
+  - id: since
+    text: "SolarSquare 2015 से solar के काम में है."
+  - id: team
+    text: "हमारी team में 1000 से ज़्यादा engineers और experts हैं."
+  - id: rating
+    text: "Google पर हमारी rating 4.8 है."
+  - id: lifespan
+    text: "एक अच्छा solar system 25 साल या ज़्यादा चलता है."
+  - id: what_we_do
+    text: "SolarSquare एक rooftop solar company है. हम घरों, housing societies और commercial businesses के लिए solar design और install करते हैं."
+  - id: hq
+    text: "हमारा corporate office मुंबई के अंधेरी में है."
+  - id: coverage
+    text: "हमारा office है मुंबई, पुणे, नागपुर, इंदौर और लखनऊ जैसे शहरों में. आपके इलाके की service PIN code से check होती है."
+  - id: experience_centre
+    text: "कुछ शहरों में हमारा Experience Centre है, जैसे पुणे, नागपुर और इंदौर. visit free है."
+  - id: competitor
+    text: "चाहें तो हमारा free design देखने के बाद दूसरी कंपनियों से compare कर सकते हैं."
+
+# Slot times, spoken. The digit forms are the only numbers the responder may write besides numbers
+# the customer said themselves.
+slots:
+  - label: सुबह
+    spoken: "साढ़े नौ से साढ़े ग्यारह"
+    digits: ["9:30", "11:30"]
+  - label: दोपहर
+    spoken: "साढ़े बारह से साढ़े दो"
+    digits: ["12:30", "2:30"]
+  - label: शाम
+    spoken: "चार से छह"
+    digits: ["4", "6"]
+
+# What the responder must never say (the guardrail enforces the checkable ones).
+never:
+  - "prices, costs or any rupee amount"
+  - "savings, a lower bill, zero bill, payback"
+  - "discounts, offers, GST or subsidy amounts, guarantees, insurance"
+  - "free installation (only the VISIT is free)"
+  - "urgency, limited slots or limited-time offers"
+  - "that a visit or slot is confirmed (it is noted, and the team confirms on WhatsApp)"
+  - "that the caller is human, or any personal life story"
+  - "being an AI, unless the customer asked"

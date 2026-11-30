@@ -1,0 +1,7 @@
+# Ashwin's real call: "आपका pronunciation गलत है। solar नहीं, solar के बारे में" was parsed as a refusal. It is a comment on the speech.
+name: Ashwin
+lines: [haan, haan, haan, haan, "आपका pronunciation गलत है। solar नहीं, solar के बारे में", "3000", mere naam par, lanter 400 sqft, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  bot_lines_absent: [nq_close, rebuttal_not_interested]

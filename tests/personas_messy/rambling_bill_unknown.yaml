@@ -1,0 +1,25 @@
+# Customer rambles instead of giving a bill figure; the bot must fall back to the yes/no question, then carry on.
+name: Pankaj
+min_llm_calls: 3
+lines:
+  - haan boliye
+  - haan solar ke baare mein dekh raha tha
+  - theek hai batao
+  - last bill toh yaad nahi, har mahine alag aata hai, garmi mein AC chalta hai toh kaafi badh jata hai
+  - haan zyada hi aata hai
+  - meter toh laga hai, papa ke naam pe hai
+  - ghar banwaya tha tab chhat dhalwayi thi, ab tak koi problem nahi
+  - do kamre aur ek hall ka ghar hai, chhat usi ke upar hai
+  - lagbhag 30 by 40 hoga
+  - apna ghar hai, bungalow jaisa
+  - papa ke naam par hai
+  - bijli toh Mahavitaran wale dete hain
+  - Pune mein rehte hain, Kothrud, 411038
+  - agle do teen mahine mein karwana chahte hain, abhi budget bana rahe hain
+  - loan ki zaroorat nahi padegi
+  - doosra wala sahi rahega
+  - nahi bas
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_over_1500: true, roof_area_sqft: 1200, slot: 2, pincode: "411038"}

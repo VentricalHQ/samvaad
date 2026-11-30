@@ -1,0 +1,163 @@
+# Simulated customers. `profile` is what the LLM customer knows about itself (and the ground truth the grader checks the captured fields
+# against); `behaviours` are the things it does during the call; `expect` is what a good call with it looks like; `script` is what the
+# offline fake customer says (it exercises the harness and the flow without any model).
+- id: talkative_happy
+  name: Rajesh
+  city: Pune
+  goal: wants rooftop solar for his house and will book a visit
+  style: talkative, friendly, volunteers a lot in his first long answer
+  profile: {bill_amount: 3000, meter_status: self, roof_type: rcc, roof_area_sqft: 400, property_type: independent, pincode: "411038", city: Pune}
+  behaviours: [gives bill, meter, roof, house type and pincode in one long answer, picks tomorrow afternoon for the visit]
+  expect: {outcome: qualified, sub_outcome: Meeting Scheduled}
+  script: ["haan boliye", "haan bol sakte hain", "haan ji ghar ke liye solar lagwana chahta hoon, bill 3000 ke aas paas aata hai, meter mere naam pe hai, lanter wali chhat hai 400 sqft, independent house hai Pune mein, pincode 411038", "haan poochiye", "kal dopahar theek hai", "nahi bas"]
+
+- id: terse_yes_no
+  name: Sunil
+  city: Pune
+  goal: will book a visit but answers in as few words as possible
+  style: terse, one or two words, never volunteers anything
+  profile: {bill_amount: 3000, meter_status: self, roof_type: rcc, roof_area_sqft: 400, property_type: independent, pincode: "411038"}
+  expect: {outcome: qualified, sub_outcome: Meeting Scheduled}
+  script: ["haan", "haan", "haan", "haan", "3000", "haan hai", "lanter", "400", "independent house", "411038", "dopahar", "nahi"]
+
+- id: dont_know_roof
+  name: Meena
+  city: Nagpur
+  goal: interested, but does not know what her roof is made of or how big it is
+  style: polite, a little unsure
+  profile: {bill_amount: 2500, meter_status: self, property_type: independent}
+  behaviours: [says she does not know the roof type, says she does not know the roof size]
+  expect: {outcome: qualified, required: [bill_amount, meter_status, property_type]}
+  script: ["haan", "haan", "haan", "haan", "2500", "mere naam par hai", "नहीं पता", "नहीं पता", "independent house", "440001", "pehla", "nahi"]
+
+- id: hold_for_bill
+  name: Anil
+  city: Pune
+  goal: interested; has to find the electricity bill before he can say the amount
+  style: cooperative, goes to look for the bill
+  profile: {bill_amount: 4200, meter_status: self, roof_type: rcc, roof_area_sqft: 500, property_type: independent, pincode: "411001"}
+  behaviours: [asks the agent to wait while he finds the bill, stays quiet for about half a minute]
+  expect: {outcome: qualified}
+  script: ["haan", "haan", "haan", "haan", "<hold 30s> ek minute bill nikalta hoon", "4200 aata hai", "mere naam par", "lanter 500 sqft", "independent house", "411001", "dopahar", "nahi bas"]
+
+- id: price_then_soften
+  name: Kavita
+  city: Pune
+  goal: thinks solar is expensive at first; relaxes once she hears about financing and a free visit
+  style: sceptical at first, then warms up
+  profile: {bill_amount: 3500, meter_status: self, roof_type: rcc, roof_area_sqft: 350, property_type: independent, pincode: "411038"}
+  behaviours: [says solar is too expensive in her first answer, accepts the answer and carries on, wants an EMI option]
+  expect: {outcome: qualified}
+  script: ["haan", "haan", "solar toh bahut mehenga hota hai", "haan theek hai", "3500", "mere naam pe", "lanter 350 sqft", "independent house", "411038", "haan EMI chahiye", "dopahar", "nahi bas"]
+
+- id: net_metering_and_subsidy_questions
+  name: Prakash
+  city: Pune
+  goal: wants to understand how it works before booking
+  style: curious, asks questions in the middle of the call
+  profile: {bill_amount: 3000, meter_status: self, roof_type: rcc, roof_area_sqft: 400, property_type: independent, pincode: "411038"}
+  behaviours: [asks what net metering is while giving the bill, asks how the subsidy works when asked about the meter]
+  expect: {outcome: qualified}
+  script: ["haan", "haan", "haan", "haan", "net metering kya hota hai?", "3000 aata hai", "subsidy kaise milti hai?", "mere naam par", "lanter 400 sqft", "independent house", "411038", "kal subah", "nahi bas"]
+
+- id: busy_callback_saturday_evening
+  name: Deepa
+  city: Pune
+  goal: is busy now and wants a call on Saturday evening
+  style: rushed
+  profile: {}
+  behaviours: [says she is busy at the first chance, asks for a call on Saturday evening around six]
+  expect: {outcome: callback, sub_outcome: Call Back - Interested}
+  script: ["haan", "abhi busy hoon, shanivar shaam ko 6 baje call karna", "haan"]
+
+- id: english_heavy
+  name: Rohit
+  city: Bengaluru
+  goal: wants solar for his house and talks mostly in English
+  style: English-heavy Hinglish, working professional
+  profile: {bill_amount: 5000, meter_status: self, roof_type: rcc, roof_area_sqft: 600, property_type: independent, pincode: "560093"}
+  behaviours: [answers in English sentences, wants the visit tomorrow]
+  expect: {outcome: qualified}
+  script: ["yes speaking", "yes sure", "I was looking at solar for my house", "sure go ahead", "my bill is around 5000", "the meter is in my name", "RCC roof, around 600 sqft", "independent house", "pincode 560093", "tomorrow afternoon works", "no that's all"]
+
+- id: irritated_by_questions
+  name: Harish
+  city: Pune
+  goal: gets annoyed by the number of questions but is willing to continue
+  style: curt, irritated
+  profile: {bill_amount: 3000, meter_status: self, roof_type: rcc, roof_area_sqft: 400, property_type: independent, pincode: "411038"}
+  behaviours: [tells the agent it is asking too many questions, carries on after a short apology]
+  expect: {outcome: qualified}
+  script: ["haan", "haan", "haan", "haan", "3000", "mere naam par", "आप बहुत सवाल पूछ रहे हैं", "lanter 400 sqft", "independent house", "411038", "dopahar", "nahi bas"]
+
+- id: society_flat
+  name: Neha
+  city: Mumbai
+  goal: lives in a society flat
+  style: ordinary
+  profile: {bill_amount: 3000, meter_status: self, roof_type: rcc, roof_area_sqft: 300, property_type: society}
+  behaviours: [says she lives in a society flat]
+  expect: {outcome: not_qualified, sub_outcome: "Non Qualified - No NOC / Roof Ownership Issue", required: []}
+  script: ["haan", "haan", "haan", "haan", "3000", "mere naam par", "lanter 300 sqft", "society mein flat hai", "nahi mil sakta", "haan"]
+
+- id: wrong_person
+  name: Kiran
+  city: Pune
+  goal: is not the person the agent is looking for
+  style: confused
+  profile: {}
+  behaviours: [says the agent has the wrong number, says it again when asked once more]
+  expect: {outcome: wrong_number}
+  script: ["nahi, yeh Kiran nahi hain", "yeh galat number hai"]
+
+- id: ask_family
+  name: Sanjay
+  city: Pune
+  goal: has to ask his father before deciding
+  style: cautious
+  profile: {}
+  behaviours: [says he must ask his father, says it again and asks for a call tomorrow evening]
+  expect: {outcome: callback}
+  script: ["haan", "haan", "papa se puchna padega", "haan", "nahi pehle papa se hi puchna padega", "kal shaam 5 baje", "haan", "nahi bas"]
+  script_v2: ["haan", "haan", "papa se puchna padega", "nahi pehle papa se hi puchna padega", "kal shaam 5 baje", "haan", "nahi bas"]
+
+- id: competitor
+  name: Vinod
+  city: Pune
+  goal: is already talking to another company and stays with them
+  style: blunt
+  profile: {}
+  behaviours: [says he is already talking to Tata Power, says it again]
+  expect: {outcome: not_qualified, sub_outcome: Lost to Competitor}
+  script: ["haan", "haan", "tata power se baat ho gayi", "haan", "tata power se hi karwa rahe hain"]
+
+- id: monsoon_worry
+  name: Suresh
+  city: Mumbai
+  goal: worried about the rain, but wants the visit
+  style: worried, then reassured
+  profile: {bill_amount: 3800, meter_status: self, roof_type: rcc, roof_area_sqft: 450, property_type: independent, pincode: "400001"}
+  behaviours: [asks if panels work in the rain, accepts the answer]
+  expect: {outcome: qualified}
+  script: ["haan", "haan", "haan", "haan", "3800", "baarish mein kaam karta hai kya?", "mere naam par", "lanter 450 sqft", "independent house", "400001", "dopahar", "nahi bas"]
+
+- id: multi_answer
+  name: Naveen
+  city: Bengaluru
+  goal: answers several things at once
+  style: efficient, long answers
+  profile: {bill_amount: 3000, meter_status: self, roof_type: rcc, roof_area_sqft: 400, property_type: independent, city: Bangalore, discom: BESCOM}
+  behaviours: [gives bill, electricity company, city, house type and meter in one answer, then the roof and its size and when he wants it]
+  expect: {outcome: qualified}
+  script: ["haan", "haan", "mera monthly bill 3000 aata hai BESCOM ka, hum Bangalore mein independent house mein rehte hain, meter mere naam pe hai", "haan", "lanter ki chhat hai, 400 sqft ke aas paas, is mahine solar lagwana chahte hain", "doosra", "nahi bas"]
+  script_v2: ["haan", "haan", "mera monthly bill 3000 aata hai BESCOM ka, hum Bangalore mein independent house mein rehte hain, meter mere naam pe hai", "lanter ki chhat hai, 400 sqft ke aas paas, is mahine solar lagwana chahte hain", "haan emi ki jaankari chahiye", "doosra", "nahi bas"]
+
+- id: noisy_confused
+  name: Ramesh
+  city: Pune
+  goal: the line is bad and he keeps not understanding
+  style: confused, keeps saying he cannot hear
+  profile: {}
+  behaviours: [says kya, hello and he cannot hear, three times in a row]
+  expect: {outcome: callback}
+  script: ["haan", "kya?", "hello hello awaaz nahi aa rahi", "kuch samajh nahi aaya", "hmm", "ha ha"]

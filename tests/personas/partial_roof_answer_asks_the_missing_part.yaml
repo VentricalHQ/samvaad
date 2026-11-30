@@ -1,0 +1,9 @@
+# "टीन की छत है" gives the material only: the pipe is asked, not the type again. The size said at the pipe question is said back.
+name: Suresh
+lines: [haan, haan, haan, haan, "3000", haan hai, "टीन की छत है", "20 by 20 की होगी", "चौकोर", independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {roof_type: tin_square, roof_area_sqft: 400}
+  bot_lines: [ask_roof_pipe]
+  bot_lines_absent: [ask_roof_area, nq_reason_round_pipe]

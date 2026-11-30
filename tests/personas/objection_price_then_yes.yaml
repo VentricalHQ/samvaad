@@ -1,0 +1,8 @@
+# "Solar is expensive" at the open question: a rebuttal, then the pitch and the permission; a yes and the call goes on.
+name: Vijay
+lines: [haan, haan, solar toh bahut mehenga hota hai, haan, "1000"]
+expect:
+  outcome: not_qualified
+  sub_outcome: Non Qualified - Bill Amount Insufficient
+  fields: {objections: [price], permission: true}
+  bot_lines: [rebuttal_price, pitch_short, ask_permission]

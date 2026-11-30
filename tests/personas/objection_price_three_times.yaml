@@ -1,0 +1,8 @@
+# The same worry three times: rebuttal, a shorter reassurance, then the customer's decision is accepted.
+name: Geeta
+lines: [haan, solar toh bahut mehenga hota hai, abhi bhi mehenga hi lagta hai, nahi bahut mehenga hai ye]
+expect:
+  outcome: not_qualified
+  sub_outcome: Not Interested
+  fields: {objections: [price]}
+  bot_lines: [rebuttal_price, reassure_price, nq_close]

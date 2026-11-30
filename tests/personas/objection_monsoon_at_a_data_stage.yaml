@@ -1,0 +1,8 @@
+# Mid-questions: the concern is answered and the bill question comes back (not counted as a failed answer).
+name: Kavita
+lines: [haan, haan, haan, haan, "baarish mein kaam karta hai kya?", "1000"]
+expect:
+  outcome: not_qualified
+  sub_outcome: Non Qualified - Bill Amount Insufficient
+  fields: {objections: [monsoon], bill_amount: 1000}
+  bot_lines: [rebuttal_monsoon]

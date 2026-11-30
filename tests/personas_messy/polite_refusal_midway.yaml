@@ -1,0 +1,15 @@
+# Polite refusals; the first has no parser keyword and the LLM reads it either as a refusal or as a callback request.
+# Either way the customer must end as Not Interested, never as a promised callback. A third refusal keeps the script stable.
+name: Deepa
+min_llm_calls: 1
+lines:
+  - haan boliye
+  - haan
+  - haan
+  - bill toh teen hazaar ke aas paas aata hai
+  - dekhiye main thoda soch raha tha, filhaal rehne dijiye, dhanyavaad
+  - nahi nahi, mujhe is mein interest nahi hai
+  - bilkul nahi chahiye ye sab, dobara mat poochna
+expect:
+  outcome: not_qualified
+  sub_outcome: Not Interested

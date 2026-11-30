@@ -1,0 +1,9 @@
+# Ashwin's sentence: "mera BESCOM ka monthly bill 3000 aata hai". The bill AND the electricity company are captured, so the
+# discom question is never asked.
+name: Ashwin
+lines: [haan, haan, haan, haan, mera BESCOM ka monthly bill 3000 aata hai, haan hai, lanter, 400 sqft, independent house, mere naam par, "411038", is mahine, haan, pehla, nahi]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, discom: BESCOM, slot: 1}
+  bot_lines_absent: [ask_discom, ask_discom_city]

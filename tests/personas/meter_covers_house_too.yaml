@@ -1,0 +1,8 @@
+# "ghar aur meter dono mere naam par": nothing left to ask about names.
+name: Anita
+lines: [haan, haan, haan, haan, "3000", ghar aur meter dono mere naam par hai, lanter, 400 sqft, independent house, "411038", MSEDCL, is mahine, haan, pehla, nahi]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {name_match: self, slot: 1}
+  bot_lines_absent: [ask_name_match, ask_house_name]

@@ -1,0 +1,9 @@
+# "Not tomorrow, day after at noon": no extra questions, booked directly.
+name: Sneha
+lines: [haan, haan, haan, haan, "3000", haan hai, lanter, 400 sqft, independent house, "411038", "kal available nahi hoon, parso dopahar", nahi]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {visit_day_label: परसों, slot: 2}
+  bot_lines: [close_recap_day]
+  bot_lines_absent: [ask_preferred_day, offer_slots_day]

@@ -1,0 +1,23 @@
+# Everything typed the way STT writes Hindi: Devanagari.
+name: Asha
+min_llm_calls: 1
+lines:
+  - हाँ बोलिए
+  - हाँ
+  - ठीक है बताइए
+  - बिल करीब तीन हज़ार आता है
+  - हाँ है
+  - छत पक्की है, लेंटर डला है
+  - लगभग पाँच सौ स्क्वायर फीट होगा
+  - अपना घर है, इंडिपेंडेंट
+  - मेरे नाम पर है
+  - महावितरण
+  - "411038"
+  - अगले महीने तक करवाना है
+  - लोन की ज़रूरत नहीं है
+  - दूसरा वाला ठीक रहेगा
+  - नहीं बस
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, roof_type: rcc, roof_area_sqft: 500, slot: 2}

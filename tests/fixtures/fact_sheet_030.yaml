@@ -1,0 +1,48 @@
+# The ONLY facts the Natural-mode responder may state about SolarSquare. Same approved set as the
+# rebuttals: nothing with a figure, a saving, a guarantee, an offer or any urgency.
+facts:
+  - id: free_visit
+    # Ashwin 2026-11-27: the quotation is given in the FIRST free visit (the consultant surveys the house and calculates the estimate)
+    text: "पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है. visit free है और इसमें कोई commitment नहीं है."
+  - id: financing
+    text: "EMI और financing के options उपलब्ध हैं. exact terms और eligibility expert visit पर बताई जाती हैं."
+  - id: end_to_end
+    text: "SolarSquare design से लेकर installation, subsidy का paperwork और maintenance तक सब खुद संभालती है."
+  - id: after_sales
+    text: "installation के बाद after-sales service और regular maintenance मिलती है, जिसमें सफ़ाई और health checks शामिल हैं."
+  - id: structural_check
+    text: "installation से पहले छत का structural assessment किया जाता है."
+  - id: wind
+    text: "mounting structure तेज़ हवा को ध्यान में रखकर design की जाती है और IIT Bombay से approved है."
+  - id: weather
+    text: "बादल या बारिश में भी panels बिजली बनाते हैं, बस थोड़ी कम, और grid backup भी रहता है."
+  - id: subsidy_process
+    text: "subsidy के कागज़ी process में SolarSquare मदद करती है. eligibility सरकार के मौजूदा नियमों पर निर्भर करती है."
+  - id: customers
+    text: "हमारे बहुत से customers संतुष्ट हैं."
+  - id: competitor
+    text: "चाहें तो हमारा free design देखने के बाद दूसरी कंपनियों से compare कर सकते हैं."
+
+# Slot times, spoken. The digit forms are the only numbers the responder may write besides numbers
+# the customer said themselves.
+slots:
+  - label: सुबह
+    spoken: "साढ़े नौ से साढ़े ग्यारह"
+    digits: ["9:30", "11:30"]
+  - label: दोपहर
+    spoken: "साढ़े बारह से साढ़े दो"
+    digits: ["12:30", "2:30"]
+  - label: शाम
+    spoken: "चार से छह"
+    digits: ["4", "6"]
+
+# What the responder must never say (the guardrail enforces the checkable ones).
+never:
+  - "prices, costs or any rupee amount"
+  - "savings, a lower bill, zero bill, payback"
+  - "discounts, offers, GST or subsidy amounts, guarantees, insurance"
+  - "free installation (only the VISIT is free)"
+  - "urgency, limited slots or limited-time offers"
+  - "that a visit or slot is confirmed (it is noted, and the team confirms on WhatsApp)"
+  - "that the caller is human, or any personal life story"
+  - "being an AI, unless the customer asked"

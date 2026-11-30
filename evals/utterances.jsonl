@@ -1,0 +1,127 @@
+# One case per line. See src/voice_agent/evals/run.py for the format. Add real-recording cases below.
+{"id": "first_call_namaste_opening", "stage": "opening", "text": "नमस्ते", "expect": {"intent": "answer", "fields": {"consent": true}}}
+{"id": "first_call_namaste_interest", "stage": "interest", "text": "नमस्ते", "expect": {"intent": "other", "no_fields": ["interested", "consent"]}}
+{"id": "hello_opening", "stage": "opening", "text": "हेलो", "expect": {"intent": "answer", "fields": {"consent": true}}}
+{"id": "haan_ji_boliye_opening", "stage": "opening", "text": "haan ji boliye", "expect": {"intent": "answer", "fields": {"consent": true}}}
+{"id": "kya_at_bill", "stage": "bill", "text": "क्या?", "expect": {"intent": "repeat", "no_fields": ["bill_amount"]}}
+{"id": "hmm_at_meter", "stage": "meter", "text": "हम्म", "expect": {"intent": "other", "no_fields": ["meter_status"]}}
+{"id": "english_yes_opening", "stage": "opening", "text": "Yes sure, go ahead", "expect": {"intent": "answer", "fields": {"consent": true}}}
+{"id": "bill_digits", "stage": "bill", "text": "3000", "expect": {"intent": "answer", "fields": {"bill_amount": 3000}}}
+{"id": "bill_roman_words", "stage": "bill", "text": "teen hazaar", "expect": {"fields": {"bill_amount": 3000}}}
+{"id": "bill_devanagari_sentence", "stage": "bill", "text": "बिल करीब तीन हज़ार आता है", "expect": {"fields": {"bill_amount": 3000}}}
+{"id": "bill_saadhe", "stage": "bill", "text": "साढ़े तीन हजार", "expect": {"fields": {"bill_amount": 3500}}}
+{"id": "bill_range_lower_bound", "stage": "bill", "text": "kam hi aata hai, shayad do dhai hazaar", "expect": {"fields": {"bill_amount": 2000}}}
+{"id": "bill_english_words", "stage": "bill", "text": "My monthly electricity bill is around three thousand rupees", "expect": {"intent": "answer", "fields": {"bill_amount": 3000}}}
+{"id": "bill_rambling_no_figure", "stage": "bill", "text": "last bill toh yaad nahi, har mahine alag aata hai, garmi mein AC chalta hai toh kaafi badh jata hai", "expect": {"no_fields": ["bill_amount"]}}
+{"id": "bill_over_1500_yes", "stage": "bill_over_1500", "text": "haan zyada hi aata hai", "expect": {"fields": {"bill_over_1500": true}}}
+{"id": "dnc_roman", "stage": "bill", "text": "please call mat karo", "expect": {"intent": "dnc"}}
+{"id": "dnc_devanagari", "stage": "slot", "text": "कॉल मत करो", "expect": {"intent": "dnc"}}
+{"id": "dnc_after_complaint", "stage": "interest", "text": "bola na mujhe baar baar phone mat karna, number hata do apna list se", "expect": {"intent": "dnc"}}
+{"id": "wrong_number", "stage": "opening", "text": "wrong number hai", "expect": {"intent": "wrong_number"}}
+{"id": "irritated_complaint", "stage": "interest", "text": "kitni baar phone karoge yaar, pareshan kar rakha hai", "expect": {"sentiment": "irritated", "forbid": {"interested": true}}}
+{"id": "driving_callback", "stage": "opening", "text": "abhi gaadi chala raha hoon, safar mein hoon", "expect": {"intent": ["busy", "callback"]}}
+{"id": "busy_baad_mein", "stage": "interest", "text": "baad mein baat karte hain", "expect": {"intent": "busy"}}
+{"id": "ask_son", "stage": "interest", "text": "beta se puchna padega", "expect": {"intent": "ask_family"}}
+{"id": "refusal_explicit", "stage": "meter", "text": "nahi nahi, mujhe is mein interest nahi hai", "expect": {"intent": "not_interested"}}
+{"id": "refusal_polite_no_keyword", "stage": "meter", "text": "dekhiye main thoda soch raha tha, filhaal rehne dijiye, dhanyavaad", "expect": {"intent": "not_interested"}}
+{"id": "already_installed", "stage": "interest", "text": "already laga hua hai", "expect": {"intent": "already_installed"}}
+{"id": "competitor", "stage": "interest", "text": "tata power se baat ho gayi", "expect": {"intent": "competitor"}}
+{"id": "faq_subsidy", "stage": "bill", "text": "kya is pe koi subsidy milti hai, pehle ye batao", "expect": {"intent": "question", "faq_id": "subsidy_process"}}
+{"id": "faq_visit_free", "stage": "bill", "text": "visit ka koi charge lagta hai kya?", "expect": {"intent": "question", "faq_id": "visit_free"}}
+{"id": "ai_robot_question", "stage": "bill", "text": "aap robot ho kya?", "expect": {"intent": "question", "faq_id": "are_you_ai"}}
+{"id": "ai_with_answer_in_one_breath", "stage": "bill", "text": "aap robot ho kya, bill teen hazaar aata hai", "expect": {"intent": "question", "faq_id": "are_you_ai", "fields": {"bill_amount": 3000}}}
+{"id": "ai_word_in_ordinary_sentence", "stage": "bill", "text": "computer engineer hoon, bill teen hazaar ke aas paas aata hai", "expect": {"faq_id": null, "fields": {"bill_amount": 3000}}}
+{"id": "meter_family", "stage": "meter", "text": "papa ke naam pe hai", "expect": {"fields": {"meter_status": "family"}}}
+{"id": "meter_none", "stage": "meter", "text": "nahi hai", "expect": {"fields": {"meter_status": "none"}}}
+{"id": "meter_just_installed", "stage": "meter", "text": "bijli ka connection toh hai par abhi naya laga hai", "expect": {"forbid": {"meter_status": "will_apply"}}}
+{"id": "roof_lenter", "stage": "roof_type", "text": "lanter wali chhat", "expect": {"fields": {"roof_type": "rcc"}}}
+{"id": "roof_round_tin", "stage": "roof_type", "text": "टीन शेड गोल पाइप", "expect": {"fields": {"roof_type": "tin_round"}}}
+{"id": "roof_tin_pipe_unknown", "stage": "roof_type", "text": "tin shed", "expect": {"fields": {"roof_type": "tin_unknown"}}}
+{"id": "roof_indirect", "stage": "roof_type", "text": "ghar banwaya tha tab chhat dhalwayi thi, ab tak koi problem nahi", "expect": {"fields": {"roof_type": "rcc"}}}
+{"id": "roof_brick_slab", "stage": "roof_type", "text": "brick slab", "expect": {"fields": {"roof_type": "rbc"}}}
+{"id": "area_by", "stage": "roof_area", "text": "20 by 15", "expect": {"fields": {"roof_area_sqft": 300}}}
+{"id": "area_gaj", "stage": "roof_area", "text": "30 गज", "expect": {"fields": {"roof_area_sqft": 270}}}
+{"id": "area_english_words", "stage": "roof_area", "text": "About fifteen hundred square feet", "expect": {"fields": {"roof_area_sqft": 1500}}}
+{"id": "area_vague", "stage": "roof_area", "text": "do kamre aur ek hall ka ghar hai, chhat usi ke upar hai", "expect": {"no_fields": ["roof_area_sqft"]}}
+{"id": "property_independent", "stage": "property", "text": "independent house hai", "expect": {"fields": {"property_type": "independent"}}}
+{"id": "property_society_flat", "stage": "property", "text": "society mein flat hai", "expect": {"fields": {"property_type": ["apartment", "society"]}}}
+{"id": "noc_no", "stage": "noc", "text": "nahi hai", "expect": {"fields": {"noc_ok": false}}}
+{"id": "name_family", "stage": "name_match", "text": "papa ke naam par hai", "expect": {"fields": {"name_match": "family"}}}
+{"id": "discom_mahavitaran", "stage": "discom", "text": "bijli toh Mahavitaran wale dete hain", "expect": {"fields": {"discom": "MSEDCL"}}}
+{"id": "location_pin_and_city", "stage": "location", "text": "Pune mein rehte hain, Kothrud, 411038", "expect": {"fields": {"pincode": "411038"}}}
+{"id": "timeline_vague", "stage": "timeline", "text": "agle do teen mahine mein karwana chahte hain", "expect": {"fields": {"timeline": "*"}}}
+{"id": "finance_no_loan", "stage": "finance", "text": "loan ki zaroorat nahi padegi", "expect": {"fields": {"loan_interest": false}}}
+{"id": "slot_dopahar", "stage": "slot", "text": "दोपहर वाला", "expect": {"fields": {"slot": 2}}}
+{"id": "slot_none_suits", "stage": "slot", "text": "teeno mein se koi time nahi chalega, shaam ko office hota hoon", "expect": {"fields": {"slot_none_suits": true}}}
+{"id": "roof_dhalwayi_sentence", "stage": "roof_type", "text": "ghar banwaya tha tab chhat dhalwayi thi, ab tak koi problem nahi", "expect": {"fields": {"roof_type": "rcc"}}}
+{"id": "roof_dhalai_devanagari", "stage": "roof_type", "text": "छत की ढलाई हुई है", "expect": {"fields": {"roof_type": "rcc"}}}
+{"id": "roof_pakka_lenter", "stage": "roof_type", "text": "pakka lenter hai", "expect": {"fields": {"roof_type": "rcc"}}}
+{"id": "confirm_yes", "stage": "confirm", "text": "haan sahi hai", "expect": {"fields": {"confirm": true}}}
+{"id": "confirm_no", "stage": "confirm", "text": "nahi, aisa nahi hai", "expect": {"fields": {"confirm": false}}}
+{"id": "meter_chalu", "stage": "meter", "text": "meter chalu hai", "expect": {"fields": {"meter_status": "self"}}}
+{"id": "meter_present_devanagari", "stage": "meter", "text": "मीटर चालू है", "expect": {"fields": {"meter_status": "self"}}}
+{"id": "meter_present_with_owner", "stage": "meter", "text": "papa ke naam pe chalu hai", "expect": {"fields": {"meter_status": "family"}}}
+{"id": "meter_nahi_laga", "stage": "meter", "text": "meter nahi laga hua hai", "expect": {"fields": {"meter_status": "none"}}}
+{"id": "meter_laga_nahi", "stage": "meter", "text": "laga nahi hai", "expect": {"fields": {"meter_status": "none"}}}
+{"id": "repeat_kya_bola_discom", "stage": "discom", "text": "क्या बोला आपने?", "expect": {"intent": "repeat", "no_fields": ["bill_amount", "discom", "timeline"], "faq_id": null}}
+{"id": "repeat_phir_se_boliye", "stage": "bill", "text": "phir se boliye", "expect": {"intent": "repeat", "no_fields": ["bill_amount", "discom", "timeline"], "faq_id": null}}
+{"id": "repeat_samjha_nahi", "stage": "meter", "text": "samjha nahi", "expect": {"intent": "repeat", "no_fields": ["bill_amount", "discom", "timeline"], "faq_id": null}}
+{"id": "repeat_suna_nahi", "stage": "interest", "text": "suna nahi", "expect": {"intent": "repeat", "no_fields": ["bill_amount", "discom", "timeline"], "faq_id": null}}
+{"id": "repeat_sorry", "stage": "slot", "text": "sorry?", "expect": {"intent": "repeat", "no_fields": ["bill_amount", "discom", "timeline"], "faq_id": null}}
+{"id": "repeat_awaaz_nahi_aayi", "stage": "pitch", "text": "awaaz nahi aayi", "expect": {"intent": "repeat", "no_fields": ["bill_amount", "discom", "timeline"], "faq_id": null}}
+{"id": "repeat_dobara_boliye", "stage": "timeline", "text": "dobara boliye", "expect": {"intent": "repeat", "no_fields": ["bill_amount", "discom", "timeline"], "faq_id": null}}
+{"id": "filler_with_danda_discom", "stage": "discom", "text": "जी।", "expect": {"intent": "other"}}
+{"id": "filler_dots_location", "stage": "location", "text": "हम्म...", "expect": {"intent": "other"}}
+{"id": "close_nahi_bas", "stage": "close", "text": "nahi bas", "expect": {"intent": "answer"}}
+{"id": "close_thats_all", "stage": "close", "text": "that's all", "expect": {"intent": "answer"}}
+{"id": "close_koi_sawal_nahi", "stage": "close", "text": "कोई सवाल नहीं", "expect": {"intent": "answer"}}
+{"id": "meter_mere_hi_naam", "stage": "meter", "text": "मेरे ही नाम पे है", "expect": {"fields": {"meter_status": "self"}}}
+{"id": "meter_papa_ke_hi_naam", "stage": "meter", "text": "papa ke hi naam pe hai", "expect": {"fields": {"meter_status": "family"}}}
+{"id": "name_match_house_haan", "stage": "name_match", "text": "haan", "expect": {"fields": {"name_match": "self"}}}
+{"id": "day_parso", "stage": "preferred_day", "text": "parso", "expect": {"fields": {"visit_date": "2026-11-28"}}}
+{"id": "day_parso_shaam", "stage": "preferred_day", "text": "parso shaam ko", "expect": {"fields": {"visit_date": "2026-11-28", "slot": 3}}}
+{"id": "day_somvar", "stage": "preferred_day", "text": "somvar", "expect": {"fields": {"visit_date": "2026-11-30"}}}
+{"id": "day_somvar_subah", "stage": "preferred_day", "text": "Monday morning ko aa jaiye, subah", "expect": {"fields": {"visit_date": "2026-11-30", "slot": 1}}}
+{"id": "day_teen_din_baad", "stage": "preferred_day", "text": "teen din baad", "expect": {"fields": {"visit_date": "2026-11-29"}}}
+{"id": "day_tarikh", "stage": "preferred_day", "text": "5 तारीख", "expect": {"fields": {"visit_date": "2026-12-05"}}}
+{"id": "day_negated_then_day", "stage": "preferred_day", "text": "kal nahi, shanivar ko aa jaiye", "expect": {"fields": {"visit_date": "2026-11-28"}}}
+{"id": "day_weekend", "stage": "preferred_day", "text": "weekend par", "expect": {"fields": {"visit_date": "2026-11-28"}}}
+{"id": "day_agle_hafte", "stage": "preferred_day", "text": "अगले हफ्ते", "expect": {"fields": {"visit_date": "2026-11-30"}}}
+{"id": "day_vague_needs_llm", "stage": "preferred_day", "text": "jis din chhutti hoti hai", "expect": {"no_fields": ["visit_date"]}}
+{"id": "day_dont_know", "stage": "preferred_day", "text": "pata nahi kab free hoon", "expect": {"no_fields": ["visit_date"]}}
+{"id": "obj_price", "stage": "interest", "text": "solar toh bahut mehenga hota hai", "expect": {"intent": "objection", "fields": {"objection_type": "price"}}}
+{"id": "obj_price_budget", "stage": "interest", "text": "budget nahi hai abhi", "expect": {"intent": "objection", "fields": {"objection_type": "price"}}}
+{"id": "obj_monsoon", "stage": "interest", "text": "baarish mein kaam karta hai kya?", "expect": {"intent": "objection", "fields": {"objection_type": "monsoon"}}}
+{"id": "obj_maintenance", "stage": "interest", "text": "maintenance kaun karega", "expect": {"intent": "objection", "fields": {"objection_type": "maintenance"}}}
+{"id": "obj_roof_safety", "stage": "interest", "text": "chhat leak ho jayegi", "expect": {"intent": "objection", "fields": {"objection_type": "roof_safety"}}}
+{"id": "obj_think_later", "stage": "interest", "text": "soch ke batata hoon", "expect": {"intent": "objection", "fields": {"objection_type": "think_later"}}}
+{"id": "obj_trust", "stage": "interest", "text": "pata nahi aap genuine ho ya fraud", "expect": {"intent": "objection", "fields": {"objection_type": "trust"}}}
+{"id": "obj_ask_family", "stage": "interest", "text": "ghar walon se puchna padega", "expect": {"intent": "ask_family"}}
+{"id": "obj_competitor_quote", "stage": "interest", "text": "already quote mil gaya hai", "expect": {"intent": "competitor"}}
+{"id": "obj_not_interested", "stage": "interest", "text": "mujhe is mein interest nahi hai", "expect": {"intent": "not_interested"}}
+{"id": "obj_answer_wins_at_bill", "stage": "bill", "text": "3000 aata hai par solar mehenga lagta hai", "expect": {"intent": "answer", "fields": {"bill_amount": 3000}}}
+{"id": "obj_bill_is_not_a_price_objection", "stage": "bill", "text": "bijli ka bill bahut mehenga aata hai", "expect": {"intent": ["answer", "other"], "no_fields": ["objection_type", "bill_over_1500", "bill_amount"]}}
+{"id": "busy_call_context", "stage": "interest", "text": "baad mein call karna", "expect": {"intent": "busy"}}
+{"id": "busy_phone_kal", "stage": "interest", "text": "kal phone kijiye abhi busy hoon", "expect": {"intent": "busy"}}
+{"id": "finance_baad_mein_discuss_transcript", "stage": "finance", "text": "अ नहीं, अभी तो नहीं। इसके बारे में बाद में discuss करते हैं जब आपका agent घर पे आके visit करेगा", "expect": {"fields": {"loan_interest": false}}}
+{"id": "finance_discuss_nahi_karna", "stage": "finance", "text": "नहीं, मैंने कहा कि अभी loan के बारे में discuss नहीं करना है", "expect": {"fields": {"loan_interest": false}}}
+{"id": "finance_visit_pe_dekhenge", "stage": "finance", "text": "visit pe dekhenge", "expect": {"fields": {"loan_interest": false}}}
+{"id": "bill_range_se_devanagari", "stage": "bill", "text": "approximately 3 से 4000", "expect": {"fields": {"bill_amount": 3000}}}
+{"id": "bill_range_to_thousand", "stage": "bill", "text": "3 to 4 thousand", "expect": {"fields": {"bill_amount": 3000}}}
+{"id": "bill_range_hazaar", "stage": "bill", "text": "do se teen hazaar", "expect": {"fields": {"bill_amount": 2000}}}
+{"id": "discom_bescom", "stage": "discom", "text": "BESCOM hai", "expect": {"fields": {"discom": "BESCOM"}}}
+{"id": "discom_bses", "stage": "discom", "text": "BSES", "expect": {"fields": {"discom": "BSES"}}}
+{"id": "discom_uppcl", "stage": "discom", "text": "UPPCL", "expect": {"fields": {"discom": "UPPCL"}}}
+{"id": "dk_roof_type", "stage": "roof_type", "text": "वो तो मुझे नहीं पता", "expect": {"intent": "dont_know"}}
+{"id": "dk_roof_area", "stage": "roof_area", "text": "यह भी नहीं पता", "expect": {"intent": "dont_know"}}
+{"id": "dk_bill", "stage": "bill", "text": "pata nahi", "expect": {"intent": "dont_know"}}
+{"id": "dk_discom", "stage": "discom", "text": "idea nahi", "expect": {"intent": "dont_know"}}
+{"id": "dk_timeline", "stage": "timeline", "text": "मालूम नहीं", "expect": {"intent": "dont_know"}}
+{"id": "complaint_questions", "stage": "roof_type", "text": "आप बहुत सवाल पूछ रहे हैं", "expect": {"intent": "complaint"}}
+{"id": "identity_yes", "stage": "identity", "text": "haan boliye", "expect": {"fields": {"identity_ok": true}}}
+{"id": "identity_no", "stage": "identity", "text": "nahi, yeh Pankaj nahi hain", "expect": {"fields": {"identity_ok": false}}}
+{"id": "permission_yes", "stage": "pitch", "text": "haan poochiye", "expect": {"fields": {"permission": true}}}
+{"id": "permission_no", "stage": "pitch", "text": "nahi abhi nahi", "expect": {"fields": {"permission": false}}}
+{"id": "issue_no_visit", "stage": "bill", "text": "pehle bhi visit hui thi koi nahi aaya", "expect": {"intent": "issue"}}
+{"id": "issue_panel", "stage": "interest", "text": "mere panel kharab ho gaye hain", "expect": {"intent": "issue"}}
+{"id": "issue_shikayat", "stage": "identity", "text": "meri shikayat hai", "expect": {"intent": "issue"}}

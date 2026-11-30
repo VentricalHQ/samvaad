@@ -1,0 +1,8 @@
+# Domain terms passed to Sarvam real-time STT as `keyterms`, to bias recognition toward words the
+# model tends to mis-hear in Hinglish calls. Limits (sarvamai 0.1.49, model saaras:v4): at most 50 terms
+# in total, each at most 64 characters. Groups are only for readability; they are flattened in order.
+discoms: [MSEDCL, BESCOM, TPDDL, BSES, MPEB, UPPCL, PSPCL, JVVNL, TSSPDCL, Adani Electricity, Tata Power]
+roof: [RCC, लेंटर, लिंटर, lanter, lenter, linter, टीन शेड, पतरा, गट्टरपट्टी, गार्डर पट्टी, पट्टी वाली छत, चौकोर pipe, गोल pipe]
+units: [गज, sq ft, square feet]
+solar: [solar, panel, subsidy, PM Surya Ghar, EMI, loan, NOC, meter, pincode, SolarSquare]
+slots: [सुबह, दोपहर, शाम]

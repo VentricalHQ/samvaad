@@ -1,0 +1,17 @@
+# Two long answers cover the bill, the electricity company, the city, the house, the meter, the roof, the area and the timeline.
+# After the permission only the roof type and size are asked, together, and the visit is offered.
+name: Naveen
+lines:
+  - haan
+  - haan
+  - mera monthly bill 3000 aata hai BESCOM ka, hum Bangalore mein independent house mein rehte hain, meter mere naam pe hai
+  - haan
+  - lanter ki chhat hai, 400 sqft ke aas paas, is mahine solar lagwana chahte hain
+  - doosra
+  - nahi bas
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, discom: BESCOM, city: Bangalore, property_type: independent, meter_status: self, roof_type: rcc, roof_area_sqft: 400, timeline: is mahine, slot: 2}
+  bot_lines: [ask_roof_combo, close_offer, close_recap_2]
+  bot_lines_absent: [ask_bill, ask_meter, ask_property, ask_location, ask_roof_type, ask_roof_area, ask_discom, ask_timeline, ask_finance, ask_name_match, ask_house_name]

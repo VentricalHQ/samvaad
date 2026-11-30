@@ -1,0 +1,9 @@
+# The customer names tomorrow afternoon while talking at the start: at the close it is confirmed, not offered again.
+name: Rajesh
+lines: [haan, haan, "कल दोपहर का time सही रहेगा, solar के बारे में जानना था", haan, "3000", mere naam par, lanter 400 sqft, independent house, "411038", haan theek hai, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {slot: 2}
+  bot_lines: [close_confirm_pref, close_recap_2]
+  bot_lines_absent: [close_offer]

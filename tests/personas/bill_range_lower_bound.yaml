@@ -1,0 +1,7 @@
+# "approximately 3 से 4000" is 3000 (the lower bound, with the thousand the upper bound spells out), not 4000.
+name: Prakash
+lines: [haan, haan, haan, haan, "approximately 3 से 4000", haan hai, lanter, 400 sqft, independent house, "411038", pehla, nahi]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, slot: 1}

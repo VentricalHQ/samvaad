@@ -1,0 +1,8 @@
+# "No, don't call later": one more try, and the call carries on to a normal outcome. (The bill was asked twice without an answer, so it is
+# left for the visit; nothing is disqualified on it.)
+name: Rita
+lines: [haan, haan, haan, haan, hmm, hmm, hmm, nahi, "haan hai", lanter 400 sqft, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  bot_lines: [reask_prefix, skip_kind, noisy_line_close]

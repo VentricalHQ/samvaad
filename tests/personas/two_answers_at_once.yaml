@@ -1,0 +1,7 @@
+# Bill and roof type in one answer: the next question is the roof size (what they talked about), then the rest in the usual order.
+name: Vikram
+lines: [haan, haan, haan, haan, "bill 3000 hai, lanter ki chhat", 400 sqft, haan hai, independent house, "411038", pehla, nahi]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, roof_type: rcc, slot: 1}

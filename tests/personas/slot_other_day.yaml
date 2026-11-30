@@ -1,0 +1,9 @@
+# Tomorrow does not suit: ask for a day, offer that day's windows, book it (the recap speaks the day).
+name: Rohit
+lines: [haan, haan, haan, haan, "3000", haan hai, lanter, 400 sqft, independent house, "411038", kal nahi, parso, shaam, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {visit_day_label: परसों, slot: 3, slot_label: 4–6 PM}
+  bot_lines: [ask_preferred_day, offer_slots_day, close_recap_day]
+  bot_lines_absent: [close_recap_3]

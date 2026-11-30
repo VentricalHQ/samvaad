@@ -1,0 +1,8 @@
+# The bill is unclear twice: one re-ask (with a reason, other wording), then a kind line and on; the call is never handed over or disqualified.
+name: Mohan
+lines: [haan, haan, haan, haan, blah blah blah blah blah, blah blah blah blah blah, haan hai, lanter 400 sqft, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  bot_lines: [reask_prefix, skip_kind]
+  bot_lines_absent: [handover, nq_close]

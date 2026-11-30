@@ -1,0 +1,7 @@
+# "Is that Kiran?" "wrong number": asked once more, then it is a wrong number.
+name: Kiran
+lines: [wrong number hai, wrong number hai]
+expect:
+  outcome: wrong_number
+  sub_outcome: Wrong Number
+  bot_lines: [wrong_number_close]

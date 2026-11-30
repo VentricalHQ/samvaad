@@ -1,0 +1,1727 @@
+# Approved lines for the lead-qualification call, written the way a friendly human tele-caller talks.
+# Rules: Hindi in Devanagari, English in Latin; short, warm sentences; no money figures or offers
+# or promises (see tests/test_content.py); every ask_* line ends with one question and has 2-3
+# variants so repeats differ. Nothing here may claim or imply being human; only `are_you_ai` mentions AI.
+# The script's version (semver) and what changed in it. Bump it with every script change; calls are stamped with it, plus a content hash.
+# 2.0.0 turn rules: a bot turn is at most 2 utterances, each ≤18 words, ≤30 words together (an echo/answer + the question; call-ending replies exempt); every ask_* variant
+# has one "?" and at most 15 words. Context variants: after_<stage> (the question right after an answer at <stage>; roof_* = roof),
+# return (the question again after a detour), motive_<kind> / after_family (pitch_visit only). Claims cite their source in a comment.
+# Semantic versioning (the script store decides the bump from what changed; see voice_agent/script_store.py):
+#   MAJOR X.0.0  the conversation structure or flow behaviour changed in a way that needs code (stages, order, gates, moods the controller
+#                must know), or a line id the code references was removed or renamed. Only by import with the code, never from a UI edit.
+#   MINOR x.Y.0  a backward-compatible addition (a new variant or mood on a line, a new Q&A topic or objection reply, a new optional line the
+#                code already supports), a meaning change to a locked line (confirmed), or a variant removed (a mood keeps at least one).
+#   PATCH x.y.Z  wording that keeps the meaning: rephrasing, shortening, a typo, a gender fix, a conversion fix.
+# An edit with both minor and patch changes is one minor bump. Add an entry below for every version, and cite the rule.
+# Metadata (languages, the note) is not content: changing it on an existing version is a metadata update, never a new version.
+# Languages the script speaks (metadata, not content: it is not part of the hash and never makes a version). Spoken Hindi in Devanagari with English
+# product terms. An English request gets the `fallback` line, then a callback ("Language - English"); anything else (Marathi...) is a callback ("Language - Other").
+# 10.0.0: OUR script (family own), built from the top Hot calls; the SOP script is family sop (content/v9)
+family: own
+persona: any
+languages:
+  spoken: [hi]
+  fallback: language_english_close
+  other: "Language - Other"
+# Behaviour flags (Track A, 2499bc5): part of the stored content and the hash; changing them needs a major version.
+flow:
+  ack_rate: 0.35          # F19: humans open about 35-40% of turns with an ack word
+  house_after_meter: false # ownership is one question (ask_meter); name_match only when the meter owner is family or other
+  # 5.0.0 order from the blueprint (docs/superpowers/specs/2026-11-27-conversation-blueprint.md); location after slot = the address after booking
+  # 10.0.0 own order (the top Hot calls): timeline right after the pitch, then bill, govt meter, owner, house kind/NOC (a flat changes the roof questions), roof; every SOP gate is still asked
+  order: [pitch, timeline, bill, meter_present, meter, name_match, property, noc, roof_type, roof_pipe, roof_area, slot, location]
+  pitch_two_turns: true   # 8.0.0: pitch_visit (what you get, no question) is its own turn, then pitch_visit_2 (no charge + the check) after the reply
+  pitch_own_turn: true    # the pitch is its own turn ending with its check; the next question waits for the reply
+  timeline_alone: true    # ask_timeline right after the pitch, on its own turn; finance only when price or EMI comes up
+  questions_loop: true    # any_more_questions after each answer, invite_question for a bare yes; no cap line
+  negative_ack: true      # F17: an irritated customer or a second objection of another type gets ack_negative, then the next question brisk
+  bank_two_words: true    # a Q&A match needs two shared content words (replay)
+  note_questions: true    # a question nothing matches is noted for the expert and the call goes on
+  price_deflect_first: true # 7.0.0 (Ashwin): 1st price ask deflects to the first free visit, 2nd explains the factors and invites the bill, then the size from the bill, then the quotation call; never the same answer twice
+  concern_ladder: true    # 7.0.0: per topic per call, 1 = the rebuttal/answer, 2 = deep_<topic>, 3 = expert_callback_offer, then the callback (blueprint 13)
+  concern_net: true      # Track A keyword net: reads only a remark nothing else understood
+  tenant_flow: true       # a tenant: owner permission, can they get it, confirm, then the owner name and number (SOP: renting does not disqualify)
+script_version: 10.6.1
+changelog:
+  - version: 10.6.1
+    date: 2026-11-28
+    note: 'PATCH (10.6.0 -> 10.6.1; a gender fix that keeps the meaning). TECH-90: one script for every persona (persona: any). Every first-person gendered word is a slot {{g:FEMININE|MASCULINE}} (बात कर {{g:रही|रहा}} हूँ, {{g:सकती|सकता}}, {{g:करूँगी|करूँगा}}, मैं सही {{g:समझी|समझा}}, SolarSquare {{g:की|का}} AI assistant); words about other people are unchanged. Rendered female it is the {old} text, byte for byte; rendered male, the masculine forms. 48 slots in 43 lines.'
+  - version: 10.4.0
+    date: 2026-11-27
+    note: 'MINOR (10.0.0 -> 10.4.0): call endings (Ashwin). dnc_close promises no further calls (no callback, ever); refuse_close is a neutral thank-you with no promise about calls (a plain not-interested is a Future Follow Up in 90 days); new ask_competitor (already installed: the company, optional; kept as fields.competitor); new slot_noted and ask_any_date_time (the slot offer is never made a third time: any date and time is asked for and the team confirms on WhatsApp). Nothing else changed.'
+  - version: 10.0.0
+    date: 2026-11-27
+    note: 'MAJOR (8.0.0 -> 10.0.0; flow.order changes; family own). OUR script, from the top Hot calls, that still captures every SOP field. Keeps the 8.0.0 conversational order (timeline right after the pitch; house kind and society permission before the roof, since a flat changes the roof questions) and adds the govt-meter gate after the bill: ask_meter_present (a temporary or applied meter is Future Follow Up). ask_meter asks only whose name the meter is in. ask_roof_type tells लेंटर-ढलाई from ईंट-गाटर and टीन; ask_roof_type_help and ask_roof_area_help re-ask once when the customer does not know. Clarity: one question per line, no NOC/phase/kW jargon, the slot times spoken at the offer, the roof-access reminder at the close. Greeting, intro and pitch part 1 are 8.0.0; pitch part 2 ends with Visit रख दूँ?'
+  - version: 8.0.0
+    date: 2026-11-27
+    note: 'MAJOR (7.1.0 -> 8.0.0): flow flag pitch_two_turns. Ashwin found the opening abrupt ("there will be a visit for a survey"), so it now follows the top Hot human openings. greet_identity says the salutation, who Pari is and the name check in one turn, with morning, afternoon and evening moods picked by the clock (normal = नमस्ते, the fallback). intro is the purpose and intent check: the enquiry came in, are you planning solar at home. The pitch is two turns of what the customer gets: pitch_visit says the free visit (consultant sees the roof, which panels, what size), pitch_visit_2 says subsidy, warranty and the quotation in that visit, no charge, then the check. Survey is no longer the lead word.'
+  - version: 7.1.0
+    date: 2026-11-27
+    note: 'MINOR (7.0.0 -> 7.1.0): Q&A bank only. Ashwin asked to pose as a customer: 194 synthetic customer questions in 10 themes (visit, cost, roof, performance, maintenance, company, process, net metering, battery, other). New topics visit_necessary, visit_params (roof strength, shadow, space, connection), visit_duration (defers: the KB has no duration), visit_who, reschedule; Roman and Devanagari phrasings for 45 topics. low_upfront (how much to pay upfront, advance, booking amount) gives no number and no low-upfront claim: the consultant explains the payments (Ashwin). With the two-word matcher, the synthetic list goes from 28% to 86% matched to the right topic (written by the same author, so optimistic; Track A eval on real concerns is the real test).'
+  - version: 7.0.0
+    date: 2026-11-27
+    note: 'MAJOR (6.0.0 -> 7.0.0; the flow flag changes: price_deflect_first replaces price_ladder, subsidy_cap removed). Ashwin: the quotation is given in the FIRST free visit (the consultant surveys the house and calculates the estimate): pitch_visit, faq visit_process, close_offer_day, pitch_short and the bank answers no longer mention a second visit. Price ladder in his order: price_deflect, then price_factors + price_factors_ask (the Ashwin explanation in two utterances: phase, kW, roof capacity; then the first-visit estimate + the bill invite), then price_size_only (size from the bill, no subsidy figure), then price_quote_callback ("आपको number चाहिए…"), then expert_callback_offer. Concern ladder (Ashwin, demo): deep_<topic> lines for 14 topics as step 2, expert_callback_offer as step 3 (flow flag concern_ladder). From the satisfaction study (blueprint 12): offer_callback_later (a soft future callback after a second not-interested), rebuttal_trust a concrete next step.'
+  - version: 6.0.0
+    date: 2026-11-27
+    note: 'MAJOR (5.0.0 -> 6.0.0): includes 5.1.0 below (the richer pitch, never imported on its own) plus a price ladder after Ashwin asked for the cost six times and got five deflections (call 20261127-041955-4416). First ask: price_bridge_ask (cost depends on size, the bill gives the size). Bill known: price_size_estimate with {kw} from the KB 8 published bill-to-size examples and {subsidy_cap} from config (KB 10: up to the PM Surya Ghar cap, never guaranteed). Second ask: price_quote_callback. Third: price_handover_offer. refuse_close for "बात नहीं करनी". price_range is a placeholder, unused until Ashwin approves ranges. expert_callback_offer when someone asks for a person (no live transfer). Flow: price_ladder, subsidy_cap. filler_4 gets words again (an earlier जी cut left only an ellipsis, which TTS rejects). Numbers live in config, never in the text.'
+  - version: 5.1.0
+    date: 2026-11-27
+    note: 'Not imported, folded into 6.0.0. Was planned as MINOR (5.0.0 -> 5.1.0): a richer pitch from the human calls (blueprint §10). pitch_visit adds the two-step visit (team designs, then the expert explains cost and subsidy; top agents say it in 49% of reference calls vs 32% of Cold) and a credibility variant (end-to-end, from the fact sheet; no figures). rebuttal_price variant 1 says financing lowers the upfront amount (KB §11 safe wording, no zero-upfront promise). New bank topic low_upfront. जी fillers before a "।" removed (the earlier check missed them): 4.8% -> 6.1% of variants after the one-word acks are kept.'
+  - version: 5.0.0
+    date: 2026-11-27
+    note: 'MAJOR (4.0.0 -> 5.0.0): conversation order and lead-ins from 1,680 human calls (blueprint: docs/superpowers/specs/2026-11-27-conversation-blueprint.md), after Ashwin heard 4.0.0 as a checklist. Order (Track A flow): hook, pitch as its own turn with a check, timeline, bill, ownership as one question (house + meter), property, roof type + size, slot at about half the call, then the address (city, pincode) after the slot. ask_name_match only when the house owner is unclear. Goodbye: "आपका कीमती समय देने के लिए धन्यवाद, आपका दिन शुभ हो!" (Ashwin). Questions loop: any_more_questions re-asked after each answer, new invite_question for a bare yes, questions_cap_close unused. Branch-outs (blueprint §8): pitch_visit gets return variants (the pitch is where most customers branch out). No "X के लिए," reason formulas; questions short and direct with the echo as the lead-in.'
+  - version: 4.0.0
+    date: 2026-11-27
+    note: 'MAJOR (3.0.0 -> 4.0.0): includes everything listed under 3.1.0 below (never imported on its own, because its new flow flags need a major), plus the tenant flow (Ashwin decision; Track A 6d6a0d9): flag tenant_flow replaces the 3.1.0 rent_check, and ask_owner_permission replaces ask_rent_permission (removed); ask_owner_permission, ask_can_get_permission, confirm_no_permission (confirm before disqualifying), ask_owner_name, ask_owner_phone, confirm_owner_phone, owner_referral_close. Bank: call_recorded stays honest, only when asked, never announced (Ashwin: "Stay honest with the call recorded question"), shortened and without the opening जी.'
+  - version: 3.1.0
+    date: 2026-11-27
+    note: 'Not imported, folded into 4.0.0. Was planned as MINOR (3.0.0 -> 3.1.0): from Track A bot-vs-human replay (docs/superpowers/specs/2026-11-27-bot-vs-human-replay.md). Questions that follow an echo trimmed to at most 10 words (empathetic and close_offer at most 12), since bot turns were 15-17 words vs 11-14 for humans; ask_bill_over_1500 no longer a tag question (a reflexive हाँ would pass the bill gate). "है ना?" variants on callback_confirm, close_confirm_pref, ask_continue_ok (F18, lines that already wait for a yes). Bank: Roman/mixed phrasings for price_total, visit_free, company_background, city_coverage, system_size, customers_trust, local_vendor_compare; new topics quotation_request (defers price to the expert visit) and visit_confirm (team confirms on WhatsApp). जी cut from about 29% of variants to about 5% (human agents: about 9% of turns; Ashwin: the bot says ji too much): kept with the name, माफ़ कीजिए जी, जी हाँ, the greeting and the closing thanks; never as an opener on an ask or rebuttal, never twice in a line. Rebuttal/reassure bank rows that changed are script: 3. Flags from the replay (Track A): bank_two_words, note_questions, rent_check with the new line ask_rent_permission (SOP: a tenant is not disqualified; the owner permission is the NOC).'
+  - version: 3.0.0
+    date: 2026-11-27
+    note: 'MAJOR (2.2.0 -> 3.0.0): a flow: block turns on behaviour that needs code (Track A 2499bc5): ack_rate 0.35 (F19), house_after_meter, negative_ack (F17, new line ack_negative). F16 shorter turns, from the human median of 11 words per turn (p75 19): pitch_visit variants at most 11 words and after_pitch asks at most 9, so pitch plus first question is at most 20 (was 27); return variants at most 9, so a detour answer plus the way back stays at most 25. ask_roof_combo after_pitch/return now ask only the roof type (the area is asked by ask_roof_area when missing). Bank: questions.yaml answers over 15 words get script: 3 rows (45 rows, at most 15 words) so a bank answer plus the return question stays at most 25; script 2 keeps its rows. Findings: docs/superpowers/specs/2026-11-27-script-v2.1-findings.md.'
+  - version: 2.2.0
+    date: 2026-11-27
+    note: 'MINOR (2.1.0 -> 2.2.0): new variants on existing lines, plus a patch rewording of two pooled acks (folded in). From the second pass over the human calls (findings doc §8-§12): pooled acks ack_3 and ack_5 become "ओके जी" / "ओके" (humans open 8-12% of turns with ओके and almost never with बढ़िया or बिल्कुल); a "... है ना?" variant on confirm_bill_low and confirm_area_small, meaning unchanged (not on the negative confirms: a हाँ to a negative tag question is ambiguous and they gate a disqualification) (good agents ask 14-15% of questions as tag questions, Pari 4%); a softener variant ("बस एक छोटी सी बात") on ask_meter and ask_property empathetic.'
+  - version: 2.1.0
+    date: 2026-11-27
+    note: 'MINOR (2.0.0 -> 2.1.0): new variants and moods on existing lines (the reworded rebuttal_price variant is a patch, folded in). From 1,680 human calls (findings: docs/superpowers/specs/2026-11-27-script-v2.1-findings.md). Wording only, no new ids. Rebuttals get one variant each from the best-returning human replies: price turns into the reason for the visit, ask_family says only roof access is needed, not_interested says nothing is decided now, trust invites questions at the visit, roof_safety says the team checks the roof first. apology_short gets a variant that owns taking their time. brisk variants for ask_property, ask_noc, ask_discom, ask_timeline, ask_timeline_finance, ask_finance. repeat variants (plainer wording when asked to say it again) on ask_bill, ask_meter, ask_roof_combo; intro return variant for after a FAQ at the hook. Bank: price_total and emi_amount answers explain which visit gives the price.'
+  - version: 2.0.0
+    date: 2026-11-27
+    note: >-
+      MAJOR (1.0.0 -> 2.0.0): the flow needs code (hook instead of consent + open question, moods the controller selects, one-turn
+      timeline + finance, versioned banks). A conversation, not a questionnaire (design: docs/superpowers/specs/2026-11-27-script-v2-design.md).
+      intro ends with the enquiry hook (no time check, no open question); pitch_visit is the reason for the call;
+      pitch fragments are reasons inside questions (subsidy in ask_meter, expert visit in close_offer, EMI in rebuttal_price);
+      after_<stage> and return variants so transitions refer back and detours come back; summary read-back dropped;
+      close recaps split into short recap + close_whatsapp; busy gets a concrete time (callback_offer_time);
+      hook "no" path (enquiry_check, enquiry_denied_close), "not now" path (rebuttal_hook_later, ask_continue_ok);
+      rebuttals and faq answers cut to 2 short sentences, worded to the KB/fact sheet;
+      one light ask_timeline_finance turn before the close offer (Ashwin, Q1); bank rows tagged script: 2.
+      Unused from 2.0.0 (kept one version): ask_open, pitch_short, ask_permission, open_nothing_bridge,
+      say_back_bill_saving, summary_before_slots, recording_note, ask_pending_prefix.
+  - version: 1.0.0
+    date: 2026-11-27
+    note: the current script (free-flowing call, ask_open once, no recording note)
+lines:
+  # ---- 2.0.0 main thread: identity, intro + enquiry hook, pitch_visit, questions with echo/return, close ----------
+  - id: greet_identity
+    tone: warm
+    text:
+      # 8.0.0: salutation + who Pari is + name check, like the top Hot openings; Track A picks morning (<12:00 IST),
+      # afternoon (12:00-17:00), evening (otherwise); normal is the fallback
+      normal:
+        - "नमस्ते! मैं {agent} बात कर {g:रही|रहा} हूँ SolarSquare से। क्या मेरी बात {name} जी से हो रही है?"
+        - "नमस्ते, मैं {agent}, SolarSquare से। {name} जी से बात हो रही है न?"
+      morning:
+        - "Good morning! मैं {agent} बात कर {g:रही|रहा} हूँ SolarSquare से। क्या {name} जी से बात हो रही है?"
+        - "Good morning, मैं {agent}, SolarSquare से। {name} जी बोल रहे हैं न?"
+      afternoon:
+        - "Good afternoon! मैं {agent} बात कर {g:रही|रहा} हूँ SolarSquare से। क्या {name} जी से बात हो रही है?"
+        - "Good afternoon, मैं {agent}, SolarSquare से। {name} जी बोल रहे हैं न?"
+      evening:
+        - "Good evening! मैं {agent} बात कर {g:रही|रहा} हूँ SolarSquare से। क्या {name} जी से बात हो रही है?"
+        - "Good evening, मैं {agent}, SolarSquare से। {name} जी बोल रहे हैं न?"
+
+  - id: identity_again
+    tone: warm
+    text:
+      normal:
+        - "{name} जी से बात हो सकती है?"
+        - "माफ़ कीजिए, क्या मैं {name} जी से ही बात कर {g:रही|रहा} हूँ?"
+        - "आप {name} जी बोल रहे हैं न?"
+
+  - id: intro
+    tone: warm
+    # 2.0.0: ends with the enquiry hook (yes = consent + interested); no "दो मिनट बात हो सकती है?" (good agents don't ask it).
+    # #1 follows the human intro pattern in the 347 calls: "मैं X बात कर रही हूँ Solar Square से" + "आपकी इंक्वायरी आई थी".
+    text:
+      return:
+        - "तो, आपने solar के बारे में enquiry की थी न?"
+      # 8.0.0: Pari already said who she is in greet_identity; this is the purpose + intent check
+      normal:
+        - "आपकी solar के लिए enquiry आई थी। आप घर पर solar लगवाने का plan कर रहे हैं?"
+        - "आपने घर पर solar के लिए enquiry की थी। आप plan कर रहे हैं?"
+      empathetic:
+        - "आपकी solar की enquiry आई थी। घर पर लगवाने का सोच रहे हैं?"
+      brisk:
+        - "आपकी solar enquiry के लिए call किया है। घर के लिए plan है?"
+
+  # ---- 2.0.0: the hook answered with "no / I didn't ask": one check, then a polite close (never a callback) --------
+  - id: enquiry_check
+    tone: warm
+    text:
+      normal:
+        - "इस number से solar की enquiry आई थी। आप घर के लिए सोच रहे हैं?"
+        - "शायद घर में किसी ने पूछा हो। आप solar के बारे में सोच रहे हैं?"
+
+  - id: enquiry_denied_close
+    tone: empathetic
+    text:
+      normal:
+        - "ठीक है, माफ़ कीजिए परेशान किया। धन्यवाद!"
+
+  # "हाँ पूछा था, पर अभी नहीं चाहिए": one soft line (counts as the think_later rebuttal), then may we go on
+  - id: rebuttal_hook_later
+    tone: warm
+    # source: fact_sheet free_visit ("visit free है और इसमें कोई commitment नहीं है")
+    text:
+      normal:
+        - "कोई बात नहीं। Visit free है, बस design देख लीजिए, लगवाना बाद में तय कीजिए।"
+        - "कोई जल्दी नहीं। Visit free है और कोई commitment नहीं।"
+
+  - id: ask_continue_ok
+    tone: warm
+    text:
+      normal:
+        - "तो दो-तीन बातें पूछ लूँ?"
+        - "तो बस दो-तीन बातें पूछ लूँ, ठीक है?"
+        - "तो दो-तीन बातें पूछ लूँ, ठीक है ना?"
+      continue:
+        - "अच्छा, तो दो-तीन बातें पूछ लूँ?"
+
+  # ---- 2.0.0: the reason for the call, said once on the turn after the hook; motive say-backs are its variants -------
+  # source: fact_sheet free_visit, LRM PITCH ("First visit main hum apki roof ki feasibility and shadow analysis karte hai... design")
+  # Followed in the same turn by the first question in its after_pitch variant (turn cap: 2 utterances, ~25 words).
+  - id: pitch_visit
+    tone: warm
+    # 8.0.0 pitch_two_turns, part 1: what the customer gets, a statement with no question (top Hot pitch:
+    # "ek meeting hota hai, jisme aapko sara cheez bataya jayega: kaun se company ke panel...")
+    text:
+      normal:
+        - "तो पहले एक free visit होती है। हमारे consultant छत देखकर बताएँगे कि कौन से panels लगेंगे।"
+        - "इसके लिए पहले हमारे consultant घर आकर छत देखते हैं, और बताते हैं कि कितना बड़ा system लगेगा।"
+      brisk:
+        - "पहले एक free visit होती है, consultant छत देखकर सही system बताएँगे।"
+      motive_bill:
+        - "बिल समझ {g:गई|गया}। पहले एक free visit होती है, consultant छत देखकर सही system बताएँगे।"
+      motive_subsidy:
+        - "Subsidy में भी मदद करेंगे। पहले एक free visit होती है, consultant छत देखेंगे।"
+      motive_house:
+        - "अच्छा, नया घर! पहले एक free visit होती है, consultant छत देखकर system बताएँगे।"
+      motive_referral:
+        - "अच्छा, उन्होंने लगवाया! पहले एक free visit होती है, consultant छत देखकर system बताएँगे।"
+      motive_powercut:
+        - "ये consultant बताएँगे। पहले एक free visit होती है, उसमें वो छत देखेंगे।"
+      after_family:
+        - "घर के लिए, बढ़िया। पहले एक free visit होती है, consultant छत देखकर system बताएँगे।"
+      return:
+        - "तो जैसा बताया, पहले एक free visit होती है, consultant छत देखेंगे।"
+
+  - id: pitch_visit_2
+    tone: warm
+    # 8.0.0 pitch_two_turns, part 2: subsidy, warranty, the quotation in the first free visit (Ashwin), no charge, the check
+    # source: fact_sheet free_visit; KB warranty and subsidy help
+    text:
+      normal:
+        - "Subsidy और warranty भी समझाएँगे। उसी visit में quotation भी मिलेगा, कोई charge नहीं। उसके लिए बस कुछ छोटे सवाल पूछ लूँ?"
+        - "उसी visit में quotation भी मिलेगा, कोई charge नहीं। उसके लिए बस कुछ छोटे सवाल पूछ लूँ?"
+      brisk:
+        - "Quotation उसी visit में, कोई charge नहीं। उसके लिए बस कुछ छोटे सवाल पूछ लूँ?"
+      return:
+        - "Quotation उसी free visit में मिलेगा। उसके लिए बस कुछ छोटे सवाल पूछ लूँ?"
+  # UNUSED from 2.0.0 (kept one version so 1.x replays still resolve; remove in 2.1)
+  - id: recording_note
+    tone: warm
+    text:
+      normal:
+        - "और हाँ, quality के लिए call record हो रही है."
+        - "बस बता दूँ, quality के लिए यह call record हो रही है."
+
+  # UNUSED from 2.0.0 (kept one version so 1.x replays still resolve; remove in 2.1)
+  - id: ask_open
+    tone: warm
+    text:
+      normal:
+        - "तो बताइए। आप घर के लिए solar के बारे में क्या सोच रहे थे?"
+        - "आप अपने घर के लिए solar क्यों देख रहे थे, कुछ बताइए?"
+        - "तो solar को लेकर आपका क्या plan है?"
+      continue:
+        - "और बताइए, आप solar के बारे में क्या सोच रहे हैं?"
+        - "अच्छा, तो solar को लेकर आपका क्या plan है?"
+
+  # UNUSED from 2.0.0 (kept one version so 1.x replays still resolve; remove in 2.1)
+  - id: pitch_short
+    tone: enthusiastic
+    text:
+      normal:
+        - "पहली free visit में consultant घर का survey करके quotation बताएँगे।"
+      brisk:
+        - "पहली free visit में ही quotation मिल जाएगा।"
+
+  # UNUSED from 2.0.0 (kept one version so 1.x replays still resolve; remove in 2.1)
+  - id: ask_permission
+    tone: warm
+    text:
+      normal:
+        - "आपके घर के हिसाब से सही design बने, इसके लिए कुछ बातें पूछनी हैं। चार-पाँच छोटी बातें पूछ लूँ?"
+        - "अगर ठीक लगे तो दो-तीन बातें पूछ लूँ आपके घर के बारे में?"
+        - "मैं आपके घर के बारे में कुछ बातें पूछ {g:सकती|सकता} हूँ?"
+      continue:
+        - "और क्या मैं कुछ बातें पूछ लूँ, ताकि visit की सही तैयारी हो सके?"
+        - "अच्छा, तो दो-तीन बातें पूछ लूँ आपके घर के बारे में?"
+
+  - id: ask_roof_combo
+    tone: warm
+    # 10.0.0: the roof type only (one question per line; ईंट-गाटर told apart from लेंटर-ढलाई); the area is asked next
+    text:
+      normal:
+        - "छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+        - "आपकी छत लेंटर-ढलाई वाली है, ईंट-गाटर वाली, या टीन की?"
+        - "छत कैसी है, लेंटर-ढलाई, ईंट-गाटर, या टीन की?"
+      after_property:
+        - "अच्छा। छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      empathetic:
+        - "बस ये बताइए, छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      brisk:
+        - "छत लेंटर-ढलाई, ईंट-गाटर, या टीन की?"
+      continue:
+        - "और छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      return:
+        - "तो छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      repeat:
+        - "छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+
+  - id: ask_roof_type_help
+    tone: warm
+    text:
+      normal:
+        - "मतलब ऊपर सीमेंट-सरिया की ढलाई है, ईंटों पर गाटर-पट्टी है, या टीन की चादर?"
+        - "आसान भाषा में, छत सीमेंट की ढलाई है, ईंट-पट्टी की, या टीन की?"
+      continue:
+        - "और छत सीमेंट की ढलाई है, ईंट-गाटर की, या टीन की चादर?"
+
+  # 2.0.0: the expert visit is woven in here (it replaces the summary read-back). The slot booked is the FIRST visit.
+  # source: fact_sheet free_visit (quotation in the first free visit)
+  - id: owner_phone_go_ahead
+    tone: warm
+    text:
+      normal:
+        - "जी, बता दीजिए।"
+
+  - id: slot_explain
+    tone: warm
+    text:
+      normal:
+        - "ये free visit का time है, जिसमें consultant छत देखकर quotation देंगे। कौन सा time ठीक रहेगा?"
+
+  - id: off_topic
+    tone: warm
+    text:
+      normal:
+        - "माफ़ कीजिए, उस बारे में मैं नहीं बता {g:पाऊँगी|पाऊँगा}, मैं आपकी solar enquiry के लिए call कर {g:रही|रहा} हूँ।"
+
+  - id: close_offer
+    tone: warm
+    # 5.0.0: the visit was explained in the pitch, so no second explanation; the slot comes at about half the call
+    text:
+      normal:
+        - "बढ़िया। तो free visit का time तय कर लेते हैं। कल सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे, कौन सा ठीक है?"
+        - "अब free visit का time तय कर लेते हैं। कल सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे?"
+      after_roof:
+        - "ठीक है, अब free visit का time तय कर लेते हैं। कल सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे?"
+      brisk:
+        - "Free visit के लिए, कल सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे?"
+      continue:
+        - "तो free visit का time तय कर लेते हैं। कल सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे?"
+      after_finance:
+        - "वो expert visit पर बताएँगे। Free visit के लिए कल सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार?"
+      return:
+        - "तो free visit का time, कल सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार?"
+
+  - id: close_offer_day
+    tone: warm
+    text:
+      normal:
+        - "Visit में ही quotation मिलेगा। {day} सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार?"
+        - "{day} सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे, कौन सा ठीक है?"
+      brisk:
+        - "{day} सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे?"
+      continue:
+        - "तो {day} सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे?"
+      return:
+        - "तो {day} की visit, सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार?"
+
+  # source (reason): KB §8 Solar System Size ("sizing can depend on ... monthly electricity bill")
+  - id: ask_bill
+    tone: warm
+    # 5.0.0: the first qualification question (humans ask it before meter 89%, roof 76%, property 70%); no reason clause
+    text:
+      normal:
+        - "महीने का बिजली बिल कितना आता है?"
+        - "आपका बिल कितना आता है, महीने का?"
+        - "आपका महीने का बिल लगभग कितना आता है?"
+      after_timeline:
+        - "अच्छा। और महीने का बिल कितना आता है?"
+      empathetic:
+        - "अंदाज़ा ही काफ़ी है, महीने का बिल कितना आता होगा?"
+      brisk:
+        - "बिल कितना आता है?"
+      continue:
+        - "और महीने का बिल कितना आता है?"
+      return:
+        - "तो बिल, महीने का कितना आता है?"
+      repeat:
+        - "महीने का बिजली बिल कितना आता है?"
+
+  - id: ask_bill_over_1500
+    tone: warm
+    text:
+      normal:
+        - "क्या महीने का बिल डेढ़ हज़ार से ज़्यादा आता है?"
+        - "अंदाज़े से, बिल डेढ़ हज़ार से ऊपर रहता है या कम?"
+        - "सही amount ज़रूरी नहीं। बिल डेढ़ हज़ार से ज़्यादा है?"
+      empathetic:
+        - "सही रकम ज़रूरी नहीं। बिल डेढ़ हज़ार से ज़्यादा आता है?"
+      continue:
+        - "और क्या बिल डेढ़ हज़ार से ज़्यादा आता है?"
+
+  # source (reason): KB §10 safe response ("SolarSquare states that it assists customers with subsidy paperwork")
+  # 9.0.0 SOP gate: a permanent govt meter. No = NQ No Govt Meter; temporary / applied / will apply = Future Follow Up (Ashwin)
+  - id: ask_meter_present
+    tone: warm
+    text:
+      normal:
+        - "क्या घर पर सरकारी बिजली का पक्का meter लगा है?"
+        - "आपके घर में बिजली विभाग का permanent meter लगा हुआ है?"
+        - "घर में सरकारी बिजली का meter लगा है, या अभी temporary है?"
+      after_bill:
+        - "अच्छा। घर पर सरकारी बिजली का पक्का meter लगा है?"
+      brisk:
+        - "सरकारी पक्का meter लगा है?"
+      continue:
+        - "और घर पर सरकारी बिजली का पक्का meter लगा है?"
+      return:
+        - "तो घर पर सरकारी पक्का meter लगा है?"
+      empathetic:
+        - "कोई बात नहीं। बस इतना बताइए, घर पर बिजली विभाग का meter लगा है?"
+      repeat:
+        - "मैं पूछ {g:रही|रहा} {g:थी|था}, घर पर सरकारी बिजली का पक्का meter लगा है?"
+
+  # 9.0.0: whose name the meter is in (informational, SOP Q6); the house follows in ask_name_match
+  - id: ask_meter
+    tone: warm
+    # 5.0.0: ownership as ONE question, house and meter together (humans: "meter property aapke naam pe?"); ask_name_match only if unclear
+    text:
+      normal:
+        - "ये बिजली का meter किसके नाम पर है?"
+        - "Meter आपके नाम पर है, या परिवार में किसी के?"
+        - "और ये meter किसके नाम पर लगा है?"
+      after_bill:
+        - "ठीक है। Meter किसके नाम पर है?"
+      empathetic:
+        - "बस एक बात, meter किसके नाम पर है?"
+      brisk:
+        - "Meter किसके नाम पर?"
+      continue:
+        - "और ये meter किसके नाम पर है?"
+      return:
+        - "तो meter किसके नाम पर है?"
+      repeat:
+        - "Meter किसके नाम पर है?"
+
+  - id: ask_roof_type
+    tone: warm
+    text:
+      normal:
+        - "Panels छत पर लगेंगे। छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+        - "और छत कैसी है, लेंटर-ढलाई, ईंट-गाटर, या टीन की?"
+        - "आपकी छत लेंटर-ढलाई वाली है, ईंट-गाटर वाली, या टीन की?"
+      empathetic:
+        - "बस ये जानना था, छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      brisk:
+        - "छत लेंटर-ढलाई, ईंट-गाटर, या टीन की?"
+      continue:
+        - "और छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      after_meter:
+        - "अब छत, लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      after_property:
+        - "अच्छा। छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      after_noc:
+        - "ठीक है। और छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+      return:
+        - "तो छत लेंटर-ढलाई की है, ईंट-गाटर की, या टीन की?"
+
+  - id: ask_roof_pipe
+    tone: warm
+    text:
+      normal:
+        - "Shed के नीचे के pipe चौकोर हैं या गोल?"
+        - "टीन किन pipes पर टिकी है, चौकोर या गोल?"
+        - "और shed वाले pipe चौकोर हैं या गोल?"
+      empathetic:
+        - "शेड को सहारा देने वाले pipe चौकोर हैं या गोल?"
+      continue:
+        - "और shed के pipe चौकोर वाले हैं या गोल वाले?"
+      return:
+        - "तो टीन के pipe चौकोर हैं या गोल?"
+
+  - id: ask_roof_area
+    tone: warm
+    text:
+      normal:
+        - "छत लगभग कितनी बड़ी होगी, कितने गज की?"
+        - "छत की लंबाई-चौड़ाई कितने feet होगी, अंदाज़ा बताइए?"
+        - "अंदाज़ा ही काफ़ी है। छत लगभग कितनी बड़ी होगी?"
+      empathetic:
+        - "अंदाज़ा ही काफ़ी है, छत की लंबाई और चौड़ाई कितनी होगी?"
+      brisk:
+        - "छत कितने गज की है?"
+      continue:
+        - "और छत लगभग कितने गज की होगी?"
+      after_meter:
+        - "और छत लगभग कितने गज की होगी?"
+      return:
+        - "तो छत का size, लगभग कितने गज होगी?"
+
+  # 9.0.0: the area is not known: one yes/no re-ask on the SOP threshold (twenty-eight gaj = about two hundred fifty sq ft); still unknown = book as unverified
+  - id: ask_roof_area_help
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं। अंदाज़े से, छत अट्ठाईस गज से बड़ी होगी?"
+        - "अंदाज़ा ही काफ़ी है। छत ढाई सौ square feet से बड़ी है?"
+      continue:
+        - "और अंदाज़े से, छत अट्ठाईस गज से बड़ी होगी?"
+
+  - id: ask_property
+    tone: warm
+    text:
+      normal:
+        - "घर independent है या apartment में?"
+        - "आप independent house में रहते हैं या apartment में?"
+        - "आपका अपना अलग घर है, या आप flat में रहते हैं?"
+      after_meter:
+        - "अच्छा। और घर independent है, या apartment में?"
+      empathetic:
+        - "बस एक बात, आपका घर independent है या apartment में?"
+      brisk:
+        - "घर independent है या apartment में?"
+      continue:
+        - "और घर independent है, या apartment में हैं?"
+      return:
+        - "तो घर independent है या apartment?"
+
+  - id: ask_noc
+    tone: warm
+    text:
+      brisk:
+        - "Society से छत की permission मिल जाएगी?"
+      normal:
+        - "Flat में छत society की होती है। वहाँ panel की permission मिल जाएगी?"
+        - "छत आपकी अपनी है, या society से permission लेनी होगी?"
+        - "छत पर panel लगाने की permission society से मिल जाएगी?"
+      empathetic:
+        - "छत आपकी अपनी है, या society से permission मिल सकती है?"
+      continue:
+        - "और छत की permission society से मिल जाएगी?"
+      return:
+        - "तो society से छत की permission मिल जाएगी?"
+
+  # ---- 4.0.0 tenant flow (Track A): renting doesn't disqualify; the owner's permission counts as the NOC --------------
+  - id: ask_owner_permission
+    tone: warm
+    text:
+      normal:
+        - "मकान मालिक से छत पर solar के लिए permission है?"
+        - "क्या owner से छत पर solar की permission मिली हुई है?"
+      brisk:
+        - "मालिक की permission है?"
+      continue:
+        - "और मकान मालिक से permission है?"
+      return:
+        - "तो मालिक की permission है?"
+
+  - id: ask_can_get_permission
+    tone: warm
+    text:
+      normal:
+        - "क्या आप मालिक से permission ले पाएँगे?"
+        - "मालिक से बात करके permission मिल सकती है?"
+      brisk:
+        - "Permission ले पाएँगे?"
+      return:
+        - "तो permission ले पाएँगे?"
+
+  # locked (confirm_ prefix): asked before a disqualification; a plain "सही?" form, never a negative "है ना?"
+  - id: confirm_no_permission
+    tone: empathetic
+    text:
+      normal:
+        - "मतलब मालिक से permission नहीं मिल पाएगी, सही?"
+        - "तो permission मिलना मुश्किल है, मैं सही {g:समझी|समझा}?"
+
+  - id: ask_owner_name
+    tone: warm
+    text:
+      normal:
+        - "मकान मालिक का नाम क्या है?"
+        - "Owner का नाम बता देंगे?"
+      brisk:
+        - "Owner का नाम?"
+
+  - id: ask_owner_phone
+    tone: warm
+    text:
+      normal:
+        - "क्या owner का phone number मिल सकता है?"
+        - "उनका number दे देंगे, हम खुद बात कर लेंगे?"
+      brisk:
+        - "उनका number?"
+
+  # {phone} is read back in groups by the code (e.g. "98765, 43210")
+  - id: confirm_owner_phone
+    tone: warm
+    text:
+      normal:
+        - "{phone}, सही है?"
+        - "मैंने {phone} लिखा है, सही?"
+
+  - id: owner_referral_close
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, हम owner से बात करने की कोशिश करेंगे। आपके समय के लिए धन्यवाद!"
+        - "ठीक है, owner से बात करने की कोशिश करेंगे। बहुत धन्यवाद!"
+
+  - id: ask_name_match
+    tone: warm
+    # 5.0.0: only when the ownership answer named the meter but not the house (humans almost never ask it: 8 of 116)
+    text:
+      normal:
+        - "और घर किसके नाम पर है?"
+        - "घर भी उन्हीं के नाम पर है, या किसी और के?"
+      continue:
+        - "और घर किसके नाम पर है?"
+      return:
+        - "तो घर किसके नाम पर है?"
+
+  - id: ask_meter_only
+    tone: warm
+    # 8.0.0 (Track A ownership fix): the ask_meter answer named only the house
+    text:
+      normal:
+        - "और बिजली का meter किसके नाम पर है?"
+        - "और meter किसके नाम पर है?"
+      return:
+        - "तो बिजली का meter किसके नाम पर है?"
+      repeat:
+        - "मैं पूछ {g:रही|रहा} {g:थी|था}, बिजली का meter किसके नाम पर है?"
+
+  - id: answer_roof_pakka
+    tone: warm
+    # 10.0.0: no longer implies RCC (an ईंट-गाटर roof is not qualified): the team sees the roof at the visit
+    text:
+      normal:
+        - "ये तो visit पर team छत देखकर ही बताएगी।"
+        - "छत कैसी है, ये visit पर team खुद देख लेगी।"
+
+  - id: ask_house_name
+    tone: warm
+    text:
+      normal:
+        - "और घर भी आपके ही नाम पर है?"
+        - "और घर किसके नाम पर है, आपके ही?"
+      continue:
+        - "अच्छा, तो घर किसके नाम पर है, आपके ही?"
+      return:
+        - "तो घर किसके नाम पर है?"
+
+  - id: ask_discom
+    tone: warm
+    text:
+      brisk:
+        - "बिजली कंपनी कौन सी है?"
+      normal:
+        - "और आपकी बिजली कंपनी कौन सी है?"
+        - "अच्छा, बिल किस बिजली कंपनी का आता है आपका?"
+        - "आपके यहाँ बिजली कौन सी company देती है?"
+      empathetic:
+        - "आपका बिजली का बिल किस कंपनी का आता है?"
+      continue:
+        - "और बिजली कंपनी कौन सी है आपकी?"
+
+  - id: ask_discom_city
+    tone: warm
+    text:
+      normal:
+        - "और आपकी बिजली कंपनी कौन सी है, जैसे {example}?"
+        - "तो बिल किस कंपनी का आता है, {example} या कोई और?"
+      empathetic:
+        - "आपका बिजली का बिल किस कंपनी का आता है, जैसे {example}?"
+      continue:
+        - "और बिजली कंपनी कौन सी है, {example} या कोई और?"
+
+  - id: ask_location
+    tone: warm
+    # 5.0.0: asked AFTER the slot, as the visit address (humans: after the slot offer in 22 of 31 calls); no "सही team के लिए"
+    text:
+      normal:
+        - "आपका शहर और pincode क्या है?"
+        - "घर किस शहर में है, pincode क्या है?"
+        - "किस city और pincode में है आपका घर?"
+      after_slot:
+        - "और घर किस शहर में है, pincode क्या है?"
+      empathetic:
+        - "घर किस शहर में है, और pincode याद हो तो?"
+      brisk:
+        - "शहर और pincode?"
+      continue:
+        - "और शहर और pincode क्या है?"
+      return:
+        - "तो शहर और pincode क्या है?"
+
+  - id: ask_timeline
+    tone: warm
+    # 5.0.0: right after the pitch is accepted (humans: the first question after the pitch, about agent turn 10)
+    text:
+      normal:
+        - "Solar कब तक लगवाने का सोच रहे हैं?"
+        - "मन में कब तक का plan है?"
+        - "कब तक लगवाना चाह रहे हैं?"
+      after_pitch:
+        - "तो solar कब तक लगवाने का सोच रहे हैं?"
+      brisk:
+        - "कब तक लगवाने का सोचा है?"
+      empathetic:
+        - "कोई जल्दी नहीं। बस अंदाज़ा, कब तक लगवाने का मन है?"
+      continue:
+        - "और solar कब तक लगवाने का सोच रहे हैं?"
+      return:
+        - "तो solar कब तक लगवाने का सोचा है?"
+
+  # source: fact_sheet financing (terms at the free visit)
+  - id: ask_finance
+    tone: warm
+    text:
+      brisk:
+        - "EMI या subsidy भी जाननी है?"
+      normal:
+        - "Visit पर expert EMI, subsidy भी बताते हैं, जानना चाहेंगे?"
+        - "और EMI या subsidy भी expert से समझना चाहेंगे?"
+        - "Financing या subsidy के बारे में भी जानना है?"
+      empathetic:
+        - "क्या EMI या subsidy की process भी जाननी है?"
+      continue:
+        - "और loan या subsidy की process जानना चाहेंगे?"
+      after_timeline:
+        - "और EMI या subsidy की जानकारी भी चाहिए होगी?"
+      return:
+        - "तो EMI या subsidy भी जानना चाहेंगे?"
+
+  # 2.0.0 (Ashwin, Q1): ONE light turn for timeline + finance, after the location and before close_offer; skipped when both were
+  # volunteered, when brisk or after a hurry. Caveat: a bare "हाँ" is ambiguous; take timeline only from a time phrase, finance only
+  # from an explicit EMI/loan yes/no. ask_timeline / ask_finance stay for their existing uses (finance after a price objection).
+  - id: ask_timeline_finance
+    tone: warm
+    text:
+      brisk:
+        - "कब तक का plan है, EMI भी जाननी है?"
+      normal:
+        - "कब तक लगवाने का सोचा है, EMI की जानकारी भी चाहिए?"
+        - "और solar कब तक का plan है, EMI भी समझनी है?"
+      after_location:
+        - "और कब तक लगवाने का सोचा है, EMI भी जाननी है?"
+      continue:
+        - "और कब तक लगवाने का सोचा है, EMI भी जाननी है?"
+      return:
+        - "कब तक का plan है, EMI भी जाननी है?"
+
+  # 2.0.0: echo of the roof type just heard (live: {roof} is "लेंटर वाली" / "टीन की")
+  - id: ack_roof
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, {roof} छत।"
+        - "{roof} है।"
+
+  # 2.0.0: busy → a concrete time instead of "कब call करूँ?" (live: {when} is e.g. "आज शाम छह बजे")
+  - id: callback_offer_time
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं। {when} call करूँ?"
+        - "कोई बात नहीं। क्या {when} call कर लूँ?"
+      brisk:
+        - "ठीक है, {when} call करूँ?"
+
+  # one static recap per slot (pre-generated)
+  # live (placeholders): {summary} is a short Devanagari recap of what the customer told us
+  # UNUSED from 2.0.0 (kept one version so 1.x replays still resolve; remove in 2.1)
+  - id: summary_before_slots
+    tone: warm
+    text:
+      normal:
+        - "तो {summary}. चलिए, अब visit का time तय कर लेते हैं!"
+        - "बढ़िया, तो {summary}. Expert visit पर छत देखकर आपको सब बता देंगे."
+      brisk:
+        - "तो {summary}. चलिए, visit का time देखते हैं!"
+
+  - id: ack_city
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, {city} से हैं आप!"
+        - "{city} में हैं आप!"
+
+  - id: ack_bill
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, {amount} के आस-पास."
+        - "तो {amount} के करीब आता है."
+
+  - id: ask_callback_clarify
+    tone: warm
+    text:
+      normal:
+        - "कोई specific दिन और time बता दीजिए, जैसे कल शाम?"
+        - "किस दिन और time call करूँ, जैसे कल शाम?"
+      continue:
+        - "और कौन सा दिन और time, जैसे कल शाम?"
+
+  - id: callback_confirm
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, मैं {when} call {g:करती|करता} हूँ, ठीक रहेगा?"
+        - "तो मैं {when} आपको call कर लूँ, ठीक है?"
+        - "तो मैं {when} call {g:करूँगी|करूँगा}, ठीक है ना?"
+
+  # 2.0.0: recaps are short; the WhatsApp part and the "any questions" moved to close_whatsapp (one breath each)
+  - id: close_recap_1
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, कल सुबह साढ़े नौ से साढ़े ग्यारह note कर लिया।"
+      brisk:
+        - "ठीक है, कल सुबह साढ़े नौ से साढ़े ग्यारह note कर लिया।"
+
+  - id: close_recap_2
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, कल दोपहर साढ़े बारह से साढ़े दो note कर लिया।"
+      brisk:
+        - "ठीक है, कल दोपहर साढ़े बारह से साढ़े दो note कर लिया।"
+
+  - id: close_recap_3
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, कल शाम चार से छह note कर लिया।"
+      brisk:
+        - "ठीक है, कल शाम चार से छह note कर लिया।"
+
+  # ---- short confirmations asked before ending a call on a disqualifying answer (static, 2 variants) ----
+  - id: confirm_bill_low
+    tone: warm
+    text:
+      normal:
+        - "मतलब आपका महीने का बिल डेढ़ हज़ार से कम आता है, सही?"
+        - "तो बिल डेढ़ हज़ार से कम ही आता है। मैं सही समझ {g:रही|रहा} हूँ?"
+        - "तो बिल डेढ़ हज़ार से कम ही आता है ना?"
+
+  - id: confirm_no_meter
+    tone: warm
+    text:
+      normal:
+        - "मतलब आपके घर में सरकारी बिजली का meter नहीं लगा है, सही?"
+        - "तो अभी सरकारी meter लगा हुआ नहीं है, ठीक समझा मैंने?"
+
+  - id: confirm_roof_brick
+    tone: warm
+    text:
+      normal:
+        - "मतलब छत ईंट-गाटर वाली है, लेंटर-ढलाई वाली नहीं, सही?"
+        - "तो छत ईंटों पर गाटर-पट्टी वाली है, सीमेंट की ढलाई नहीं, सही?"
+
+  - id: confirm_roof_round_pipe
+    tone: warm
+    text:
+      normal:
+        - "मतलब pipe गोल वाले हैं, चौकोर नहीं, सही?"
+        - "तो shed के नीचे गोल pipe हैं, सही?"
+
+  - id: confirm_meter_pending
+    tone: warm
+    text:
+      normal:
+        - "मतलब अभी permanent सरकारी meter नहीं लगा है, सही?"
+        - "तो अभी पक्का सरकारी meter नहीं लगा है, ठीक समझा मैंने?"
+
+  - id: confirm_area_small
+    tone: warm
+    text:
+      normal:
+        - "मतलब छत का area अट्ठाईस गज से कम है, सही?"
+        - "तो छत करीब अट्ठाईस गज से भी छोटी है, मैं सही {g:समझी|समझा}?"
+        - "तो छत अट्ठाईस गज से छोटी है ना?"
+
+  - id: confirm_no_noc
+    tone: warm
+    text:
+      normal:
+        - "तो society से छत की permission नहीं मिलेगी, मैं सही {g:समझी|समझा}?"
+        - "मतलब society से छत पर panel की permission नहीं मिल पाएगी, सही?"
+
+  - id: any_questions
+    tone: warm
+    text:
+      normal:
+        - "जाने से पहले, कुछ पूछना हो तो बताइए?"
+        - "आपका कोई सवाल है?"
+        - "कुछ पूछना हो तो पूछ लीजिए?"
+
+  - id: apology_short
+    tone: empathetic
+    text:
+      normal:
+        - "माफ़ कीजिए जी, बस दो-तीन बातें और, फिर हो गया."
+        - "बस थोड़ा सा और, दो-तीन सवाल बाकी हैं."
+        - "माफ़ कीजिए जी, आपका समय ले {g:रही|रहा} हूँ। बस थोड़ा सा और।"
+
+  # ---- the customer asks us to wait ("ek minute, bill dhoondh leta hoon") -------------------------------
+  - id: hold_ok
+    tone: warm
+    text:
+      normal:
+        - "ज़रूर, आराम से देख लीजिए, मैं line पर हूँ."
+        - "ठीक है, आप देख लीजिए, मैं यहीं हूँ."
+        - "बिल्कुल, कोई जल्दी नहीं, मैं line पर हूँ."
+
+  - id: hold_checkin
+    tone: warm
+    text:
+      normal:
+        - "कोई जल्दी नहीं."
+        - "आप आराम से देखिए, मैं यहीं हूँ."
+
+  - id: hold_continue_offer
+    tone: warm
+    text:
+      normal:
+        - "अगर ढूँढने में समय लग रहा है, तो हम आगे बढ़ सकते हैं। यह बाद में देख लें, ठीक रहेगा?"
+        - "इसे बाद में बता दीजिएगा। अभी आगे की बात कर लें?"
+
+  # live: {item} is what we were waiting for, in Devanagari; spoken before asking the pending question again
+  # UNUSED from 2.0.0 (kept one version so 1.x replays still resolve; remove in 2.1)
+  - id: ask_pending_prefix
+    tone: warm
+    text:
+      normal:
+        - "तो {item} के बारे में,"
+        - "तो वापस {item} पर,"
+
+  # ---- an existing customer reports a problem instead of answering --------------------------------------
+  - id: issue_ack
+    tone: empathetic
+    text:
+      normal:
+        - "समझ {g:सकती|सकता} हूँ, मैं आपकी दिक्कत note कर {g:लेती|लेता} हूँ."
+        - "यह बताने के लिए धन्यवाद, मैं इसे note कर {g:लेती|लेता} हूँ."
+
+  - id: issue_route
+    tone: calm
+    text:
+      normal:
+        - "इसके लिए मैं आपकी बात अपनी support team तक पहुँचा {g:देती|देता} हूँ, वो आपसे संपर्क करेंगे."
+        - "यह हमारी support team देखती है, मैं उन्हें आपकी दिक्कत बता {g:देती|देता} हूँ, वो आपसे बात करेंगे."
+
+  # offered when the customer has gone quiet for a while
+  - id: silence_callback_offer
+    tone: empathetic
+    text:
+      normal:
+        - "लगता है आवाज़ नहीं आ रही। क्या मैं थोड़ी देर में call करूँ?"
+        - "आवाज़ साफ़ नहीं आ रही। क्या मैं बाद में दोबारा call करूँ?"
+
+  # live: {slot} is the customer's preferred slot in Devanagari, said back before it is noted
+  - id: close_confirm_pref
+    tone: warm
+    text:
+      normal:
+        - "तो कल {slot} रख {g:देती|देता} हूँ, ठीक है?"
+        - "चलिए, कल {slot} का slot रख {g:देती|देता} हूँ, ठीक रहेगा?"
+        - "तो कल {slot} रख {g:देती|देता} हूँ, ठीक है ना?"
+
+  # the customer commented on how the bot speaks ("pronunciation galat hai")
+  - id: feedback_ack
+    tone: warm
+    text:
+      normal:
+        - "ध्यान {g:रखूँगी|रखूँगा}, धन्यवाद।"
+        - "आगे से ध्यान {g:रखूँगी|रखूँगा}, धन्यवाद।"
+
+  # someone other than the lead picked up and the call goes on about solar
+  - id: identity_other_ok
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं। घर के solar के बारे में बात करनी थी, दो मिनट मिलेंगे?"
+        - "ठीक है। solar enquiry के बारे में बात करनी थी, दो मिनट हैं?"
+
+  # the person who picked up is not the lead: who is speaking, and whether they are the one who wants solar
+  - id: ask_who_speaking
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं, आप कौन बोल रहे हैं?"
+        - "माफ़ कीजिए। आप कौन बोल रहे हैं?"
+      continue:
+        - "अच्छा, तो आप कौन बोल रहे हैं?"
+
+  # live: {contact_name} is the name the person gave
+  - id: ask_other_interest
+    tone: warm
+    text:
+      normal:
+        - "{contact_name} जी, क्या आप घर के लिए solar सोच रहे हैं?"
+        - "ठीक है {contact_name} जी, आप solar सोच रहे हैं?"
+      continue:
+        - "और {contact_name} जी, आप घर के लिए solar सोच रहे हैं?"
+
+  # 5.0.0 questions loop (Ashwin): after each answer a short re-ask, until the customer has nothing more
+  - id: any_more_questions
+    tone: warm
+    text:
+      normal:
+        - "और कुछ पूछना है?"
+        - "कोई और सवाल?"
+        - "और कुछ जानना चाहेंगे?"
+
+  # 5.0.0: a "yes" to "कुछ पूछना है?" without the question itself
+  - id: invite_question
+    tone: warm
+    text:
+      normal:
+        - "जी, पूछिए।"
+        - "हाँ, बताइए।"
+
+  - id: question_noted
+    tone: calm
+    text:
+      normal:
+        - "अच्छा सवाल है, मैंने note कर लिया है, हमारे expert visit पर इसकी पूरी जानकारी देंगे."
+        - "आपका सवाल मैंने note कर लिया है, expert visit पर आपको इसकी पूरी जानकारी देंगे."
+
+  - id: faq_again_prefix
+    tone: calm
+    text:
+      normal:
+        - "जैसा मैंने बताया,"
+        - "जैसा बताया था,"
+
+  - id: noisy_line_close
+    tone: empathetic
+    text:
+      normal:
+        - "लगता है आवाज़ थोड़ी साफ़ नहीं आ रही। क्या मैं थोड़ी देर बाद call करूँ?"
+        - "आवाज़ बार-बार कट रही है। क्या मैं थोड़ी देर में दोबारा call करूँ?"
+
+  - id: goodbye
+    tone: warm
+    text:
+      normal:
+        - "आपका कीमती समय देने के लिए धन्यवाद, आपका दिन शुभ हो!"
+
+  # a kind reason before the roof close (the rule itself is unchanged); no pre-generated audio needed, the session synthesises it on first use
+  - id: nq_reason_round_pipe
+    tone: empathetic
+    text:
+      normal:
+        - "गोल pipe वाले shed पर panels सुरक्षित तरीके से नहीं लग पाते."
+
+  - id: nq_reason_roof_type
+    tone: empathetic
+    text:
+      normal:
+        - "इस तरह की छत पर panels सुरक्षित तरीके से नहीं लग पाते."
+
+  - id: nq_reason_area
+    tone: empathetic
+    text:
+      normal:
+        - "इतनी छोटी छत पर system ठीक से नहीं बन पाता."
+
+  # 10.0.0: one kind reason before nq_close for the bill, meter and permission gates (the same ids as the SOP script)
+  - id: nq_reason_bill
+    tone: empathetic
+    text:
+      normal:
+        - "माफ़ कीजिए, इतने कम बिल वाले घरों के लिए अभी हम solar नहीं लगा पाते।"
+
+  - id: nq_reason_meter
+    tone: empathetic
+    text:
+      normal:
+        - "माफ़ कीजिए, solar के लिए घर पर सरकारी पक्का meter होना ज़रूरी है।"
+
+  - id: nq_reason_noc
+    tone: empathetic
+    text:
+      normal:
+        - "छत पर panels के लिए society की permission ज़रूरी है, उसके बिना हम नहीं लगा पाते।"
+
+  # 10.0.0: a temporary or applied meter (Future Follow Up): a warm close, the team calls once the meter is in
+  - id: meter_pending_close
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, तो पक्का meter लग जाने के बाद हमारी team आपसे फिर बात करेगी। धन्यवाद!"
+        - "कोई बात नहीं। Meter लगते ही हमारी team आपको call करेगी। आपका बहुत धन्यवाद!"
+
+  # a customer who needs another language: one line in English (or for another language), then a callback from someone who speaks it. Locked.
+  - id: language_english_close
+    tone: calm
+    text:
+      normal:
+        - "Sorry about that! I'll have our English-speaking expert call you back. Thank you!"
+
+  - id: language_other_close
+    tone: calm
+    text:
+      normal:
+        - "Sorry about that! I'll have an expert who speaks your language call you back. Thank you!"
+
+  # said back once when the answer to the open question was about cutting the bill; the size is the customer's own words ("20 by 20")
+  # UNUSED from 2.0.0 (kept one version so 1.x replays still resolve; remove in 2.1)
+  - id: say_back_bill_saving
+    tone: warm
+    text:
+      normal:
+        - "बिल्कुल, बिल कम करना ही solar का main फ़ायदा है."
+        - "बिल कम करना ही main मक़सद है."
+
+  - id: say_back_roof_size
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, {size}."
+        - "{size}."
+
+  # a re-ask starts with a short reason; after two unclear tries the question is left for the visit with a kind line
+  - id: reask_prefix
+    tone: empathetic
+    text:
+      normal:
+        - "माफ़ कीजिए, ठीक से सुनाई नहीं दिया,"
+        - "एक बार फिर पूछ {g:लेती|लेता} हूँ,"
+
+  # the question cap at the end of the call: said before the goodbye so the close is never abrupt
+  # UNUSED from 5.0.0 (Ashwin: the questions loop has no cap line); kept so older replays resolve
+  - id: questions_cap_close
+    tone: warm
+    text:
+      normal:
+        - "बाकी सवालों के जवाब हमारे expert आपको detail में दे देंगे."
+
+  # UNUSED from 2.0.0 (kept one version so 1.x replays still resolve; remove in 2.1)
+  - id: open_nothing_bridge
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं, मैं short में बता {g:देती|देता} हूँ."
+
+  - id: skip_kind
+    tone: empathetic
+    text:
+      normal:
+        - "कोई बात नहीं, यह expert visit पर देख लेंगे."
+        - "ठीक है, इसे visit पर expert देख लेंगे."
+
+  # a roof type or size that was heard alone somewhere else is confirmed when its question comes up (live: {roof} / {area} are filled in)
+  - id: confirm_roof_loose
+    tone: warm
+    text:
+      normal:
+        - "आपने बताया कि छत {roof} है, सही?"
+        - "तो छत {roof} है, ठीक समझा मैंने?"
+
+  - id: confirm_area_loose
+    tone: warm
+    text:
+      normal:
+        - "आपने बताया कि छत लगभग {area} square feet की है, सही?"
+        - "तो छत करीब {area} square feet की है, ठीक?"
+
+  - id: nq_close
+    tone: empathetic
+    text:
+      normal:
+        - "जानकारी के लिए धन्यवाद जी। अभी हम आगे नहीं बढ़ पाएँगे, आपके समय के लिए शुक्रिया।"
+        - "ठीक है, बताने के लिए धन्यवाद। अभी हम आगे नहीं बढ़ पाएँगे, आपके समय के लिए शुक्रिया।"
+
+  - id: routed_close
+    tone: calm
+    text:
+      normal:
+        - "आपकी property के लिए हमारी दूसरी specialised team आपसे संपर्क करेगी. आपके समय के लिए धन्यवाद."
+
+  - id: ask_callback_time
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, दोबारा कब call कर {g:सकती|सकता} हूँ?"
+        - "ठीक है, तो किस time पर call करूँ आपको?"
+        - "बिल्कुल, बताइए कब बात करना ठीक रहेगा?"
+      brisk:
+        - "ठीक है, दोबारा कब call करूँ?"
+      continue:
+        - "अच्छा, तो आपको किस time पर call करूँ?"
+
+  - id: callback_close
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, मैंने note कर लिया है और हमारी team आपसे संपर्क करेगी. धन्यवाद!"
+        - "Note कर लिया है, हमारी team आपसे बात करेगी. आपका बहुत धन्यवाद!"
+
+  - id: wrong_number_close
+    tone: empathetic
+    text:
+      normal:
+        - "माफ़ कीजिए, गलत number पर call लग गई. आपको परेशानी हुई, इसके लिए खेद है."
+
+  - id: dnc_close
+    tone: calm
+    text:
+      normal:
+        - "माफ़ कीजिए आपको परेशान किया, आपको हमारी तरफ़ से दोबारा call नहीं आएगा। आपका दिन शुभ हो, धन्यवाद!"
+
+  - id: reprompt
+    tone: calm
+    text:
+      normal:
+        - "हेलो, लगता है आवाज़ साफ़ नहीं आ रही."
+        - "हेलो जी, आवाज़ थोड़ी कट रही है."
+
+  - id: silence_close
+    tone: calm
+    text:
+      normal:
+        - "लगता है अभी बात करना ठीक नहीं है. हम आपसे बाद में संपर्क करेंगे, धन्यवाद."
+
+  - id: handover
+    tone: calm
+    text:
+      normal:
+        - "मैं आपकी बात अपनी team के एक सदस्य को दे {g:रही|रहा} हूँ, वो आपकी बेहतर मदद करेंगे."
+
+  # ---- 7.0.0 concern ladder (Ashwin, demo): step 1 = rebuttal_<type> / the FAQ or bank answer (the reply style that satisfied most,
+  # blueprint 12); step 2 = deep_<topic> below, a different, deeper reply when the concern comes back; step 3 = expert_callback_offer.
+  # not_interested: step 2 is offer_callback_later. Each step is followed by the pending question in its return wording.
+  - id: deep_trust
+    tone: warm
+    # source: fact_sheet end_to_end; KB IIT Bombay structure
+    text:
+      normal:
+        - "Design, installation और service, सब SolarSquare खुद करती है। Visit पर team से सब देख-परख लीजिए।"
+        - "Mounting structure IIT Bombay से approved है। बाकी visit पर team सब दिखा देगी।"
+
+  - id: deep_think_later
+    tone: warm
+    # source: fact_sheet free_visit (quotation in the first visit)
+    text:
+      normal:
+        - "सोचने के लिए जानकारी चाहिए, वो visit में ही मिलेगी। Quotation देखकर आराम से तय कीजिए।"
+        - "Visit से कोई commitment नहीं बनता। बस quotation देखकर फिर सोचिए।"
+
+  - id: deep_ask_family
+    tone: warm
+    # source: fact_sheet free_visit; home_presence
+    text:
+      normal:
+        - "Visit पर परिवार भी साथ बैठे तो अच्छा है। Consultant सबको quotation समझा देंगे।"
+        - "पहली visit में बस छत दिखानी है। फ़ैसला परिवार के साथ बाद में कीजिए।"
+
+  - id: deep_roof_safety
+    tone: warm
+    # source: fact_sheet structural_check, wind; KB IIT Bombay
+    text:
+      normal:
+        - "Installation से पहले छत का structural assessment होता है। Mounting IIT Bombay से approved है।"
+        - "Consultant पहली visit में छत देखकर ही बताएँगे कि panels सही रहेंगे या नहीं।"
+
+  - id: deep_maintenance
+    tone: warm
+    # source: fact_sheet after_sales; KB app monitoring
+    text:
+      normal:
+        - "सफ़ाई और health checks हमारी service में आते हैं। App पर generation भी देख सकते हैं।"
+        - "देखभाल की ज़िम्मेदारी हमारी team की रहती है, आपको अलग से भाग-दौड़ नहीं करनी।"
+
+  - id: deep_monsoon
+    tone: warm
+    # source: fact_sheet weather; net metering
+    text:
+      normal:
+        - "बारिश में बिजली कम बनती है, पर grid से connection रहता है। पूरा हिसाब consultant समझाएँगे।"
+        - "बादल वाले दिनों में भी panels कुछ बिजली बनाते हैं, और grid backup रहता है।"
+
+  - id: deep_competitor
+    tone: warm
+    # source: fact_sheet competitor, end_to_end
+    text:
+      normal:
+        - "Compare ज़रूर कीजिए। हमारा quotation भी पहली free visit में मिल जाएगा, साथ रखकर देखिए।"
+        - "Design से maintenance तक SolarSquare खुद देखती है, compare करते समय ये भी देखिए।"
+
+  - id: deep_subsidy
+    tone: warm
+    # source: KB 10 safe response (no amounts)
+    text:
+      normal:
+        - "Subsidy सरकार के नियमों पर है, और paperwork में हमारी team मदद करती है।"
+        - "आपके घर के लिए subsidy का सही हिसाब consultant पहली visit में बताएँगे।"
+
+  - id: deep_emi
+    tone: warm
+    # source: KB 11 safe response
+    text:
+      normal:
+        - "Financing के options हैं, terms eligibility पर हैं। Consultant पहली visit में समझा देंगे।"
+        - "Financing से शुरू में कम पैसे लगते हैं, exact terms consultant बताएँगे।"
+
+  - id: deep_visit
+    tone: warm
+    # source: fact_sheet free_visit
+    text:
+      normal:
+        - "Visit बिल्कुल free है। Consultant छत देखकर quotation बताएँगे, लगवाना है या नहीं आप तय कीजिए।"
+        - "Visit में छत का survey और quotation होता है, कोई commitment नहीं।"
+
+  - id: deep_warranty
+    tone: warm
+    # source: KB 34 (never invent warranty terms)
+    text:
+      normal:
+        - "अच्छा system लंबे समय चलता है। Warranty की पूरी details consultant पहली visit में देंगे।"
+        - "Warranty हर component और plan पर अलग है, consultant साफ़ बताएँगे।"
+
+  - id: deep_install_time
+    tone: warm
+    # source: KB 12
+    text:
+      normal:
+        - "Design approve होने के बाद installation एक दिन में भी हो सकता है, मौसम देखकर।"
+        - "पूरा timeline consultant पहली visit में आपकी छत देखकर बताएँगे।"
+
+  - id: deep_company
+    tone: warm
+    # source: KB company, experience centres
+    text:
+      normal:
+        - "मैं SolarSquare की तरफ़ से आपकी solar enquiry के लिए बात कर {g:रही|रहा} हूँ।"
+        - "कई शहरों में SolarSquare के Experience Centres भी हैं, चाहें तो वहाँ देख सकते हैं।"
+
+  - id: deep_hurry
+    tone: warm
+    # source: flow (no facts)
+    text:
+      normal:
+        - "बस एक-दो बातें और, फिर visit का time ले {g:लेती|लेता} हूँ।"
+        - "जल्दी में हैं तो बस visit का time बता दीजिए, बाकी consultant देख लेंगे।"
+
+  # ---- 7.0.0 price ladder, deflect first (Ashwin): never the same answer twice ----
+  # 1st price ask: the quotation is given in the first free visit (no bill question here)
+  - id: price_deflect
+    tone: warm
+    text:
+      normal:
+        - "Quotation हमारे consultant पहली free visit में detail में बताएँगे।"
+        - "पहली free visit में consultant survey करके quotation बता देंगे।"
+
+  # 2nd price ask: why there is no number yet (phase, kW, roof capacity), then invite the bill for a size estimate
+  # Ashwin's own explanation, as two utterances in one turn (each one breath): price_factors, then price_factors_ask
+  - id: price_factors
+    tone: warm
+    text:
+      normal:
+        - "अभी exact price मुश्किल है। Price आपके बिजली connection, system के size और छत की जगह पर तय होता है।"
+        - "अभी exact price बताना मुश्किल है। ये बिजली connection, system के size और छत की जगह पर है।"
+
+  - id: price_factors_ask
+    tone: warm
+    text:
+      normal:
+        - "पहली free visit में consultant survey करके estimate बताएँगे। बिल बताएँ, तो size का अंदाज़ा अभी दे दूँ?"
+        - "Consultant पहली free visit में survey करके estimate देंगे। महीने का बिल बताएँगे, तो size बता दूँ?"
+
+  # bill known: the size only (no subsidy figure; Ashwin has not approved one). {kw} from the KB 8 bands
+  - id: price_size_only
+    tone: warm
+    text:
+      normal:
+        - "{bill} के बिल पर लगभग {kw} kW का system लगता है। Exact price survey के बाद मिलेगा।"
+        - "आपके बिल पर लगभग {kw} kW का system बनता है। Price survey में तय होगा।"
+      no_kw:
+        - "Size छत और खपत देखकर तय होगा। Exact price survey के बाद मिलेगा।"
+
+  # ---- 6.0.0 price ladder lines: used with price_ladder (6.0.0) only; price_quote_callback and expert_callback_offer are used by both ----
+  # first price ask, bill not known yet: the bill is the question, and it gives the size
+  - id: price_bridge_ask
+    tone: warm
+    text:
+      normal:
+        - "Cost system के size पर है। आपका बिल कितना आता है, उससे size बता दूँ?"
+        - "Price size से तय होता है। महीने का बिल बताइए, size का अंदाज़ा दे दूँ?"
+
+  # bill known: {kw} from the KB 8 published examples (bill 1500-2500 -> 3, 2500-4000 -> 4, 4000+ -> 5; examples, not a rule);
+  # {subsidy_cap} from config (KB 10: PM Surya Ghar, up to the cap, eligibility per government rules; never guaranteed)
+  - id: price_size_estimate
+    tone: warm
+    text:
+      normal:
+        - "{bill} के बिल पर लगभग {kw} kW लगता है। Subsidy {subsidy_cap} तक हो सकती है, price expert बताएँगे।"
+        - "बिल के हिसाब से लगभग {kw} kW बनता है। Subsidy {subsidy_cap} तक मिल सकती है, price expert बताएँगे।"
+      no_kw:
+        - "Size छत और खपत देखकर तय होगा। Subsidy {subsidy_cap} तक हो सकती है, exact price expert बताएँगे।"
+
+  # second price ask: the quote needs the roof and the design, so offer a call from the expert with the quote
+  - id: price_quote_callback
+    tone: warm
+    text:
+      normal:
+        - "मैं समझ {g:रही|रहा} हूँ, आपको number चाहिए। Consultant से quotation के साथ call करवा दूँ?"
+        - "समझ {g:सकती|सकता} हूँ, आपको number चाहिए। Consultant quotation के साथ call करें, ठीक रहेगा?"
+
+  # third price ask: warmly offer the expert now or later (handover or callback)
+  - id: price_handover_offer
+    tone: empathetic
+    text:
+      normal:
+        - "मैं समझ {g:रही|रहा} हूँ, आपको price चाहिए। Expert आपको call करके बताएँगे, कब ठीक रहेगा?"
+        - "आपकी बात सही है, price ज़रूरी है। Expert से call करवा दूँ, किस time पर?"
+
+  # someone asks for a person, or is annoyed again and again: the expert calls back (no live transfer)
+  - id: expert_callback_offer
+    tone: empathetic
+    text:
+      normal:
+        - "मैं expert से आपको call करवा {g:देती|देता} हूँ, कब ठीक रहेगा?"
+        - "Expert खुद आपको call करेंगे, किस time पर ठीक रहेगा?"
+
+  # "मुझे बात नहीं करनी" / "रहने दो": a polite close, no more questions (not DNC unless they ask for it)
+  - id: refuse_close
+    tone: empathetic
+    text:
+      normal:
+        - "कोई बात नहीं, धन्यवाद! आपका दिन शुभ हो।"
+        - "ठीक है, आपके समय के लिए धन्यवाद! आपका दिन शुभ हो।"
+
+  # already installed: one optional question (the answer is kept as fields.competitor), then a polite goodbye; no pitch
+  - id: ask_competitor
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, बढ़िया! किस company से लगवाया था, अगर बताना चाहें?"
+
+  # the slot offer did not work twice (or annoyed the customer): any date and time, taken as it is; the team confirms on WhatsApp
+  - id: ask_any_date_time
+    tone: warm
+    text:
+      normal:
+        - "आप कोई भी date और time बता दीजिए, कब ठीक रहेगा?"
+
+  - id: slot_noted
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, note कर लिया। Team WhatsApp पर confirm करेगी।"
+
+  # UNUSED until Ashwin approves per-kW price ranges ({price_range} from config)
+  - id: price_range
+    tone: warm
+    text:
+      normal:
+        - "{kw} kW का system लगभग {price_range} में पड़ता है, exact price expert बताएँगे।"
+
+  # ---- objection rebuttals: ≤2 short sentences each, then the pending question in its `return` variant --------------
+  # sources: fact_sheet (financing, weather, after_sales, structural_check, wind, end_to_end, competitor, customers)
+  - id: rebuttal_price
+    tone: warm
+    text:
+      normal:
+        - "समझ {g:सकती|सकता} हूँ। Financing के options से शुरू में कम पैसे लगते हैं, terms expert बताएँगे।"
+        - "सही सवाल है। खर्चा छत और बिल पर तय होता है, expert visit पर बताएँगे।"
+        - "बिल्कुल। EMI के options हैं, expert visit पर सब बताएँगे।"
+
+  - id: rebuttal_monsoon
+    tone: warm
+    # source: fact_sheet weather (the KB itself is silent on cloudy days; wording kept to the fact sheet)
+    text:
+      normal:
+        - "बादल या बारिश में भी panels बिजली बनाते हैं, बस थोड़ी कम।"
+        - "बारिश में बिजली थोड़ी कम बनती है, और grid backup भी रहता है।"
+
+  - id: rebuttal_maintenance
+    tone: warm
+    text:
+      normal:
+        - "After-sales service मिलती है, सफ़ाई और health checks के साथ।"
+        - "Maintenance हमारी team देखती है, सफ़ाई और health check समेत।"
+
+  - id: rebuttal_roof_safety
+    tone: warm
+    text:
+      normal:
+        - "सही चिंता है। Installation से पहले छत का structural assessment होता है।"
+        - "Mounting तेज़ हवा को ध्यान में रखकर बनी है, IIT Bombay से approved।"
+        - "सही चिंता है। पहली visit में team छत जाँचकर ही design बनाती है।"
+
+  - id: rebuttal_think_later
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं। Visit free है, कोई commitment नहीं।"
+        - "बिल्कुल। Visit देखकर आप खुद decide कर सकते हैं।"
+        - "ज़रूर सोचिए। Visit से सोचने के लिए पूरी जानकारी मिल जाएगी।"
+
+  - id: rebuttal_ask_family
+    tone: warm
+    text:
+      normal:
+        - "ज़रूर। Visit पर परिवार भी साथ बैठ सकता है।"
+        - "बिल्कुल, सब मिलकर तय करें। Visit पर सब पूछ लीजिए।"
+        - "ज़रूर। पहली visit में बस छत दिखानी है, घर का कोई भी हो तो चलेगा।"
+
+  - id: rebuttal_competitor
+    tone: warm
+    text:
+      normal:
+        - "ज़रूर compare कीजिए। बस हमारा free design भी देख लीजिए।"
+        - "बिल्कुल। हमारा free design देखकर आराम से तुलना कीजिए।"
+
+  - id: rebuttal_trust
+    tone: warm
+    # source: fact_sheet end_to_end, customers. "subsidy paperwork" left out: the KB says SolarSquare assists with it
+    text:
+      normal:
+        - "आपकी चिंता सही है। Design से installation और maintenance तक हम खुद देखते हैं।"
+        - "आपकी बात सही है। Visit पर team आएगी, आप उनसे सब पूछकर ही तय कीजिए।"
+        - "पूरी तसल्ली कीजिए। Visit पर team से सब पूछिए, फिर तय कीजिए।"
+
+  # after the customer's SECOND not-interested only (Track A): a soft future callback; yes -> callback_offer_time, no -> refuse_close
+  - id: offer_callback_later
+    tone: empathetic
+    text:
+      normal:
+        - "कोई बात नहीं। आगे कभी solar का सोचें, तो मैं बाद में call करूँ?"
+        - "ठीक है। कुछ समय बाद एक बार call कर लूँ?"
+
+  - id: rebuttal_not_interested
+    tone: empathetic
+    text:
+      normal:
+        - "कोई बात नहीं। बस इतना कि visit free है, कोई commitment नहीं।"
+        - "समझ {g:सकती|सकता} हूँ। चाहें तो एक बार free visit से देख लीजिए।"
+        - "कोई बात नहीं। Visit बस जानकारी के लिए है, अभी कुछ तय नहीं करना।"
+
+  # shorter second reassurance, when the customer repeats the same objection
+  - id: reassure_price
+    tone: warm
+    text:
+      normal:
+        - "Visit free है, कोई commitment नहीं."
+        - "Financing के options भी हैं, expert समझा देंगे."
+
+  - id: reassure_monsoon
+    tone: warm
+    text:
+      normal:
+        - "बादल में भी panels चलते हैं."
+        - "Grid backup भी रहता है."
+
+  - id: reassure_maintenance
+    tone: warm
+    text:
+      normal:
+        - "Service और सफ़ाई हमारी team देखती है."
+        - "After-sales service भी मिलती है."
+
+  - id: reassure_roof_safety
+    tone: warm
+    text:
+      normal:
+        - "Installation से पहले छत जाँची जाती है."
+        - "Structure तेज़ हवा के लिए बनी है."
+
+  - id: reassure_trust
+    tone: warm
+    text:
+      normal:
+        - "Visit free है, आप खुद देख लीजिए."
+        - "हमारे बहुत से customers संतुष्ट हैं."
+
+  # ---- another-day flow: ask_preferred_day is static; the *_day lines have {day} and are live ---------
+  - id: ask_preferred_day
+    tone: warm
+    text:
+      normal:
+        - "आपके लिए कौन सा दिन ठीक रहेगा?"
+        - "Visit के लिए कौन सा दिन ठीक रहेगा?"
+      brisk:
+        - "कौन सा दिन ठीक रहेगा?"
+      continue:
+        - "और कौन सा दिन ठीक रहेगा आपके लिए?"
+
+  - id: offer_slots_day
+    tone: warm
+    text:
+      normal:
+        - "{day} सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे, कौन सा ठीक है?"
+        - "{day} के तीन slots हैं: सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार। कौन सा ठीक है?"
+      brisk:
+        - "{day} सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे?"
+      continue:
+        - "और {day} सुबह साढ़े नौ, दोपहर साढ़े बारह, या शाम चार बजे?"
+
+  - id: close_recap_day
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, {day} {slot} वाला slot note कर लिया।"
+        - "ठीक है, मैंने {day} {slot} note कर लिया है।"
+      brisk:
+        - "ठीक है, {day} {slot} note कर लिया।"
+
+  # after a booking this replaces any_questions (locked: the team confirms on WhatsApp, the slot is only noted)
+  - id: close_whatsapp
+    tone: warm
+    text:
+      normal:
+        - "Team WhatsApp पर confirm करेगी, location वहीं भेजिए। Visit पर छत का access दिलवा दीजिएगा।"
+        - "Team WhatsApp पर location माँगेगी। Visit के दिन छत तक जाने का रास्ता खुला रखिएगा।"
+      brisk:
+        - "Team WhatsApp पर confirm करेगी। Visit पर छत का access दिलवा दीजिएगा।"
+
+  # F17: said instead of a rebuttal when the customer is irritated or raises a second, different objection (flow.negative_ack)
+  - id: ack_negative
+    tone: empathetic
+    text:
+      normal:
+        - "समझ {g:सकती|सकता} हूँ।"
+        - "मैं समझ {g:रही|रहा} हूँ।"
+        - "ठीक है, कोई बात नहीं।"
+
+  # ---- short acknowledgments, played before the next line (ack_short_* are one-word) -------------
+  - {id: ack_1, tone: warm, text: {normal: ["हाँ जी"]}}
+  - {id: ack_2, tone: warm, text: {normal: ["अच्छा, ठीक है"]}}
+  - {id: ack_3, tone: warm, text: {normal: ["ओके"]}}
+  - {id: ack_4, tone: warm, text: {normal: ["समझ {g:गई|गया}"]}}
+  - {id: ack_5, tone: warm, text: {normal: ["ओके जी"]}}
+  - {id: ack_6, tone: warm, text: {normal: ["ठीक है"]}}
+  - {id: ack_7, tone: warm, text: {normal: ["अच्छा"]}}
+  - {id: ack_8, tone: warm, text: {normal: ["जी"]}}
+  - {id: ack_short_1, tone: warm, text: {normal: ["जी"]}}
+  - {id: ack_short_2, tone: warm, text: {normal: ["अच्छा"]}}
+  - {id: ack_short_3, tone: warm, text: {normal: ["ठीक है"]}}
+
+  # ---- thinking fillers, played while the interpreter works --------------------------------------
+  - {id: filler_1, tone: calm, text: {normal: ["हम्म…"]}}
+  - {id: filler_2, tone: calm, text: {normal: ["अच्छा…"]}}
+  - {id: filler_4, tone: calm, text: {normal: ["हम्म, एक सेकंड…"]}}
+  - {id: filler_5, tone: calm, text: {normal: ["ठीक है…"]}}
+
+  # ---- backchannels, played softly while the customer talks at length (experimental) -------------
+  - {id: bc_1, tone: calm, text: {normal: ["जी"]}}
+  - {id: bc_2, tone: calm, text: {normal: ["हाँ जी"]}}
+  - {id: bc_3, tone: calm, text: {normal: ["अच्छा"]}}
+  - {id: bc_4, tone: calm, text: {normal: ["हम्म"]}}
+
+faq:
+  - id: are_you_ai
+    describe: "Asks whether the caller is an AI, robot, computer, bot or a recording machine"
+    tone: calm
+    text:
+      normal:
+        - "मैं SolarSquare {g:की|का} AI assistant हूँ, आपकी बात हमारी team तक {g:पहुँचाती|पहुँचाता} हूँ।"
+        - "जी हाँ, मैं SolarSquare {g:की|का} AI assistant हूँ। आपकी बात expert तक पहुँचाना मेरा काम है।"
+
+  - id: visit_free
+    describe: "Is the visit free / any charge or obligation"
+    tone: calm
+    text:
+      normal:
+        - "जी हाँ, visit बिल्कुल free है, कोई commitment नहीं।"
+        - "Visit का कोई charge नहीं, और कोई commitment भी नहीं।"
+
+  - id: visit_process
+    describe: "What happens during the visits"
+    tone: calm
+    # source: fact_sheet free_visit (Ashwin 2026-11-27: the quotation is given in the FIRST free visit)
+    text:
+      normal:
+        - "पहली free visit में consultant घर का survey करके quotation बताते हैं।"
+        - "Consultant घर आकर छत देखते हैं और उसी visit में estimate बता देते हैं।"
+
+  - id: subsidy_process
+    describe: "How the government subsidy process works (no amounts)"
+    tone: calm
+    # source: KB §10 safe response
+    text:
+      normal:
+        - "Subsidy के paperwork में हमारी team मदद करती है। Eligibility सरकार के नियमों पर है।"
+        - "Subsidy के कागज़ों में हम मदद करते हैं, eligibility expert visit पर बताएँगे।"
+
+  - id: emi_available
+    describe: "Is EMI / loan financing available (no figures)"
+    tone: calm
+    # source: KB §11 safe response
+    text:
+      normal:
+        - "EMI और financing के options हैं। Exact terms expert visit पर बताएँगे।"
+        - "जी हाँ, financing के options हैं, terms आपकी requirement देखकर बताएँगे।"
+
+  - id: monsoon
+    describe: "Does solar work in monsoon / cloudy weather"
+    tone: calm
+    # source: fact_sheet weather
+    text:
+      normal:
+        - "जी हाँ, बादल या बारिश में भी panels चलते हैं, बस बिजली थोड़ी कम बनती है।"
+        - "Cloudy weather में भी panels काम करते हैं, बस थोड़ा कम।"
+
+  - id: maintenance
+    describe: "Maintenance / after-sales service"
+    tone: calm
+    # source: fact_sheet after_sales
+    text:
+      normal:
+        - "After-sales service और maintenance मिलती है, सफ़ाई और health checks के साथ।"
+        - "Installation के बाद भी हमारी team service और सफ़ाई देखती है।"
+
+  - id: roof_safety
+    describe: "Is my roof safe / leakage / structure"
+    tone: calm
+    # source: fact_sheet structural_check, wind
+    text:
+      normal:
+        - "छत का structural assessment पहले होता है, और mounting तेज़ हवा के लिए बनी है।"
+        - "पहले team छत की structure check करती है, फिर ही panels लगते हैं।"
+
+  - id: why_solarsquare
+    describe: "Why SolarSquare compared to a local vendor"
+    tone: calm
+    # source: fact_sheet end_to_end
+    text:
+      normal:
+        - "Design से installation और maintenance तक सब SolarSquare खुद संभालती है।"
+        - "Design, installation और service, सब एक ही company देखती है।"
+
+  - id: warranty_general
+    describe: "Warranty terms in general"
+    tone: calm
+    text:
+      normal:
+        - "Warranty आपके system और plan पर निर्भर है, details expert visit पर मिलेंगी।"
+        - "Warranty की पूरी detail expert visit पर बता दी जाएगी।"
+
+  - id: installation_time
+    describe: "How long installation takes"
+    tone: calm
+    # source: KB §12 ("installation can be completed in one day ... depending on availability, space and weather")
+    text:
+      normal:
+        - "Design approve होने पर installation एक दिन में भी हो सकता है, मौसम-उपलब्धता देखकर।"
+        - "Design approve होने पर installation एक दिन में भी हो सकता है।"

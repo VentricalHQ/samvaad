@@ -1,0 +1,9 @@
+# Beyond two weeks: not booked, a follow-up call with the customer's words kept.
+name: Mahesh
+lines: [haan, haan, haan, haan, "3000", haan hai, lanter, 400 sqft, independent house, "411038", kal nahi, 20 din baad, nahi bas]
+expect:
+  outcome: callback
+  sub_outcome: Future Follow Up
+  fields: {preferred_day: 20 din baad}
+  bot_lines: [ask_preferred_day, any_questions, callback_close]
+  bot_lines_absent: [close_recap_day, close_recap_2]

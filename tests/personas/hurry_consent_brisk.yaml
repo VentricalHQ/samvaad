@@ -1,0 +1,8 @@
+# "ठीक है, बोलिए। पर जल्दी बात कीजिए, time नहीं है ज्यादा": a yes with a hurry, not a refusal. The open question and the pitch are skipped.
+name: Harish
+lines: [haan, "ठीक है, बोलिए। पर जल्दी बात कीजिए, time नहीं है ज्यादा", haan, "3000", mere naam par, lanter 400 sqft, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  bot_lines: [ask_permission, close_offer]
+  bot_lines_absent: [ask_open, pitch_short, rebuttal_not_interested, nq_close]

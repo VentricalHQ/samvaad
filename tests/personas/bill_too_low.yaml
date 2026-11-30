@@ -1,0 +1,6 @@
+name: Asha
+lines: [haan, haan, haan, haan, "1000"]
+expect:
+  outcome: not_qualified
+  sub_outcome: Non Qualified - Bill Amount Insufficient
+  fields: {bill_amount: 1000}

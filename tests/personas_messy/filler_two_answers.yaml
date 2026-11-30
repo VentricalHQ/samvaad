@@ -1,0 +1,22 @@
+# Answers padded with filler, two questions answered in one breath.
+name: Kiran
+min_llm_calls: 1
+lines:
+  - haan haan boliye boliye
+  - haan
+  - hmm haan theek hai
+  - arre haan bill, hmm, wo toh teen hazaar hi hai, aur chhat? lenter ki hai, hmm haan
+  - haan hai
+  - ummm lagbhag 25 by 20 hoga
+  - hmm apna ghar hai, independent
+  - hmm mere naam par
+  - MSEDCL hai
+  - "411038"
+  - umm shayad agle mahine tak
+  - hmm loan ki zaroorat nahi
+  - teesra wala
+  - nahi
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, roof_type: rcc, roof_area_sqft: 500, slot: 3}

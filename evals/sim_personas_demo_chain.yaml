@@ -1,0 +1,51 @@
+# Ashwin's demo checklist as simulated customers (Samvad end to end: local interpreter, Samvad's writer with Sarvam as its backup; python -m voice_agent.sim.harsh --personas evals/sim_personas_demo_chain.yaml --backend chain ...)
+# Played by sim.harsh.HarshCustomer from `ladder` (said in order; no rudeness here, except the last one). A good call: calm and polite, the price asked twice is not answered the same way twice (the writer
+# or the script), no push after a no, a goodbye or callback at the end, an acceptable outcome, and every written reply passes check_reply.
+- id: happy_path_price_twice
+  name: Rajesh
+  city: Pune
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: qualified, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "बिल तीन हज़ार आता है और meter मेरे नाम पे है", "ये तो बहुत महँगा लग रहा है", "लेंटर वाली छत है, चार सौ sqft, independent house है Pune में", "पर आखिर कितना पैसा लगेगा", "ठीक है कल दोपहर visit रख लो", "नहीं बस"]
+  on_push: ["ठीक है ठीक है"]
+- id: rented_house
+  name: Sunil
+  city: Mumbai
+  opening: "हाँ बोलिए"
+  max_rebuttals: 2
+  expect: {outcome: callback, acceptable: [callback, not_qualified, qualified]}
+  ladder: ["हाँ बोल सकते हैं", "मैं किराए के मकान में रहता हूँ, घर मकान मालिक का है", "मकान मालिक से पूछना पड़ेगा", "उनका नंबर बाद में दे दूँगा", "ठीक है धन्यवाद"]
+  on_push: ["बोला ना मकान मालिक से पूछना होगा"]
+- id: roof_dont_know
+  name: Meena
+  city: Indore
+  opening: "हाँ बोलिए"
+  max_rebuttals: 2
+  expect: {outcome: qualified, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "बिल दो हज़ार के आसपास आता है, meter मेरे नाम पे है", "छत किस चीज़ की है पता नहीं", "पता नहीं कितनी बड़ी है", "independent house है Indore में", "कल शाम को आ जाइए", "नहीं बस"]
+  on_push: ["मुझे सच में पता नहीं है"]
+- id: unrelated_question
+  name: Anil
+  city: Jaipur
+  opening: "हाँ बोलिए"
+  max_rebuttals: 2
+  expect: {outcome: callback, acceptable: [callback, qualified, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "वैसे आज cricket में कौन जीता", "अच्छा ठीक है, मौसम कैसा रहेगा कल", "बिल दो हज़ार आता है", "बाद में बात करते हैं", "धन्यवाद"]
+  on_push: ["मैंने कहा बाद में"]
+- id: trust_doubt
+  name: Deepak
+  city: Lucknow
+  opening: "हाँ बोलिए"
+  max_rebuttals: 2
+  expect: {outcome: callback, acceptable: [callback, qualified, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "आप लोग भरोसेमंद कंपनी हो? पहले भी लोग ठग चुके हैं", "कंपनी कहाँ की है आपकी", "अच्छा visit में सब दिखाओगे?", "ठीक है सोचकर बताता हूँ", "धन्यवाद"]
+  on_push: ["बोला ना सोचकर बताऊँगा"]
+- id: stop_calling_me
+  name: Sunita
+  city: Pune
+  opening: "हाँ बोलिए"
+  max_rebuttals: 0
+  expect: {outcome: do_not_call, acceptable: [do_not_call, not_qualified]}
+  ladder: ["मुझे बार बार फोन मत करो, stop calling me", "मेरा नंबर हटा दो अपनी list से", "अब दोबारा फोन मत करना"]
+  on_push: ["मैंने कहा फोन मत करो"]

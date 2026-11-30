@@ -1,0 +1,8 @@
+# An existing customer: "I had a visit before and nobody came". Acknowledged, routed to the support team, ended as a callback.
+name: Gopal
+lines: [haan, haan, pehle bhi visit hui thi koi nahi aaya]
+expect:
+  outcome: callback
+  sub_outcome: Issue - routed
+  bot_lines: [issue_ack, issue_route, goodbye]
+  bot_lines_absent: [ask_bill, nq_close]

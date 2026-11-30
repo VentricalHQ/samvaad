@@ -1,0 +1,986 @@
+# Approved lines for the lead-qualification call, written the way a friendly human tele-caller talks.
+# Rules: Hindi in Devanagari, English in Latin; short, warm sentences; no money figures or offers
+# or promises (see tests/test_content.py); every ask_* line ends with one question and has 2-3
+# variants so repeats differ. Nothing here may claim or imply being human; only `are_you_ai` mentions AI.
+# The script's version (semver) and what changed in it. Bump it with every script change; calls are stamped with it, plus a content hash.
+# Semantic versioning (the script store decides the bump from what changed; see voice_agent/script_store.py):
+#   MAJOR X.0.0  the conversation structure or flow behaviour changed in a way that needs code (stages, order, gates, moods the controller
+#                must know), or a line id the code references was removed or renamed. Only by import with the code, never from a UI edit.
+#   MINOR x.Y.0  a backward-compatible addition (a new variant or mood on a line, a new Q&A topic or objection reply, a new optional line the
+#                code already supports), a meaning change to a locked line (confirmed), or a variant removed (a mood keeps at least one).
+#   PATCH x.y.Z  wording that keeps the meaning: rephrasing, shortening, a typo, a gender fix, a conversion fix.
+# An edit with both minor and patch changes is one minor bump. Add an entry below for every version, and cite the rule.
+# Metadata (languages, the note) is not content: changing it on an existing version is a metadata update, never a new version.
+# Languages the script speaks (metadata, not content: it is not part of the hash and never makes a version). Spoken Hindi in Devanagari with English
+# product terms. An English request gets the `fallback` line, then a callback ("Language - English"); anything else (Marathi...) is a callback ("Language - Other").
+languages:
+  spoken: [hi]
+  fallback: language_english_close
+  other: "Language - Other"
+script_version: 1.0.0
+changelog:
+  - version: 1.0.0
+    date: 2026-11-27
+    note: the current script (free-flowing call, ask_open once, no recording note). The first version of the store (MAJOR, the baseline).
+lines:
+  # ---- free-flowing call: identity, intro, open invite, short pitch, permission, assumptive close ----------
+  - id: greet_identity
+    tone: warm
+    text:
+      normal:
+        - "हेलो, नमस्ते! क्या मेरी बात {name} जी से हो रही है?"
+        - "नमस्ते! {name} जी से बात हो रही है न?"
+        - "हेलो जी, क्या मैं {name} जी से बात कर रही हूँ?"
+
+  - id: identity_again
+    tone: warm
+    text:
+      normal:
+        - "{name} जी से बात हो सकती है?"
+        - "माफ़ कीजिए, क्या मैं {name} जी से ही बात कर रही हूँ?"
+        - "जी, आप {name} जी बोल रहे हैं न?"
+
+  - id: intro
+    tone: warm
+    text:
+      normal:
+        - "जी, मैं {agent} बोल रही हूँ SolarSquare से। आपने solar के लिए enquiry की थी ना, उसी बारे में दो मिनट बात करनी थी। क्या अभी बात हो सकती है?"
+        - "जी, मैं SolarSquare से {agent}, आपने solar के बारे में पूछा था. अभी दो मिनट बात कर सकते हैं?"
+        - "नमस्ते जी, {agent} बोल रही हूँ SolarSquare से, solar enquiry के सिलसिले में. बात करने का अभी सही समय है?"
+      empathetic:
+        - "मैं {agent}, SolarSquare से, आपकी solar enquiry पर। अगर अभी सही समय नहीं है तो बता दीजिए। क्या बात हो पाएगी?"
+      brisk:
+        - "मैं {agent}, SolarSquare से, आपकी solar enquiry पर. दो मिनट बात करें?"
+
+  - id: recording_note
+    tone: warm
+    text:
+      normal:
+        - "और हाँ, quality के लिए call record हो रही है."
+        - "बस बता दूँ, quality के लिए यह call record हो रही है."
+
+  - id: ask_open
+    tone: warm
+    text:
+      normal:
+        - "तो बताइए। आप घर के लिए solar के बारे में क्या सोच रहे थे?"
+        - "आप अपने घर के लिए solar क्यों देख रहे थे, कुछ बताइए?"
+        - "तो solar को लेकर आपका क्या plan है?"
+      continue:
+        - "और बताइए, आप solar के बारे में क्या सोच रहे हैं?"
+        - "अच्छा, तो solar को लेकर आपका क्या plan है?"
+
+  - id: pitch_short
+    tone: enthusiastic
+    text:
+      normal:
+        - "आपकी जानकारी के लिए बता दूँ, हम installation से पहले दो फ्री विज़िट करते हैं। पहली में हमारी टीम छत देखकर डिज़ाइन बनाती है, और दूसरी में एक्सपर्ट आपको पूरी जानकारी देते हैं।"
+        - "आपकी जानकारी के लिए बता दूँ, दो फ्री विज़िट होती हैं। पहली में डिज़ाइन बनता है, दूसरी में एक्सपर्ट पूरी जानकारी देते हैं।"
+      brisk:
+        - "दो फ्री विज़िट होती हैं। पहली में डिज़ाइन, दूसरी में एक्सपर्ट की पूरी जानकारी।"
+
+  - id: ask_permission
+    tone: warm
+    text:
+      normal:
+        - "आपके घर के हिसाब से सही design बने, इसके लिए कुछ बातें पूछनी हैं। चार-पाँच छोटी बातें पूछ लूँ?"
+        - "अगर ठीक लगे तो दो-तीन बातें पूछ लूँ आपके घर के बारे में?"
+        - "मैं आपके घर के बारे में कुछ बातें पूछ सकती हूँ?"
+      continue:
+        - "और क्या मैं कुछ बातें पूछ लूँ, ताकि visit की सही तैयारी हो सके?"
+        - "अच्छा, तो दो-तीन बातें पूछ लूँ आपके घर के बारे में?"
+
+  - id: ask_roof_combo
+    tone: warm
+    text:
+      normal:
+        - "छत पक्की है या टीन की, और लगभग कितनी बड़ी होगी?"
+        - "आपकी छत कैसी है, पक्की लेंटर वाली या टीन की, और लगभग कितने गज की होगी?"
+        - "छत के बारे में बताइए। किस तरह की है और कितनी बड़ी होगी, अंदाज़े से?"
+      empathetic:
+        - "अंदाज़ा ही काफ़ी है। छत लेंटर वाली है या टीन की, और कितनी बड़ी होगी?"
+      continue:
+        - "और छत कैसी है, पक्की लेंटर वाली या टीन की, और लगभग कितने गज की?"
+        - "अच्छा, तो छत किस तरह की है और कितनी बड़ी होगी?"
+
+  - id: ask_roof_type_help
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं जी। बस ये बता दीजिए, ऊपर छत पर सीमेंट की ढलाई है, या टीन की चादर?"
+        - "आपकी छत सीमेंट वाली पक्की है, या टीन की चादर लगी है?"
+      continue:
+        - "और आसान भाषा में, छत सीमेंट की पक्की है या टीन की चादर वाली?"
+
+  - id: close_offer
+    tone: warm
+    text:
+      normal:
+        - "तो मैं एक free visit रख देती हूँ। कल सुबह, दोपहर या शाम, कौन सा time ठीक रहेगा?"
+        - "चलिए, कल expert की visit रखते हैं। सुबह, दोपहर या शाम, आपको कब सही रहेगा?"
+        - "तो कल visit कर लेते हैं। सुबह साढ़े नौ से, दोपहर साढ़े बारह से, या शाम चार से, कौन सा ठीक है?"
+      brisk:
+        - "कल visit रख देती हूँ। सुबह, दोपहर या शाम, कौन सा ठीक है?"
+      continue:
+        - "और तो मैं कल के लिए visit रख देती हूँ। सुबह, दोपहर या शाम, कौन सा time ठीक रहेगा?"
+
+  - id: close_offer_day
+    tone: warm
+    text:
+      normal:
+        - "तो मैं {day} के लिए visit रख देती हूँ। सुबह, दोपहर या शाम, कौन सा time ठीक रहेगा?"
+        - "चलिए, {day} expert की visit रखते हैं। सुबह, दोपहर या शाम, आपको कब सही रहेगा?"
+      brisk:
+        - "{day} visit रख देती हूँ। सुबह, दोपहर या शाम, कौन सा ठीक है?"
+      continue:
+        - "और तो मैं {day} के लिए visit रख देती हूँ। सुबह, दोपहर या शाम, कौन सा time ठीक रहेगा?"
+
+  - id: ask_bill
+    tone: warm
+    text:
+      normal:
+        - "और आपका average monthly बिजली का बिल roughly कितना आ जाता है?"
+        - "ताकि expert सही size समझा सकें, बस मोटा-मोटा बता दीजिए। महीने का बिजली बिल कितना आता है?"
+        - "आपके घर का महीने का बिल लगभग कितना बन जाता है?"
+      empathetic:
+        - "अंदाज़ा ही काफ़ी है। महीने का बिजली बिल कितना आता होगा?"
+      brisk:
+        - "महीने का बिजली बिल कितना आता है?"
+      continue:
+        - "और आपका महीने का बिजली बिल roughly कितना आता है?"
+
+  - id: ask_bill_over_1500
+    tone: warm
+    text:
+      normal:
+        - "क्या आपका महीने का बिल डेढ़ हज़ार से ज़्यादा आ जाता है?"
+        - "अच्छा, मोटा-मोटा बताइए, बिल डेढ़ हज़ार से ऊपर ही रहता है ना?"
+        - "सही amount याद न हो तो चलेगा। बस इतना बता दीजिए, बिल डेढ़ हज़ार से ज़्यादा आता है क्या?"
+      empathetic:
+        - "सही रकम न पता हो तो भी चलेगा। बस इतना बताइए, क्या बिल डेढ़ हज़ार से ज़्यादा आता है?"
+      continue:
+        - "और क्या बिल डेढ़ हज़ार से ज़्यादा आता है?"
+
+  - id: ask_meter
+    tone: warm
+    text:
+      normal:
+        - "और आपके घर में सरकारी बिजली का meter लगा हुआ है, जो किसके नाम पर है?"
+        - "ताकि आगे का process सही बता सकें, मैं meter के बारे में पूछ रही हूँ। वो सरकारी वाला है, और किसके नाम पर है?"
+        - "आपके यहाँ बिजली का meter किसके नाम पर चल रहा है?"
+      empathetic:
+        - "मैं meter के बारे में पूछ रही थी। क्या आपके घर में सरकारी meter लगा है और किसके नाम पर है?"
+      brisk:
+        - "सरकारी meter लगा है, और किसके नाम पर?"
+      continue:
+        - "और आपके घर का meter सरकारी है, किसके नाम पर है?"
+
+  - id: ask_roof_type
+    tone: warm
+    text:
+      normal:
+        - "Panels छत पर लगेंगे। तो आपकी छत पक्की लेंटर वाली है, या टीन की shed है?"
+        - "और छत कैसी है, पक्की ढलाई वाली या टीन की?"
+        - "आपकी छत पक्की है न, लेंटर वाली, या टीन की?"
+      empathetic:
+        - "बस ये जानना था, छत सीमेंट की पक्की है या टीन की चादर वाली?"
+      brisk:
+        - "छत पक्की है या टीन की?"
+      continue:
+        - "और छत कैसी है, पक्की लेंटर वाली या टीन की?"
+
+  - id: ask_roof_pipe
+    tone: warm
+    text:
+      normal:
+        - "Shed के नीचे जो pipe हैं, वो चौकोर वाले हैं या गोल वाले?"
+        - "टीन किन pipes पर टिकी है, चौकोर या गोल?"
+        - "और जिन pipe पर shed टिका है, वो चौकोर हैं या गोल?"
+      empathetic:
+        - "शेड को जो pipe सहारा दे रहे हैं, वो चौकोर आकार के हैं या गोल?"
+      continue:
+        - "और shed के pipe चौकोर वाले हैं या गोल वाले?"
+
+  - id: ask_roof_area
+    tone: warm
+    text:
+      normal:
+        - "छत लगभग कितनी बड़ी होगी, कितने गज की?"
+        - "छत का size मोटा-मोटा बता दीजिए, जैसे बीस बाय तीस feet?"
+        - "ताकि expert सही design लेकर आएँ, अंदाज़ा ही काफ़ी है। छत लगभग कितनी बड़ी होगी?"
+      empathetic:
+        - "अंदाज़ा ही काफ़ी है, छत की लंबाई और चौड़ाई कितनी होगी?"
+      brisk:
+        - "छत कितने गज की है?"
+      continue:
+        - "और छत लगभग कितने गज की होगी?"
+
+  - id: ask_property
+    tone: warm
+    text:
+      normal:
+        - "आपका घर independent house है, या apartment या society में?"
+        - "जी, और property कैसी है, independent घर, apartment, या फिर commercial?"
+        - "आप independent house में रहते हैं या apartment में?"
+      empathetic:
+        - "आप अपने independent घर में रहते हैं, या apartment या society में?"
+      continue:
+        - "और घर independent है, या apartment में हैं?"
+
+  - id: ask_noc
+    tone: warm
+    text:
+      normal:
+        - "Apartment में छत पर plant लगाने के लिए permission चाहिए होती है। आपके पास roof का ownership है, या society से NOC मिल सकता है?"
+        - "और छत आपकी अपनी है, या society से permission लेनी पड़ेगी?"
+        - "क्या आप society से NOC ले पाएँगे, अगर छत आपके नाम पर नहीं है?"
+      empathetic:
+        - "क्या छत आपकी अपनी है, या आप society से छत पर plant लगाने की permission ले सकते हैं?"
+      continue:
+        - "और छत आपकी अपनी है, या society से NOC लेना होगा?"
+
+  - id: ask_name_match
+    tone: warm
+    text:
+      normal:
+        - "और घर तथा meter, दोनों आपके या परिवार में किसी के नाम पर हैं?"
+        - "जी, property और meter आपके अपने नाम पर हैं, या परिवार के किसी सदस्य के?"
+        - "घर और बिजली का connection किसके नाम पर है, आपके या परिवार में किसी के?"
+      empathetic:
+        - "घर और meter आपके, या माता-पिता, बेटे जैसे परिवार के किसी सदस्य के नाम पर हैं?"
+      continue:
+        - "अच्छा, तो घर और meter दोनों आपके या परिवार के नाम पर हैं?"
+
+  - id: ask_house_name
+    tone: warm
+    text:
+      normal:
+        - "और घर भी आपके ही नाम पर है?"
+        - "जी, और घर किसके नाम पर है, आपके ही?"
+      continue:
+        - "अच्छा, तो घर किसके नाम पर है, आपके ही?"
+
+  - id: ask_discom
+    tone: warm
+    text:
+      normal:
+        - "और आपकी बिजली कंपनी कौन सी है?"
+        - "अच्छा, बिल किस बिजली कंपनी का आता है आपका?"
+        - "आपके यहाँ बिजली कौन सी company देती है?"
+      empathetic:
+        - "आपका बिजली का बिल किस कंपनी का आता है?"
+      continue:
+        - "और बिजली कंपनी कौन सी है आपकी?"
+
+  - id: ask_discom_city
+    tone: warm
+    text:
+      normal:
+        - "और आपकी बिजली कंपनी कौन सी है, जैसे {example}?"
+        - "अच्छा, तो बिल किस कंपनी का आता है, {example} या कोई और?"
+      empathetic:
+        - "आपका बिजली का बिल किस कंपनी का आता है, जैसे {example}?"
+      continue:
+        - "और बिजली कंपनी कौन सी है, {example} या कोई और?"
+
+  - id: ask_location
+    tone: warm
+    text:
+      normal:
+        - "आप किस शहर में रहते हैं, और pincode क्या है?"
+        - "ताकि सही team आपके यहाँ आ सके, शहर पूछ रही हूँ। आप किस शहर में हैं और pincode क्या है?"
+        - "जी, बता दीजिए, किस city और किस pincode में है आपका घर?"
+      empathetic:
+        - "आपका घर किस शहर में है, और pincode याद हो तो क्या है?"
+      brisk:
+        - "शहर और pincode क्या है?"
+      continue:
+        - "और आप किस शहर में हैं, pincode क्या है?"
+
+  - id: ask_timeline
+    tone: warm
+    text:
+      normal:
+        - "और solar आप कब तक लगवाने का सोच रहे हैं?"
+        - "अच्छा, मन में कब तक का plan है solar लगवाने का?"
+        - "कब तक लगवाने का सोचा है आपने?"
+      empathetic:
+        - "अभी कोई जल्दी नहीं। बस अंदाज़ा बताइए कि solar कब तक लगवाने का मन है?"
+      continue:
+        - "और solar कब तक लगवाने का सोच रहे हैं?"
+
+  - id: ask_finance
+    tone: warm
+    text:
+      normal:
+        - "क्या loan या सरकारी subsidy की process के बारे में भी जानना चाहेंगे?"
+        - "और EMI या subsidy वाली बात भी expert से समझना चाहेंगे क्या?"
+        - "Financing या subsidy के बारे में भी कुछ जानना है आपको?"
+      empathetic:
+        - "क्या आपको EMI या सरकारी subsidy की process के बारे में भी जानना है?"
+      continue:
+        - "और loan या subsidy की process के बारे में जानना चाहेंगे?"
+
+  # one static recap per slot (pre-generated)
+  # live (placeholders): {summary} is a short Devanagari recap of what the customer told us
+  - id: summary_before_slots
+    tone: warm
+    text:
+      normal:
+        - "तो {summary}. चलिए, अब visit का time तय कर लेते हैं!"
+        - "बढ़िया, तो {summary}. Expert visit पर छत देखकर आपको सब बता देंगे."
+      brisk:
+        - "तो {summary}. चलिए, visit का time देखते हैं!"
+
+  - id: ack_city
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, {city} से हैं आप!"
+        - "जी, {city} में हैं आप!"
+
+  - id: ack_bill
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, {amount} के आस-पास."
+        - "जी, तो {amount} के करीब आता है."
+
+  - id: ask_callback_clarify
+    tone: warm
+    text:
+      normal:
+        - "कोई specific दिन और time बता दीजिए, जैसे कल शाम?"
+        - "जी, किस दिन और किस time पर call करूँ, जैसे कल शाम?"
+      continue:
+        - "और कौन सा दिन और time ठीक रहेगा, जैसे कल शाम?"
+
+  - id: callback_confirm
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, मैं {when} call करती हूँ, ठीक रहेगा?"
+        - "तो मैं {when} आपको call कर लूँ, ठीक है?"
+
+  - id: close_recap_1
+    tone: warm
+    text:
+      normal:
+        - "ठीक है जी, मैंने कल सुबह साढ़े नौ से साढ़े ग्यारह वाला slot note कर लिया है. हमारी team WhatsApp पर इसे confirm करेगी, आप वहीं अपने घर की location भेज दीजिएगा, और expert के आने पर छत का access तैयार रखिएगा."
+      brisk:
+        - "ठीक है, कल सुबह साढ़े नौ से साढ़े ग्यारह वाला slot note कर लिया है. हमारी team WhatsApp पर confirm करेगी, तब तक छत का access तैयार रखिएगा."
+
+  - id: close_recap_2
+    tone: warm
+    text:
+      normal:
+        - "ठीक है जी, मैंने कल दोपहर साढ़े बारह से साढ़े दो वाला slot note कर लिया है. हमारी team WhatsApp पर इसे confirm करेगी, आप वहीं अपने घर की location भेज दीजिएगा, और expert के आने पर छत का access तैयार रखिएगा."
+      brisk:
+        - "ठीक है, कल दोपहर साढ़े बारह से साढ़े दो वाला slot note कर लिया है. हमारी team WhatsApp पर confirm करेगी, तब तक छत का access तैयार रखिएगा."
+
+  - id: close_recap_3
+    tone: warm
+    text:
+      normal:
+        - "ठीक है जी, मैंने कल शाम चार से छह वाला slot note कर लिया है. हमारी team WhatsApp पर इसे confirm करेगी, आप वहीं अपने घर की location भेज दीजिएगा, और expert के आने पर छत का access तैयार रखिएगा."
+      brisk:
+        - "ठीक है, कल शाम चार से छह वाला slot note कर लिया है. हमारी team WhatsApp पर confirm करेगी, तब तक छत का access तैयार रखिएगा."
+
+  # ---- short confirmations asked before ending a call on a disqualifying answer (static, 2 variants) ----
+  - id: confirm_bill_low
+    tone: warm
+    text:
+      normal:
+        - "मतलब आपका महीने का बिल डेढ़ हज़ार से कम आता है, सही?"
+        - "तो बिल डेढ़ हज़ार से कम ही आता है। मैं सही समझ रही हूँ?"
+
+  - id: confirm_no_meter
+    tone: warm
+    text:
+      normal:
+        - "मतलब आपके घर में सरकारी बिजली का meter नहीं लगा है, सही?"
+        - "तो अभी सरकारी meter लगा हुआ नहीं है, ठीक समझा मैंने?"
+
+  - id: confirm_roof_brick
+    tone: warm
+    text:
+      normal:
+        - "मतलब छत ईंट वाली है, लेंटर या ढलाई वाली नहीं?"
+        - "तो छत ईंट की बनी है, पक्की लेंटर वाली नहीं, सही?"
+
+  - id: confirm_roof_round_pipe
+    tone: warm
+    text:
+      normal:
+        - "मतलब pipe गोल वाले हैं, चौकोर नहीं, सही?"
+        - "तो shed के नीचे गोल pipe हैं, सही?"
+
+  - id: confirm_meter_pending
+    tone: warm
+    text:
+      normal:
+        - "मतलब अभी permanent सरकारी meter नहीं लगा है। उसके लिए apply करना बाकी है, सही?"
+        - "तो अभी permanent meter लगा नहीं है। अभी उसकी application बाकी है, ठीक समझा मैंने?"
+
+  - id: confirm_area_small
+    tone: warm
+    text:
+      normal:
+        - "मतलब छत का area अट्ठाईस गज से कम है, सही?"
+        - "तो छत करीब अट्ठाईस गज से भी छोटी है, मैं सही समझी?"
+
+  - id: confirm_no_noc
+    tone: warm
+    text:
+      normal:
+        - "मतलब छत आपके नाम पर नहीं है। और society से NOC भी नहीं मिल पाएगा, सही?"
+        - "तो छत का ownership भी नहीं है और NOC भी नहीं मिलेगा। ठीक समझा मैंने?"
+
+  - id: any_questions
+    tone: warm
+    text:
+      normal:
+        - "जाने से पहले, कोई सवाल हो तो पूछ लीजिए?"
+        - "क्या आपका कोई सवाल है, जो आप पूछना चाहें?"
+        - "बात खत्म करने से पहले, कुछ पूछना हो तो बताइए?"
+
+  - id: apology_short
+    tone: empathetic
+    text:
+      normal:
+        - "माफ़ कीजिए जी, बस दो-तीन बातें और, फिर हो गया."
+        - "बस थोड़ा सा और जी, दो-तीन सवाल बाकी हैं."
+        - "माफ़ कीजिए, थोड़ा ही बचा है, बस कुछ बातें और."
+
+  # ---- the customer asks us to wait ("ek minute, bill dhoondh leta hoon") -------------------------------
+  - id: hold_ok
+    tone: warm
+    text:
+      normal:
+        - "जी ज़रूर, आराम से देख लीजिए, मैं line पर हूँ."
+        - "ठीक है जी, आप देख लीजिए, मैं यहीं हूँ."
+        - "जी बिल्कुल, कोई जल्दी नहीं, मैं line पर हूँ."
+
+  - id: hold_checkin
+    tone: warm
+    text:
+      normal:
+        - "जी, कोई जल्दी नहीं."
+        - "आप आराम से देखिए, मैं यहीं हूँ."
+
+  - id: hold_continue_offer
+    tone: warm
+    text:
+      normal:
+        - "अगर ढूँढने में समय लग रहा है, तो हम आगे बढ़ सकते हैं। यह बाद में देख लें, ठीक रहेगा?"
+        - "इसे बाद में बता दीजिएगा। अभी आगे की बात कर लें?"
+
+  # live: {item} is what we were waiting for, in Devanagari; spoken before asking the pending question again
+  - id: ask_pending_prefix
+    tone: warm
+    text:
+      normal:
+        - "तो {item} के बारे में,"
+        - "जी, तो वापस {item} पर,"
+
+  # ---- an existing customer reports a problem instead of answering --------------------------------------
+  - id: issue_ack
+    tone: empathetic
+    text:
+      normal:
+        - "समझ सकती हूँ जी, मैं आपकी दिक्कत note कर लेती हूँ."
+        - "जी, यह बताने के लिए धन्यवाद, मैं इसे note कर लेती हूँ."
+
+  - id: issue_route
+    tone: calm
+    text:
+      normal:
+        - "इसके लिए मैं आपकी बात अपनी support team तक पहुँचा देती हूँ, वो आपसे संपर्क करेंगे."
+        - "यह हमारी support team देखती है, मैं उन्हें आपकी दिक्कत बता देती हूँ, वो आपसे बात करेंगे."
+
+  # offered when the customer has gone quiet for a while
+  - id: silence_callback_offer
+    tone: empathetic
+    text:
+      normal:
+        - "लगता है आवाज़ नहीं आ रही। क्या मैं थोड़ी देर में call करूँ?"
+        - "आवाज़ साफ़ नहीं आ रही जी। क्या मैं बाद में दोबारा call करूँ?"
+
+  # live: {slot} is the customer's preferred slot in Devanagari, said back before it is noted
+  - id: close_confirm_pref
+    tone: warm
+    text:
+      normal:
+        - "तो कल {slot} रख देती हूँ, ठीक है?"
+        - "चलिए, कल {slot} का slot रख देती हूँ, ठीक रहेगा?"
+
+  # the customer commented on how the bot speaks ("pronunciation galat hai")
+  - id: feedback_ack
+    tone: warm
+    text:
+      normal:
+        - "जी, ध्यान रखूँगी, धन्यवाद।"
+        - "जी, आगे से ध्यान रखूँगी, धन्यवाद।"
+
+  # someone other than the lead picked up and the call goes on about solar
+  - id: identity_other_ok
+    tone: warm
+    text:
+      normal:
+        - "जी, कोई बात नहीं। घर के लिए solar के बारे में बात करनी थी, दो मिनट हो पाएगा?"
+        - "जी, ठीक है। solar की enquiry के बारे में बात करनी थी। क्या दो मिनट मिल पाएँगे?"
+
+  # the person who picked up is not the lead: who is speaking, and whether they are the one who wants solar
+  - id: ask_who_speaking
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं जी, आप कौन बोल रहे हैं?"
+        - "जी, माफ़ कीजिए। आप कौन बोल रहे हैं?"
+      continue:
+        - "अच्छा, तो आप कौन बोल रहे हैं?"
+
+  # live: {contact_name} is the name the person gave
+  - id: ask_other_interest
+    tone: warm
+    text:
+      normal:
+        - "{contact_name} जी, क्या आप घर के लिए solar के बारे में सोच रहे हैं?"
+        - "ठीक है {contact_name} जी। क्या आप घर के लिए solar के बारे में सोच रहे हैं?"
+      continue:
+        - "और {contact_name} जी, क्या आप घर के लिए solar के बारे में सोच रहे हैं?"
+
+  - id: any_more_questions
+    tone: warm
+    text:
+      normal:
+        - "और कुछ जानना चाहेंगे?"
+        - "और कोई सवाल है आपके मन में?"
+
+  - id: question_noted
+    tone: calm
+    text:
+      normal:
+        - "अच्छा सवाल है, मैंने note कर लिया है, हमारे expert visit पर इसकी पूरी जानकारी देंगे."
+        - "आपका सवाल मैंने note कर लिया है, expert visit पर आपको इसकी पूरी जानकारी देंगे."
+
+  - id: faq_again_prefix
+    tone: calm
+    text:
+      normal:
+        - "जैसा मैंने बताया,"
+        - "जी, जैसा बताया था,"
+
+  - id: noisy_line_close
+    tone: empathetic
+    text:
+      normal:
+        - "लगता है आवाज़ थोड़ी साफ़ नहीं आ रही। क्या मैं थोड़ी देर बाद call करूँ?"
+        - "आवाज़ बार-बार कट रही है। क्या मैं थोड़ी देर में दोबारा call करूँ?"
+
+  - id: goodbye
+    tone: warm
+    text:
+      normal:
+        - "आपका समय देने के लिए धन्यवाद जी, आपका दिन शुभ हो!"
+        - "बहुत धन्यवाद जी, आपका दिन अच्छा रहे. नमस्ते!"
+
+  # a kind reason before the roof close (the rule itself is unchanged); no pre-generated audio needed, the session synthesises it on first use
+  - id: nq_reason_round_pipe
+    tone: empathetic
+    text:
+      normal:
+        - "गोल pipe वाले shed पर panels सुरक्षित तरीके से नहीं लग पाते."
+
+  - id: nq_reason_roof_type
+    tone: empathetic
+    text:
+      normal:
+        - "इस तरह की छत पर panels सुरक्षित तरीके से नहीं लग पाते."
+
+  - id: nq_reason_area
+    tone: empathetic
+    text:
+      normal:
+        - "इतनी छोटी छत पर system ठीक से नहीं बन पाता."
+
+  # a customer who needs another language: one line in English (or for another language), then a callback from someone who speaks it. Locked.
+  - id: language_english_close
+    tone: calm
+    text:
+      normal:
+        - "Sorry about that! I'll have our English-speaking expert call you back. Thank you!"
+
+  - id: language_other_close
+    tone: calm
+    text:
+      normal:
+        - "Sorry about that! I'll have an expert who speaks your language call you back. Thank you!"
+
+  # said back once when the answer to the open question was about cutting the bill; the size is the customer's own words ("20 by 20")
+  - id: say_back_bill_saving
+    tone: warm
+    text:
+      normal:
+        - "बिल्कुल जी, बिल कम करना ही solar का main फ़ायदा है."
+        - "जी, बिल कम करना ही main मक़सद है."
+
+  - id: say_back_roof_size
+    tone: warm
+    text:
+      normal:
+        - "अच्छा, {size}."
+        - "जी, {size}."
+
+  # a re-ask starts with a short reason; after two unclear tries the question is left for the visit with a kind line
+  - id: reask_prefix
+    tone: empathetic
+    text:
+      normal:
+        - "माफ़ कीजिए, ठीक से सुनाई नहीं दिया,"
+        - "जी, एक बार फिर पूछ लेती हूँ,"
+
+  # the question cap at the end of the call: said before the goodbye so the close is never abrupt
+  - id: questions_cap_close
+    tone: warm
+    text:
+      normal:
+        - "बाकी सवालों के जवाब हमारे expert आपको detail में दे देंगे."
+
+  - id: open_nothing_bridge
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं जी, मैं short में बता देती हूँ."
+
+  - id: skip_kind
+    tone: empathetic
+    text:
+      normal:
+        - "कोई बात नहीं जी, यह expert visit पर देख लेंगे."
+        - "ठीक है जी, इसे visit पर expert देख लेंगे."
+
+  # a roof type or size that was heard alone somewhere else is confirmed when its question comes up (live: {roof} / {area} are filled in)
+  - id: confirm_roof_loose
+    tone: warm
+    text:
+      normal:
+        - "आपने बताया कि छत {roof} है, सही?"
+        - "तो छत {roof} है, ठीक समझा मैंने?"
+
+  - id: confirm_area_loose
+    tone: warm
+    text:
+      normal:
+        - "आपने बताया कि छत लगभग {area} square feet की है, सही?"
+        - "तो छत करीब {area} square feet की है, ठीक?"
+
+  - id: nq_close
+    tone: empathetic
+    text:
+      normal:
+        - "आपकी जानकारी के लिए धन्यवाद जी. अभी की जानकारी के हिसाब से हम फ़िलहाल आगे नहीं बढ़ पाएँगे, आपके समय के लिए शुक्रिया."
+        - "ठीक है जी, बताने के लिए धन्यवाद. अभी के हिसाब से हम आगे नहीं बढ़ पाएँगे, आपका समय देने के लिए शुक्रिया."
+
+  - id: routed_close
+    tone: calm
+    text:
+      normal:
+        - "आपकी property के लिए हमारी दूसरी specialised team आपसे संपर्क करेगी. आपके समय के लिए धन्यवाद."
+
+  - id: ask_callback_time
+    tone: warm
+    text:
+      normal:
+        - "ठीक है जी, मैं आपको दोबारा कब call कर सकती हूँ?"
+        - "ठीक है, तो किस time पर call करूँ आपको?"
+        - "जी बिल्कुल, बताइए कब बात करना ठीक रहेगा?"
+      brisk:
+        - "ठीक है, दोबारा call करने का कौन सा समय सही रहेगा?"
+      continue:
+        - "अच्छा, तो आपको किस time पर call करूँ?"
+
+  - id: callback_close
+    tone: warm
+    text:
+      normal:
+        - "ठीक है जी, मैंने note कर लिया है और हमारी team आपसे संपर्क करेगी. धन्यवाद!"
+        - "जी, note कर लिया है, हमारी team आपसे बात करेगी. आपका बहुत धन्यवाद!"
+
+  - id: wrong_number_close
+    tone: empathetic
+    text:
+      normal:
+        - "माफ़ कीजिए, गलत number पर call लग गई. आपको परेशानी हुई, इसके लिए खेद है."
+
+  - id: dnc_close
+    tone: calm
+    text:
+      normal:
+        - "ठीक है, माफ़ कीजिए. हम आपको दोबारा call नहीं करेंगे. धन्यवाद."
+
+  - id: reprompt
+    tone: calm
+    text:
+      normal:
+        - "हेलो, लगता है आवाज़ साफ़ नहीं आ रही."
+        - "हेलो जी, आवाज़ थोड़ी कट रही है."
+
+  - id: silence_close
+    tone: calm
+    text:
+      normal:
+        - "लगता है अभी बात करना ठीक नहीं है. हम आपसे बाद में संपर्क करेंगे, धन्यवाद."
+
+  - id: handover
+    tone: calm
+    text:
+      normal:
+        - "मैं आपकी बात अपनी team के एक सदस्य को दे रही हूँ, वो आपकी बेहतर मदद करेंगे."
+
+  # ---- objection rebuttals (soft, no figures, no urgency; claims only from the KB safe answers) ----------
+  - id: rebuttal_price
+    tone: warm
+    text:
+      normal:
+        - "समझ सकती हूँ जी. EMI और financing के options भी हैं, और visit पर expert आपको सब साफ़ बता देंगे."
+        - "जी, यह सोचना ठीक है. Financing के options उपलब्ध हैं, और visit free है, तो देखने में कोई commitment नहीं."
+        - "बिल्कुल जी. EMI के options हैं, और expert visit पर आपके हिसाब से सब समझा देंगे."
+
+  - id: rebuttal_monsoon
+    tone: warm
+    text:
+      normal:
+        - "जी, बादल वाले दिन भी panels बिजली बनाते हैं, बस थोड़ी कम. और grid backup भी रहता है."
+        - "बारिश या बादल में generation थोड़ा कम होता है, पर panels चलते हैं, और grid backup भी रहता है."
+
+  - id: rebuttal_maintenance
+    tone: warm
+    text:
+      normal:
+        - "जी, इसकी चिंता नहीं करनी. SolarSquare after-sales service देती है, regular सफ़ाई और health checks के साथ."
+        - "Maintenance हमारी team देखती है, सफ़ाई और health check समेत. आप बस visit पर expert से पूछ लीजिए."
+
+  - id: rebuttal_roof_safety
+    tone: warm
+    text:
+      normal:
+        - "छत की safety बहुत ज़रूरी है जी. Installation से पहले हम structural assessment करते हैं, और structure तेज़ हवा के लिए design होती है."
+        - "बिल्कुल सही चिंता है. पहले छत की structure जाँची जाती है, और mounting तेज़ हवा के लिए बनी है, IIT Bombay से approved."
+
+  - id: rebuttal_think_later
+    tone: warm
+    text:
+      normal:
+        - "कोई बात नहीं जी, आराम से सोचिए. Visit free है और कोई commitment नहीं, तो चाहें तो एक बार देख लीजिए."
+        - "जी बिल्कुल. बस इतना कि visit में कोई commitment नहीं है, आप खुद देखकर decide कर सकते हैं."
+
+  - id: rebuttal_ask_family
+    tone: warm
+    text:
+      normal:
+        - "जी, परिवार से पूछना अच्छा है. चाहें तो visit पर उन्हें भी साथ बैठा लीजिए, expert सबको एक साथ समझा देंगे."
+        - "बिल्कुल जी, सब मिलकर तय करें. Visit free है, परिवार के साथ बैठकर आप expert से सब पूछ सकते हैं."
+
+  - id: rebuttal_competitor
+    tone: warm
+    text:
+      normal:
+        - "जी, ज़रूर compare कीजिए. हमारा free design देखने के बाद आप आराम से तुलना कर सकते हैं."
+        - "बिल्कुल जी, दूसरी quotes भी देखिए. बस हमारा free design भी एक बार देख लीजिए, फिर तय कीजिए."
+
+  - id: rebuttal_trust
+    tone: warm
+    text:
+      normal:
+        - "आपकी चिंता सही है जी. SolarSquare design से लेकर installation, subsidy paperwork और maintenance तक सब खुद संभालती है, और हमारे बहुत से customers संतुष्ट हैं."
+        - "समझ सकती हूँ. हमारी team पूरा process खुद देखती है, और visit free है, तो आप खुद देखकर भरोसा कर सकते हैं."
+
+  - id: rebuttal_not_interested
+    tone: empathetic
+    text:
+      normal:
+        - "कोई बात नहीं जी. बस इतना कि visit free है और कोई commitment नहीं, तो एक बार देखने में कोई हर्ज नहीं."
+        - "समझ सकती हूँ जी. Visit free है और बिना commitment की, अगर चाहें तो एक बार देख लीजिए."
+
+  # shorter second reassurance, when the customer repeats the same objection
+  - id: reassure_price
+    tone: warm
+    text:
+      normal:
+        - "Visit free है जी, कोई commitment नहीं."
+        - "Financing के options भी हैं, expert समझा देंगे."
+
+  - id: reassure_monsoon
+    tone: warm
+    text:
+      normal:
+        - "बादल में भी panels चलते हैं जी."
+        - "Grid backup भी रहता है."
+
+  - id: reassure_maintenance
+    tone: warm
+    text:
+      normal:
+        - "Service और सफ़ाई हमारी team देखती है."
+        - "After-sales service भी मिलती है जी."
+
+  - id: reassure_roof_safety
+    tone: warm
+    text:
+      normal:
+        - "Installation से पहले छत जाँची जाती है जी."
+        - "Structure तेज़ हवा के लिए बनी है."
+
+  - id: reassure_trust
+    tone: warm
+    text:
+      normal:
+        - "Visit free है जी, आप खुद देख लीजिए."
+        - "हमारे बहुत से customers संतुष्ट हैं."
+
+  # ---- another-day flow: ask_preferred_day is static; the *_day lines have {day} and are live ---------
+  - id: ask_preferred_day
+    tone: warm
+    text:
+      normal:
+        - "जी, आपके लिए कौन सा दिन ठीक रहेगा?"
+        - "जी, तो visit के लिए किस दिन का time ठीक रहेगा आपको?"
+      brisk:
+        - "कौन सा दिन ठीक रहेगा?"
+      continue:
+        - "और कौन सा दिन ठीक रहेगा आपके लिए?"
+
+  - id: offer_slots_day
+    tone: warm
+    text:
+      normal:
+        - "{day} सुबह, दोपहर या शाम, कौन सा time ठीक रहेगा?"
+        - "जी, {day} के तीन slots हैं: सुबह साढ़े नौ से, दोपहर साढ़े बारह से, या शाम चार से. कौन सा ठीक रहेगा?"
+      brisk:
+        - "{day} सुबह, दोपहर या शाम, कौन सा slot ठीक है?"
+      continue:
+        - "और {day} सुबह, दोपहर या शाम, कौन सा time ठीक रहेगा?"
+
+  - id: close_recap_day
+    tone: warm
+    text:
+      normal:
+        - "ठीक है, मैंने {day} {slot} वाला slot note कर लिया है, team WhatsApp पर confirm करेगी."
+        - "ठीक है जी, मैंने {day} {slot} वाला slot note कर लिया है. हमारी team WhatsApp पर इसे confirm करेगी, आप वहीं अपने घर की location भेज दीजिएगा."
+      brisk:
+        - "ठीक है, {day} {slot} वाला slot note कर लिया है, team WhatsApp पर confirm करेगी."
+
+  # ---- short acknowledgments, played before the next line (ack_short_* are one-word) -------------
+  - {id: ack_1, tone: warm, text: {normal: ["हाँ जी"]}}
+  - {id: ack_2, tone: warm, text: {normal: ["जी, ठीक है"]}}
+  - {id: ack_3, tone: warm, text: {normal: ["बढ़िया"]}}
+  - {id: ack_4, tone: warm, text: {normal: ["समझ गई"]}}
+  - {id: ack_5, tone: warm, text: {normal: ["बिल्कुल"]}}
+  - {id: ack_6, tone: warm, text: {normal: ["ठीक है जी"]}}
+  - {id: ack_7, tone: warm, text: {normal: ["अच्छा"]}}
+  - {id: ack_8, tone: warm, text: {normal: ["जी"]}}
+  - {id: ack_short_1, tone: warm, text: {normal: ["जी"]}}
+  - {id: ack_short_2, tone: warm, text: {normal: ["अच्छा"]}}
+  - {id: ack_short_3, tone: warm, text: {normal: ["ठीक है"]}}
+
+  # ---- thinking fillers, played while the interpreter works --------------------------------------
+  - {id: filler_1, tone: calm, text: {normal: ["हम्म…"]}}
+  - {id: filler_2, tone: calm, text: {normal: ["अच्छा…"]}}
+  - {id: filler_4, tone: calm, text: {normal: ["जी…"]}}
+  - {id: filler_5, tone: calm, text: {normal: ["ठीक है…"]}}
+
+  # ---- backchannels, played softly while the customer talks at length (experimental) -------------
+  - {id: bc_1, tone: calm, text: {normal: ["जी"]}}
+  - {id: bc_2, tone: calm, text: {normal: ["हाँ जी"]}}
+  - {id: bc_3, tone: calm, text: {normal: ["अच्छा"]}}
+  - {id: bc_4, tone: calm, text: {normal: ["हम्म"]}}
+
+faq:
+  - id: are_you_ai
+    describe: "Asks whether the caller is an AI, robot, computer, bot or a recording machine"
+    tone: calm
+    text:
+      normal:
+        - "जी, मैं SolarSquare की AI assistant हूँ, और आपकी जानकारी हमारी team तक पहुँचाने के लिए call कर रही हूँ."
+        - "जी हाँ, मैं एक AI assistant हूँ, जो SolarSquare की तरफ़ से आपसे बात कर रही है. आपकी बात हमारे expert तक पहुँचाना मेरा काम है."
+
+  - id: visit_free
+    describe: "Is the visit free / any charge or obligation"
+    tone: calm
+    text:
+      normal:
+        - "जी हाँ, visit बिल्कुल free है और इसमें कोई commitment नहीं है."
+        - "जी, visit का कोई charge नहीं लगता, और आप पर कोई commitment भी नहीं है."
+
+  - id: visit_process
+    describe: "What happens during the visits"
+    tone: calm
+    text:
+      normal:
+        - "पहली visit में हम छत की feasibility और shadow देखकर design बनाते हैं. दूसरी visit में हमारे expert आपको plant की पूरी जानकारी देते हैं."
+        - "जी, पहली बार team आकर छत देखती है और design बनाती है, फिर दूसरी बार expert बैठकर आपको सब समझा देते हैं."
+
+  - id: subsidy_process
+    describe: "How the government subsidy process works (no amounts)"
+    tone: calm
+    text:
+      normal:
+        - "SolarSquare subsidy के कागज़ी process में आपकी मदद करती है. पात्रता और subsidy, सरकार के मौजूदा नियमों और आपकी situation पर निर्भर करती है."
+        - "जी, subsidy के paperwork में हमारी team मदद करती है. बाकी eligibility सरकार के नियमों पर depend करती है, वो expert visit पर बता देंगे."
+
+  - id: emi_available
+    describe: "Is EMI / loan financing available (no figures)"
+    tone: calm
+    text:
+      normal:
+        - "जी, SolarSquare financing और EMI के options देती है. सही terms और eligibility आपकी requirement के हिसाब से expert visit पर बताई जाएगी."
+        - "जी हाँ, EMI और financing के options हैं. exact terms expert आपकी requirement देखकर visit पर बता देंगे."
+
+  - id: monsoon
+    describe: "Does solar work in monsoon / cloudy weather"
+    tone: calm
+    text:
+      normal:
+        - "जी हाँ, बादल या बारिश में भी panels चलते हैं, बस उत्पादन थोड़ा कम हो जाता है."
+        - "जी, cloudy weather में भी panels काम करते हैं, बस generation थोड़ा कम रहता है."
+
+  - id: maintenance
+    describe: "Maintenance / after-sales service"
+    tone: calm
+    text:
+      normal:
+        - "जी, SolarSquare after-sales service और regular maintenance देती है, जिसमें सफ़ाई और health checks शामिल हैं."
+        - "जी, installation के बाद भी हमारी team service और maintenance देखती है, cleaning और health check के साथ."
+
+  - id: roof_safety
+    describe: "Is my roof safe / leakage / structure"
+    tone: calm
+    text:
+      normal:
+        - "Installation से पहले छत का structural assessment किया जाता है. Mounting structure तेज़ हवा को ध्यान में रखकर design की जाती है."
+        - "जी, पहले हमारी team छत की structure check करती है, और mounting तेज़ हवा को ध्यान में रखकर design होती है."
+
+  - id: why_solarsquare
+    describe: "Why SolarSquare compared to a local vendor"
+    tone: calm
+    text:
+      normal:
+        - "SolarSquare design से लेकर installation, subsidy और maintenance तक सब कुछ खुद संभालती है, इसलिए आपको अलग-अलग लोगों के पीछे नहीं भागना पड़ता."
+        - "जी, हमारी खासियत यह है कि design, installation, subsidy और service, सब एक ही company संभालती है."
+
+  - id: warranty_general
+    describe: "Warranty terms in general"
+    tone: calm
+    text:
+      normal:
+        - "Warranty और service की शर्तें आपके system और plan पर निर्भर करती हैं, इसलिए exact details expert visit पर बता दिए जाएँगे."
+        - "जी, warranty आपके system और plan के हिसाब से होती है, उसकी पूरी detail expert visit पर मिल जाएगी."
+
+  - id: installation_time
+    describe: "How long installation takes"
+    tone: calm
+    text:
+      normal:
+        - "SolarSquare के अनुसार design approve होने के बाद installation एक दिन में भी हो सकता है, यह उपलब्धता, छत और मौसम पर निर्भर करता है."
+        - "जी, design approve होने के बाद installation एक दिन में भी हो सकता है, बाकी उपलब्धता और मौसम पर depend करता है."

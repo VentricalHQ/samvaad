@@ -1,0 +1,14 @@
+.env
+data/
+samples/
+assets/lines/
+.venv/
+__pycache__/
+.DS_Store
+*.egg-info/
+.pytest_cache/
+models/
+!console/src/features/models/
+
+# Real customer call exports (PII): never commit
+docs/lrm_*.xlsx

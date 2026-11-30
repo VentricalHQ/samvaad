@@ -1,0 +1,24 @@
+# The worse path from the same call: a callback WAS asked for, and the customer's correction ("I said I don't want to discuss the loan
+# now") used to be stored as the callback time and end the call with no visit. It must go back to the loan question and book the visit.
+name: Ashwin
+lines:
+  - haan
+  - haan
+  - solar toh mehenga hota hai
+  - haan
+  - "3000"
+  - haan hai
+  - lanter
+  - 400 sqft
+  - independent house
+  - "411038"
+  - abhi busy hoon, baad mein call karna
+  - "नहीं, मैंने कहा कि अभी loan के बारे में discuss नहीं करना है"
+  - pehla
+  - nahi bas
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {loan_interest: false, slot: 1}
+  bot_lines: [ask_callback_time, close_offer, close_recap_1]
+  bot_lines_absent: [callback_close]

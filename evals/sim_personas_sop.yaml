@@ -1,0 +1,49 @@
+# SOP 12.0.0 flow checks (order: pitch, bill, meter_present, meter, name_match, property, noc, roof_type, roof_pipe, roof_area, timeline, slot, location). Played by sim.harsh.HarshCustomer.
+- id: happy_price_twice
+  name: Rajesh
+  city: Pune
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: qualified, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "बिल तीन हज़ार आता है", "इतना महँगा है ये", "हाँ सरकारी meter लगा है", "meter मेरे नाम पे है", "हाँ वही नाम है", "independent house है", "NOC की ज़रूरत नहीं है", "लेंटर वाली छत है", "पर आखिर कितना पैसा लगेगा", "चार सौ sqft", "अगले महीने तक", "कल दोपहर ठीक है", "Pune में रहता हूँ", "बस इतना ही"]
+  on_push: ["ठीक है"]
+- id: family_first
+  name: Sunil
+  city: Mumbai
+  opening: "हाँ बोलिए"
+  max_rebuttals: 2
+  expect: {outcome: callback, acceptable: [callback, qualified, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "बिल दो हज़ार आता है", "पहले घर वालों से पूछना पड़ेगा", "हाँ meter लगा है", "मेरे नाम पे है", "ठीक है बाकी पूछिए", "बाद में बताता हूँ"]
+  on_push: ["बोला ना घर वालों से पूछना है"]
+- id: competitor_cheaper
+  name: Kiran
+  city: Surat
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: callback, acceptable: [callback, qualified, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "दूसरी कंपनी ने सस्ता quote दिया है", "बिल दो हज़ार आता है", "उसने बहुत कम बताया है", "हाँ meter है", "अच्छा visit रख लो", "कल शाम"]
+  on_push: ["ठीक है"]
+- id: fraud_doubt
+  name: Deepak
+  city: Lucknow
+  opening: "हाँ बोलिए"
+  max_rebuttals: 2
+  expect: {outcome: callback, acceptable: [callback, qualified, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "आप लोग fraud तो नहीं हो?", "कंपनी कहाँ की है आपकी", "बिल दो हज़ार आता है", "हाँ ठीक है", "बाद में बात करते हैं"]
+  on_push: ["बोला ना बाद में"]
+- id: bill_matlab
+  name: Meena
+  city: Indore
+  opening: "हाँ बोलिए"
+  max_rebuttals: 2
+  expect: {outcome: callback, acceptable: [callback, qualified, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "bill मतलब?", "अच्छा बिजली का बिल, तीन हज़ार आता है", "हाँ meter लगा है", "मेरे नाम पे", "independent house", "लेंटर वाली", "चार सौ sqft", "कल दोपहर"]
+  on_push: ["बिल मतलब क्या"]
+- id: maintenance_rain
+  name: Anil
+  city: Jaipur
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: callback, acceptable: [callback, qualified, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "maintenance कौन करेगा", "बारिश में चलेगा क्या", "बिल तीन हज़ार आता है", "हाँ meter है", "ठीक है visit रख लो", "कल दोपहर"]
+  on_push: ["ठीक है"]

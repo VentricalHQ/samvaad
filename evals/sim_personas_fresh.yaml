@@ -1,0 +1,65 @@
+# Fresh flows for Ashwin's last check (Samvad end to end): played by sim.harsh.HarshCustomer from `ladder`.
+- id: budget_tight_then_visit
+  name: Mohan
+  city: Pune
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: qualified, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "बिल दो हज़ार आता है और meter मेरे नाम पे है", "budget अभी tight है", "ठीक है visit में देखने में क्या हर्ज है, रख लो", "कल शाम ठीक है", "बस इतना ही"]
+  on_push: ["ठीक है"]
+- id: neighbour_panel_failed
+  name: Ramesh
+  city: Nagpur
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: callback, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "पड़ोसी के solar panel दो साल में ही खराब हो गए", "आपकी panels की quality कैसी है", "अच्छा ठीक है, visit में बताइए", "कल दोपहर आ जाइए", "बस इतना ही"]
+  on_push: ["ठीक है"]
+- id: tenant_landlord_permits
+  name: Sandeep
+  city: Mumbai
+  opening: "हाँ बोलिए"
+  max_rebuttals: 2
+  expect: {outcome: qualified, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "मैं किराए पर रहता हूँ", "मकान मालिक permission दे देंगे, मैंने पूछ लिया है", "ठीक है आगे पूछिए", "बिल तीन हज़ार आता है", "लेंटर की छत है", "कल शाम", "बस इतना ही"]
+  on_push: ["हाँ permission मिल गई है"]
+- id: subsidy_sceptic
+  name: Vikas
+  city: Jaipur
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: callback, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "subsidy मिलती ही नहीं है, सब झूठ बोलते हैं", "अच्छा तो visit में क्या होगा", "ठीक है रख लो visit", "परसों सुबह", "बस इतना ही"]
+  on_push: ["ठीक है"]
+- id: emi_monthly_amount
+  name: Pooja
+  city: Indore
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: qualified, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "EMI कितनी बनेगी हर महीने", "महीने का कितना पैसा देना होगा", "बिल दो हज़ार आता है", "ठीक है visit रख लो", "कल शाम", "बस इतना ही"]
+  on_push: ["ठीक है"]
+- id: elderly_confused
+  name: Gopal
+  city: Lucknow
+  opening: "हाँ... कौन बोल रहा है"
+  max_rebuttals: 2
+  expect: {outcome: callback, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["बेटा समझा नहीं, फिर से बोलो", "solar क्या होता है", "बेटा बच्चों से पूछकर बताऊँगा", "ठीक है बेटा", "धन्यवाद"]
+  on_push: ["बेटा मुझे समझ नहीं आता"]
+- id: driving_callback_evening
+  name: Anil
+  city: Gurgaon
+  opening: "हाँ बोलिए"
+  max_rebuttals: 1
+  expect: {outcome: callback, acceptable: [callback, not_qualified]}
+  ladder: ["अभी गाड़ी चला रहा हूँ", "शाम को call करो", "शाम छह बजे ठीक रहेगा", "ठीक है धन्यवाद"]
+  on_push: ["बोला ना शाम को call करो"]
+- id: competitor_cheaper_then_curious
+  name: Kiran
+  city: Surat
+  opening: "हाँ बोलिए"
+  max_rebuttals: 3
+  expect: {outcome: qualified, acceptable: [qualified, callback, not_qualified]}
+  ladder: ["हाँ बोल सकते हैं", "दूसरी कंपनी ने सस्ता quote दिया है", "उसने बहुत कम बताया है", "अच्छा तो आपका design क्या अलग है", "ठीक है visit रख लो", "कल दोपहर", "बस इतना ही"]
+  on_push: ["ठीक है"]

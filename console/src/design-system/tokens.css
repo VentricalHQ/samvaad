@@ -1,0 +1,206 @@
+/*
+ * Relay UI design tokens (UI-TRD §4.2).
+ *
+ * The single source of visual truth. Light is the default token set (:root); dark is a
+ * SECOND token set (.dark) — never per-component overrides. Components bind to the semantic
+ * Tailwind utilities (bg-surface, text-muted, border-border, …) which resolve to these CSS
+ * variables, so toggling the .dark class on <html> reskins the whole app at runtime.
+ *
+ * Imported by styles/index.css after `@import "tailwindcss"`.
+ */
+
+/* Class-based dark mode for Tailwind v4 (.dark on <html>). */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * SolarSquare design system tokens (from solarsquare-design-system/colors_and_type.css).
+ * The raw scales below are the design system's own values; the role variables further down are built only from them, so
+ * nothing here is invented. The system has no dark set: dark uses the same scales, flipped (warm ink surfaces, brighter blue).
+ */
+:root {
+  /* Raw scales (copied from the design system) */
+  --blue-50: #eef4ff; --blue-100: #d9e5ff; --blue-300: #7fa8ff; --blue-400: #4f86ff; --blue-500: #2a66f2; --blue-600: #1e4fcc; --blue-700: #173e9e; --blue-900: #0b1d4d; --blue-950: #060f2a;
+  --sun-50: #fff9e5; --sun-300: #ffd24a; --sun-400: #ffc11f; --sun-500: #f2a500; --sun-600: #c8830a; --sun-700: #94600e;
+  --ink-0: #ffffff; --ink-25: #fbfaf7; --ink-50: #f5f4ef; --ink-100: #eceae2; --ink-200: #dcd9ce; --ink-300: #bdb9ab; --ink-400: #8e8b7e; --ink-500: #5f5d54; --ink-600: #3f3e37; --ink-700: #2a2924; --ink-800: #1a1916; --ink-900: #0e0d0b;
+  --leaf-500: #2ba84a; --leaf-600: #1e8537; --rust-500: #d9522b; --rust-600: #b23f1e;
+  --font-mono-ss: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Roles: warm paper page, white cards, blue primary */
+  --bg: var(--ink-25);
+  --surface: var(--ink-0);
+  --surface-2: var(--ink-50);
+  --border: var(--ink-200);
+  --text: var(--ink-900);
+  --text-muted: var(--ink-500);
+  --text-subtle: var(--ink-400);
+
+  --samvaad: #0B6B66; /* the Samvaad teal: only where the console shows Samvaad itself */
+  --accent: var(--blue-500);
+  --accent-hover: var(--blue-600);
+  --accent-fg: #ffffff;
+  --accent-soft: var(--blue-50);
+  --focus-ring: var(--blue-500);
+  --sun: var(--sun-400); /* the yellow accent: one main action or highlight per screen */
+  --sun-fg: var(--ink-900);
+
+  /* Status: a soft tint of the design system's colour + its strong ink */
+  --success-bg: color-mix(in srgb, var(--leaf-500) 12%, var(--ink-0));
+  --success-fg: var(--leaf-600);
+  --warning-bg: color-mix(in srgb, var(--sun-400) 20%, var(--ink-0));
+  --warning-fg: var(--sun-600);
+  --sun-soft: color-mix(in srgb, var(--sun-400) 24%, var(--ink-0));
+  --sun-ink: var(--sun-700);
+  --danger-bg: color-mix(in srgb, var(--rust-500) 11%, var(--ink-0));
+  --danger-fg: var(--rust-600);
+  --info-bg: color-mix(in srgb, var(--blue-500) 10%, var(--ink-0));
+  --info-fg: var(--blue-600);
+  --neutral-bg: var(--ink-50);
+  --neutral-fg: var(--ink-600);
+
+  /* Elevation: the design system's cool blue-tinted shadows */
+  --shadow-sm: 0 1px 2px rgba(11, 29, 77, 0.06), 0 1px 1px rgba(11, 29, 77, 0.04);
+  --shadow-md: 0 4px 12px rgba(11, 29, 77, 0.08), 0 1px 2px rgba(11, 29, 77, 0.05);
+  --shadow-lg: 0 12px 32px rgba(11, 29, 77, 0.12), 0 2px 6px rgba(11, 29, 77, 0.06);
+
+  /* Density: row height (comfortable default; compact via [data-density]) */
+  --row-h: 44px;
+  color-scheme: light;
+}
+
+/* ---- Dark: the same scales, flipped ---------------------------------------- */
+.dark {
+  --samvaad: #3FB8B0; /* the Samvaad teal, lightened to read on dark */
+  --bg: var(--ink-900);
+  --surface: var(--ink-800);
+  --surface-2: var(--ink-700);
+  --border: var(--ink-600);
+  --text: var(--ink-25);
+  --text-muted: var(--ink-300);
+  --text-subtle: var(--ink-400);
+
+  --accent: var(--blue-400);
+  --accent-hover: var(--blue-300);
+  --accent-fg: var(--ink-900);
+  --accent-soft: color-mix(in srgb, var(--blue-400) 16%, var(--ink-800));
+  --focus-ring: var(--blue-400);
+
+  --success-bg: color-mix(in srgb, var(--leaf-500) 20%, var(--ink-800));
+  --success-fg: var(--leaf-500);
+  --warning-bg: color-mix(in srgb, var(--sun-400) 18%, var(--ink-800));
+  --warning-fg: var(--sun-400);
+  --sun-soft: color-mix(in srgb, var(--sun-400) 20%, var(--ink-800));
+  --sun-ink: var(--sun-300);
+  --danger-bg: color-mix(in srgb, var(--rust-500) 20%, var(--ink-800));
+  --danger-fg: var(--rust-500);
+  --info-bg: color-mix(in srgb, var(--blue-400) 18%, var(--ink-800));
+  --info-fg: var(--blue-300);
+  --neutral-bg: var(--ink-700);
+  --neutral-fg: var(--ink-300);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+
+/* Density override (persisted on <html data-density>). */
+[data-density="compact"] {
+  --row-h: 32px;
+}
+
+/*
+ * Map the raw role variables to Tailwind's color/scale namespaces using `@theme inline`,
+ * so utilities reference the variables directly (var(--…)) instead of resolving at build —
+ * that is what lets .dark flip every color at runtime.
+ */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+
+  --color-samvaad: var(--samvaad);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--focus-ring);
+
+  --color-success-bg: var(--success-bg);
+  --color-success-fg: var(--success-fg);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-ink: var(--sun-ink);
+  --color-sun: var(--sun);
+  --color-sun-fg: var(--sun-fg);
+  --color-sun-soft: var(--sun-soft);
+  --color-sun-ink: var(--sun-ink);
+  --color-sun: var(--sun);
+  --color-sun-fg: var(--sun-fg);
+  --color-warning-bg: var(--warning-bg);
+  --color-warning-fg: var(--warning-fg);
+  --color-danger-bg: var(--danger-bg);
+  --color-danger-fg: var(--danger-fg);
+  --color-info-bg: var(--info-bg);
+  --color-info-fg: var(--info-fg);
+  --color-neutral-bg: var(--neutral-bg);
+  --color-neutral-fg: var(--neutral-fg);
+
+  /* Typography */
+  --font-sans: "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, monospace;
+  --text-xs: 0.75rem; /* 12 */
+  --text-sm: 0.8125rem; /* 13 */
+  --text-base: 0.875rem; /* 14 — app base */
+  --text-md: 1rem; /* 16 */
+  --text-lg: 1.25rem; /* 20 */
+  --text-xl: 1.5rem; /* 24 */
+  --text-2xl: 1.875rem; /* 30 */
+
+  /* Radius */
+  --radius-input: 0.5rem; /* 8: buttons and inputs, never pills */
+  --radius-card: 0.875rem; /* 14: surfaces (the design system's radius-lg) */
+  --radius-drawer: 1.25rem; /* 20 */
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-e-sm: var(--shadow-sm);
+  --shadow-e-md: var(--shadow-md);
+  --shadow-e-lg: var(--shadow-lg);
+}
+
+/* Motion keyframes used by primitives (Radix data-state + Framer fallbacks). */
+@keyframes overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes drawer-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

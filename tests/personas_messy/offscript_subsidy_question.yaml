@@ -1,0 +1,25 @@
+# Off-script question mid-flow: the bot answers from the approved FAQ, then returns to its question.
+name: Vikram
+min_llm_calls: 2
+lines:
+  - haan boliye
+  - haan
+  - theek hai
+  - kya is pe koi subsidy milti hai, pehle ye batao
+  - bill teen hazaar ke aas paas hai
+  - haan hai
+  - lenter ki chhat hai
+  - 500 sqft hai
+  - independent house
+  - mere naam par hai
+  - MSEDCL
+  - "411038"
+  - is mahine karwana hai
+  - haan loan chahiye
+  - pehla
+  - nahi
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, slot: 1}
+  bot_lines: [faq_subsidy_process]

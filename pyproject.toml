@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voice-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "sarvamai>=0.1.37",
+  "numpy",
+  "scipy",
+  "fastapi",
+  "uvicorn[standard]",
+  "pyyaml",
+  "python-dotenv",
+  "scikit-learn==1.9.1",  # pinned: the shadow model is a pickle and must load in the image
+  "joblib==1.6.0",
+  "mutagen",
+  "python-multipart",
+  "psycopg[binary]",
+  "pymongo",
+  "openpyxl",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "httpx"]
+corpus = ["psycopg[binary]"]  # only for train.fit_corpus (reads the call corpus from Postgres)
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"voice_agent.db" = ["migrations/*.sql"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-m 'not live'"
+markers = ["live: hits real Sarvam services (deselect with -m 'not live')"]

@@ -1,0 +1,6 @@
+name: Ravi
+lines: [haan, haan, haan, haan, "3000", haan hai, tin shed, round]
+expect:
+  outcome: not_qualified
+  sub_outcome: Non Qualified - Tin Shed Round Pipe
+  fields: {roof_type: tin_round}

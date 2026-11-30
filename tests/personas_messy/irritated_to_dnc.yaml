@@ -1,0 +1,10 @@
+# Annoyed customer; the LLM must notice the irritation, and the second message is an explicit stop request.
+name: Mohan
+min_llm_calls: 1
+lines:
+  - haan
+  - kitni baar phone karoge yaar, pareshan kar rakha hai
+  - bola na mujhe baar baar phone mat karna, number hata do apna list se
+expect:
+  outcome: do_not_call
+  sub_outcome: Do Not Call

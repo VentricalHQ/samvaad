@@ -1,0 +1,131 @@
+# Question matching eval: python -m voice_agent.evals.questions. Each case is a customer remark and the bank question it asks (answer_id), or null for a remark that is NOT a bank question.
+{"id": "q_how_solar_works_1", "text": "ये solar आखिर चलता कैसे है", "expect": {"answer_id": "how_solar_works"}}
+{"id": "q_how_solar_works_2", "text": "panel से बिजली बनती कैसे है", "expect": {"answer_id": "how_solar_works"}}
+{"id": "q_net_metering_3", "text": "net metering का मतलब क्या है", "expect": {"answer_id": "net_metering"}}
+{"id": "q_net_metering_4", "text": "जो extra बिजली बनेगी वो कहाँ जाएगी", "expect": {"answer_id": "net_metering"}}
+{"id": "q_inverter_what_5", "text": "inverter किसलिए लगाते हैं", "expect": {"answer_id": "inverter_what"}}
+{"id": "q_inverter_what_6", "text": "ये inverter क्या होता है", "expect": {"answer_id": "inverter_what"}}
+{"id": "q_on_grid_basic_7", "text": "on-grid system क्या होता है", "expect": {"answer_id": "on_grid_basic"}}
+{"id": "q_on_grid_basic_8", "text": "grid से जुड़ा हुआ system मतलब क्या", "expect": {"answer_id": "on_grid_basic"}}
+{"id": "q_battery_needed_9", "text": "क्या battery भी लगवानी होगी", "expect": {"answer_id": "battery_needed"}}
+{"id": "q_battery_needed_10", "text": "बिना battery के solar चलता है क्या", "expect": {"answer_id": "battery_needed"}}
+{"id": "q_power_cut_11", "text": "अगर light चली जाए तो solar चलेगा क्या", "expect": {"answer_id": "power_cut"}}
+{"id": "q_power_cut_12", "text": "power cut के टाइम panels चालू रहेंगे क्या", "expect": {"answer_id": "power_cut"}}
+{"id": "q_night_usage_13", "text": "रात को बिजली कहाँ से आएगी", "expect": {"answer_id": "night_usage"}}
+{"id": "q_night_usage_14", "text": "क्या रात में भी solar से light मिलती है", "expect": {"answer_id": "night_usage"}}
+{"id": "q_cloudy_weather_15", "text": "बादल हों तो panels काम करते हैं क्या", "expect": {"answer_id": "cloudy_weather"}}
+{"id": "q_cloudy_weather_16", "text": "बारिश के मौसम में solar चलेगा क्या", "expect": {"answer_id": "cloudy_weather"}}
+{"id": "q_dust_cleaning_17", "text": "panels पर धूल जमेगी तो साफ़ कौन करेगा", "expect": {"answer_id": "dust_cleaning"}}
+{"id": "q_dust_cleaning_18", "text": "panels की सफाई कैसे होगी", "expect": {"answer_id": "dust_cleaning"}}
+{"id": "q_maintenance_needed_19", "text": "maintenance में कितनी दिक्कत होती है", "expect": {"answer_id": "maintenance_needed"}}
+{"id": "q_maintenance_needed_20", "text": "बाद में देखभाल का काम कौन देखेगा", "expect": {"answer_id": "maintenance_needed"}}
+{"id": "q_panel_life_21", "text": "panels कितने साल तक चलते हैं", "expect": {"answer_id": "panel_life"}}
+{"id": "q_panel_life_22", "text": "system कितने वर्ष चलेगा", "expect": {"answer_id": "panel_life"}}
+{"id": "q_app_monitoring_23", "text": "बिजली कितनी बनी ये कैसे देखेंगे", "expect": {"answer_id": "app_monitoring"}}
+{"id": "q_app_monitoring_24", "text": "क्या कोई app मिलता है monitoring के लिए", "expect": {"answer_id": "app_monitoring"}}
+{"id": "q_experience_centre_25", "text": "आपका experience centre कहाँ पर है", "expect": {"answer_id": "experience_centre"}}
+{"id": "q_experience_centre_26", "text": "क्या मैं पहले कहीं लगा हुआ देख सकता हूँ", "expect": {"answer_id": "experience_centre"}}
+{"id": "q_install_time_27", "text": "installation करने में कितना टाइम लगता है", "expect": {"answer_id": "install_time"}}
+{"id": "q_install_time_28", "text": "लगने में कितने दिन लगेंगे", "expect": {"answer_id": "install_time"}}
+{"id": "q_visit_what_29", "text": "visit में आप लोग क्या करते हो", "expect": {"answer_id": "visit_what"}}
+{"id": "q_visit_what_30", "text": "expert घर आकर क्या देखेंगे", "expect": {"answer_id": "visit_what"}}
+{"id": "q_visit_free_31", "text": "क्या visit के लिए पैसे देने पड़ेंगे", "expect": {"answer_id": "visit_free"}}
+{"id": "q_visit_free_32", "text": "visit free है या charge लगेगा", "expect": {"answer_id": "visit_free"}}
+{"id": "q_visit_prep_33", "text": "visit के लिए मुझे क्या तैयार रखना है", "expect": {"answer_id": "visit_prep"}}
+{"id": "q_visit_prep_34", "text": "बिजली का bill साथ रखना पड़ेगा क्या", "expect": {"answer_id": "visit_prep"}}
+{"id": "q_home_presence_35", "text": "visit पर मेरा घर पर रहना ज़रूरी है क्या", "expect": {"answer_id": "home_presence"}}
+{"id": "q_home_presence_36", "text": "मैं घर पर न रहूँ तो कोई और मिल सकता है क्या", "expect": {"answer_id": "home_presence"}}
+{"id": "q_documents_needed_37", "text": "कौन कौन से documents लगेंगे", "expect": {"answer_id": "documents_needed"}}
+{"id": "q_documents_needed_38", "text": "क्या कागज़ात देने पड़ेंगे", "expect": {"answer_id": "documents_needed"}}
+{"id": "q_discom_paperwork_39", "text": "बिजली विभाग के चक्कर कौन लगाएगा", "expect": {"answer_id": "discom_paperwork"}}
+{"id": "q_discom_paperwork_40", "text": "DISCOM का सारा काम कौन करेगा", "expect": {"answer_id": "discom_paperwork"}}
+{"id": "q_subsidy_steps_41", "text": "subsidy लेने के लिए क्या करना पड़ेगा", "expect": {"answer_id": "subsidy_steps"}}
+{"id": "q_subsidy_steps_42", "text": "subsidy का process कैसा होता है", "expect": {"answer_id": "subsidy_steps"}}
+{"id": "q_pm_surya_ghar_43", "text": "PM Surya Ghar योजना क्या है", "expect": {"answer_id": "pm_surya_ghar"}}
+{"id": "q_pm_surya_ghar_44", "text": "ये सूर्य घर वाली योजना क्या होती है", "expect": {"answer_id": "pm_surya_ghar"}}
+{"id": "q_subsidy_amount_45", "text": "subsidy की amount कितनी मिलेगी", "expect": {"answer_id": "subsidy_amount"}}
+{"id": "q_subsidy_amount_46", "text": "सरकार से कितनी सब्सिडी मिलेगी", "expect": {"answer_id": "subsidy_amount"}}
+{"id": "q_loan_process_47", "text": "क्या loan पर solar मिल जाएगा", "expect": {"answer_id": "loan_process"}}
+{"id": "q_loan_process_48", "text": "EMI का process कैसा है", "expect": {"answer_id": "loan_process"}}
+{"id": "q_loan_approval_49", "text": "क्या loan पास होना पक्का है", "expect": {"answer_id": "loan_approval"}}
+{"id": "q_loan_approval_50", "text": "loan approve हो जाएगा क्या", "expect": {"answer_id": "loan_approval"}}
+{"id": "q_emi_amount_51", "text": "EMI कितने की बनेगी", "expect": {"answer_id": "emi_amount"}}
+{"id": "q_emi_amount_52", "text": "हर महीने की किस्त कितनी होगी", "expect": {"answer_id": "emi_amount"}}
+{"id": "q_price_total_53", "text": "total कितना खर्चा आएगा", "expect": {"answer_id": "price_total"}}
+{"id": "q_price_total_54", "text": "solar लगवाने की price क्या है", "expect": {"answer_id": "price_total"}}
+{"id": "q_savings_amount_55", "text": "कितनी बचत हो जाएगी", "expect": {"answer_id": "savings_amount"}}
+{"id": "q_savings_amount_56", "text": "bill में कितने पैसे बचेंगे", "expect": {"answer_id": "savings_amount"}}
+{"id": "q_zero_bill_57", "text": "क्या bill zero आएगा", "expect": {"answer_id": "zero_bill"}}
+{"id": "q_zero_bill_58", "text": "बिजली का बिल पूरा ख़त्म हो जाएगा क्या", "expect": {"answer_id": "zero_bill"}}
+{"id": "q_payback_59", "text": "लगाया हुआ पैसा कितने साल में वापस आएगा", "expect": {"answer_id": "payback"}}
+{"id": "q_payback_60", "text": "payback कितने time में होता है", "expect": {"answer_id": "payback"}}
+{"id": "q_discount_offer_61", "text": "अभी कोई discount चल रहा है क्या", "expect": {"answer_id": "discount_offer"}}
+{"id": "q_discount_offer_62", "text": "कोई offer मिलेगा क्या", "expect": {"answer_id": "discount_offer"}}
+{"id": "q_gst_question_63", "text": "GST कितना देना पड़ेगा", "expect": {"answer_id": "gst_question"}}
+{"id": "q_gst_question_64", "text": "इस पर tax कितना लगता है", "expect": {"answer_id": "gst_question"}}
+{"id": "q_system_size_65", "text": "मेरे लिए कितने kW का system चाहिए", "expect": {"answer_id": "system_size"}}
+{"id": "q_system_size_66", "text": "कितने panels लगाने पड़ेंगे", "expect": {"answer_id": "system_size"}}
+{"id": "q_roof_area_needed_67", "text": "solar के लिए कितनी छत चाहिए", "expect": {"answer_id": "roof_area_needed"}}
+{"id": "q_roof_area_needed_68", "text": "छत छोटी हो तो भी लग जाएगा क्या", "expect": {"answer_id": "roof_area_needed"}}
+{"id": "q_shadow_issue_69", "text": "पेड़ की छाया पड़ती है तो दिक्कत होगी क्या", "expect": {"answer_id": "shadow_issue"}}
+{"id": "q_shadow_issue_70", "text": "shadow आए तो panels चलेंगे क्या", "expect": {"answer_id": "shadow_issue"}}
+{"id": "q_tin_shed_roof_71", "text": "टीन की छत पर solar लग सकता है क्या", "expect": {"answer_id": "tin_shed_roof"}}
+{"id": "q_tin_shed_roof_72", "text": "पतरे की छत पर लगेगा क्या", "expect": {"answer_id": "tin_shed_roof"}}
+{"id": "q_roof_safety_73", "text": "छत को कोई नुकसान तो नहीं होगा", "expect": {"answer_id": "roof_safety"}}
+{"id": "q_roof_safety_74", "text": "leakage का डर है छत में", "expect": {"answer_id": "roof_safety"}}
+{"id": "q_wind_safety_75", "text": "तेज़ हवा चली तो panels उड़ तो नहीं जाएँगे", "expect": {"answer_id": "wind_safety"}}
+{"id": "q_wind_safety_76", "text": "आँधी में panels safe रहेंगे क्या", "expect": {"answer_id": "wind_safety"}}
+{"id": "q_warranty_general_77", "text": "panels की warranty कितनी मिलती है", "expect": {"answer_id": "warranty_general"}}
+{"id": "q_warranty_general_78", "text": "अगर system ख़राब हो गया तो क्या होगा", "expect": {"answer_id": "warranty_general"}}
+{"id": "q_generation_guarantee_79", "text": "क्या generation की guarantee मिलती है", "expect": {"answer_id": "generation_guarantee"}}
+{"id": "q_generation_guarantee_80", "text": "बिजली कम बनी तो क्या होगा", "expect": {"answer_id": "generation_guarantee"}}
+{"id": "q_company_background_81", "text": "SolarSquare कंपनी क्या करती है", "expect": {"answer_id": "company_background"}}
+{"id": "q_company_background_82", "text": "आपकी company के बारे में बताइए", "expect": {"answer_id": "company_background"}}
+{"id": "q_customers_trust_83", "text": "कितने लोगों ने आपसे solar लगवाया है", "expect": {"answer_id": "customers_trust"}}
+{"id": "q_customers_trust_84", "text": "क्या आप लोग भरोसे के हैं", "expect": {"answer_id": "customers_trust"}}
+{"id": "q_local_vendor_compare_85", "text": "बाकी कंपनियों से आप अलग कैसे हो", "expect": {"answer_id": "local_vendor_compare"}}
+{"id": "q_local_vendor_compare_86", "text": "local वाला सस्ते में लगा रहा है आपमें क्या फ़र्क है", "expect": {"answer_id": "local_vendor_compare"}}
+{"id": "q_society_solar_87", "text": "क्या society में solar लग सकता है", "expect": {"answer_id": "society_solar"}}
+{"id": "q_society_solar_88", "text": "मैं flat में रहता हूँ solar लगेगा क्या", "expect": {"answer_id": "society_solar"}}
+{"id": "q_commercial_solar_89", "text": "क्या दुकान पर भी solar लगाते हो", "expect": {"answer_id": "commercial_solar"}}
+{"id": "q_commercial_solar_90", "text": "factory के लिए solar हो जाएगा क्या", "expect": {"answer_id": "commercial_solar"}}
+{"id": "q_city_coverage_91", "text": "क्या आपकी service मेरे शहर में है", "expect": {"answer_id": "city_coverage"}}
+{"id": "q_city_coverage_92", "text": "आप किन शहरों में काम करते हो", "expect": {"answer_id": "city_coverage"}}
+{"id": "q_call_recorded_93", "text": "क्या यह call record हो रही है", "expect": {"answer_id": "call_recorded"}}
+{"id": "q_call_recorded_94", "text": "आप ये call क्यों record कर रहे हो", "expect": {"answer_id": "call_recorded"}}
+{"id": "q_number_source_95", "text": "आपको मेरा number कहाँ से मिला", "expect": {"answer_id": "number_source"}}
+{"id": "q_number_source_96", "text": "मेरा नंबर आपको किसने दिया", "expect": {"answer_id": "number_source"}}
+{"id": "q_contact_us_97", "text": "आपका contact number क्या है", "expect": {"answer_id": "contact_us"}}
+{"id": "q_contact_us_98", "text": "आपसे संपर्क कैसे करूँ", "expect": {"answer_id": "contact_us"}}
+{"id": "q_ac_on_solar_99", "text": "क्या solar पर AC चल जाएगा", "expect": {"answer_id": "ac_on_solar"}}
+{"id": "q_ac_on_solar_100", "text": "पूरा घर solar पर चल सकता है क्या", "expect": {"answer_id": "ac_on_solar"}}
+{"id": "q_move_house_101", "text": "घर बदलना पड़ा तो system का क्या होगा", "expect": {"answer_id": "move_house"}}
+{"id": "q_move_house_102", "text": "क्या system दूसरी जगह shift हो सकता है", "expect": {"answer_id": "move_house"}}
+{"id": "q_what_next_103", "text": "अब आगे क्या process होगा", "expect": {"answer_id": "what_next"}}
+{"id": "q_what_next_104", "text": "visit के बाद अगला step क्या है", "expect": {"answer_id": "what_next"}}
+{"id": "q_lightning_safety_105", "text": "बिजली गिरी तो panels का क्या होगा", "expect": {"answer_id": "lightning_safety"}}
+{"id": "q_lightning_safety_106", "text": "क्या lightning से solar सुरक्षित है", "expect": {"answer_id": "lightning_safety"}}
+{"id": "neg_01", "text": "3000 आता है", "expect": {"answer_id": null}}
+{"id": "neg_02", "text": "हाँ ठीक है", "expect": {"answer_id": null}}
+{"id": "neg_03", "text": "नहीं चाहिए", "expect": {"answer_id": null}}
+{"id": "neg_04", "text": "मैं अभी busy हूँ", "expect": {"answer_id": null}}
+{"id": "neg_05", "text": "मेरा नाम Pankaj है", "expect": {"answer_id": null}}
+{"id": "neg_06", "text": "लेंटर वाली छत है", "expect": {"answer_id": null}}
+{"id": "neg_07", "text": "लगभग 400 sqft होगी", "expect": {"answer_id": null}}
+{"id": "neg_08", "text": "मेरा pincode 411038 है", "expect": {"answer_id": null}}
+{"id": "neg_09", "text": "पापा के नाम पर है meter", "expect": {"answer_id": null}}
+{"id": "neg_10", "text": "दो मिनट रुकिए", "expect": {"answer_id": null}}
+{"id": "neg_11", "text": "बहुत महंगा लगता है", "expect": {"answer_id": null}}
+{"id": "neg_12", "text": "बाद में बात करते हैं", "expect": {"answer_id": null}}
+{"id": "neg_13", "text": "इस महीने के अंत तक करवाना है", "expect": {"answer_id": null}}
+{"id": "neg_14", "text": "independent house है", "expect": {"answer_id": null}}
+{"id": "neg_15", "text": "कल सुबह ठीक रहेगा", "expect": {"answer_id": null}}
+{"id": "neg_16", "text": "पुणे में रहते हैं", "expect": {"answer_id": null}}
+{"id": "neg_17", "text": "MSEDCL का बिल आता है", "expect": {"answer_id": null}}
+{"id": "neg_18", "text": "ठीक है बोलिए", "expect": {"answer_id": null}}
+{"id": "neg_19", "text": "मुझे सोचना पड़ेगा", "expect": {"answer_id": null}}
+{"id": "neg_20", "text": "पहले भी visit हुई थी कोई नहीं आया", "expect": {"answer_id": null}}
+{"id": "neg_21", "text": "mera bill 3000 aata hai", "expect": {"answer_id": null}}
+{"id": "neg_22", "text": "haan boliye", "expect": {"answer_id": null}}
+{"id": "neg_23", "text": "lanter ki chhat hai", "expect": {"answer_id": null}}
+{"id": "neg_24", "text": "kal shaam ko call karna", "expect": {"answer_id": null}}

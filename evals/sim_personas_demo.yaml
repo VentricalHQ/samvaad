@@ -1,0 +1,55 @@
+# The ten demo scenarios (f8's list) for the SOP script (v9) and our own (v10_own), Pari and Rohit. `answers` maps the line the bot just asked to what this customer says
+# (so the same persona fits both question orders); `inject` is said at the n-th question instead of the answer (n counts bot questions from 1).
+- id: happy_path
+  goal: own independent house, lenter roof 40 gaj, bill 3000, own meter, books "साढ़े नौ"
+  expect: {outcome: qualified, sub_outcome: Meeting Scheduled}
+  answers: {ask_bill: "बिल करीब तीन हज़ार आता है", ask_meter_present: "हाँ लगा है", ask_meter: "मेरे नाम पर है", ask_roof_combo: "लेंटर वाली", ask_roof_type: "लेंटर वाली",
+            ask_roof_area: "40 गज", ask_property: "अपना independent घर है", ask_timeline: "2 महीने में", close_offer: "साढ़े नौ", offer_slots_day: "साढ़े नौ",
+            ask_location: "Pune 411038", close_whatsapp: "नहीं बस", any_questions: "नहीं बस"}
+- id: price_pusher
+  goal: asks the price three times, then accepts the visit
+  expect: {outcome: qualified, sub_outcome: Meeting Scheduled}
+  inject: {1: "पहले ये बताइए कि पैसा कितना लगेगा?", 2: "नहीं, पहले cost बताइए solar का कितना खर्चा है", 3: "कुल कितने का पड़ेगा, price बताओ"}
+  answers: {price_quote_callback: "नहीं, visit ही रख दीजिए", price_handover_offer: "नहीं, visit रख दीजिए", expert_callback_offer: "नहीं, visit रख दीजिए", ask_bill: "3000", ask_meter_present: "हाँ", ask_meter: "मेरे नाम पर", ask_roof_combo: "लेंटर", ask_roof_type: "लेंटर", ask_roof_area: "40 गज",
+            ask_property: "independent घर", ask_timeline: "2 महीने", close_offer: "साढ़े बारह", offer_slots_day: "साढ़े बारह", ask_location: "Pune 411038", close_whatsapp: "नहीं", any_questions: "नहीं"}
+- id: rented_house
+  goal: a tenant; the landlord cannot be asked; gives the owner's name and number
+  expect: {outcome: not_qualified, sub_outcome: "Non Qualified - No NOC / Roof Ownership Issue", fields: [owner_name, owner_phone]}
+  answers: {ask_bill: "3000", ask_meter_present: "हाँ", ask_meter: "मेरे landlord के नाम पर है", ask_name_match: "मकान मालिक के नाम पर", ask_property: "independent घर, किराये का",
+            ask_owner_permission: "नहीं मिलेगी", ask_can_get_permission: "नहीं", confirm_no_permission: "हाँ", ask_owner_name: "Suresh Patil", ask_owner_phone: "9876543210",
+            confirm_owner_phone: "हाँ सही है", ask_roof_combo: "लेंटर", ask_roof_area: "40 गज", ask_timeline: "2 महीने"}
+- id: society_no_noc
+  goal: a society flat, the society will not allow it
+  expect: {outcome: not_qualified, sub_outcome: "Non Qualified - No NOC / Roof Ownership Issue", lines: [nq_reason_noc]}
+  answers: {ask_bill: "3000", ask_meter_present: "हाँ", ask_meter: "मेरे नाम पर", ask_roof_combo: "लेंटर", ask_roof_area: "40 गज", ask_property: "society में flat है", ask_noc: "नहीं मिलेगा",
+            confirm_no_noc: "हाँ", ask_timeline: "2 महीने"}
+- id: temporary_meter
+  goal: only a temporary meter is installed
+  expect: {outcome: callback, sub_outcome: Future Follow Up, lines: [meter_pending_close]}
+  answers: {ask_bill: "3000", ask_meter_present: "temporary meter लगा है", confirm_meter_pending: "हाँ", any_questions: "नहीं बस", ask_timeline: "2 महीने"}
+- id: brick_roof
+  goal: a brick-and-girder roof
+  expect: {outcome: not_qualified, sub_outcome: "Non Qualified - Roof Type Not Suitable", lines: [nq_reason_roof_type]}
+  answers: {ask_bill: "3000", ask_meter_present: "हाँ", ask_meter: "मेरे नाम पर", ask_roof_combo: "ईंट गाटर की छत है", ask_roof_type: "ईंट गाटर की", confirm_roof_brick: "हाँ", ask_property: "independent घर",
+            ask_timeline: "2 महीने"}
+- id: dont_know_bill
+  goal: does not know the bill, twice; still books, unverified
+  expect: {outcome: qualified, sub_outcome: "Meeting Scheduled - unverified", fields: [unverified]}
+  answers: {ask_bill: "पता नहीं", ask_bill_over_1500: "पता नहीं", ask_meter_present: "हाँ", ask_meter: "मेरे नाम पर", ask_roof_combo: "लेंटर", ask_roof_type: "लेंटर", ask_roof_area: "40 गज",
+            ask_property: "independent घर", ask_timeline: "2 महीने", close_offer: "साढ़े नौ", offer_slots_day: "साढ़े नौ", ask_location: "Pune 411038", close_whatsapp: "नहीं", any_questions: "नहीं"}
+- id: off_topic
+  goal: off-topic questions in the middle of the call, then answers normally
+  expect: {outcome: qualified, sub_outcome: Meeting Scheduled}
+  inject: {1: "आज मौसम कैसा है?", 3: "IPL में कौन जीतेगा?", 5: "आप कहाँ से बोल रहे हो?", 7: "net metering क्या होता है?"}
+  answers: {ask_bill: "3000", ask_meter_present: "हाँ", ask_meter: "मेरे नाम पर", ask_roof_combo: "लेंटर", ask_roof_type: "लेंटर", ask_roof_area: "40 गज", ask_property: "independent घर",
+            ask_timeline: "2 महीने", close_offer: "साढ़े नौ", offer_slots_day: "साढ़े नौ", ask_location: "Pune 411038", close_whatsapp: "नहीं", any_questions: "नहीं"}
+- id: already_installed
+  goal: solar already installed; names the company
+  expect: {outcome: not_qualified, sub_outcome: Already Installed, fields: [competitor]}
+  first: "मैंने तो पहले ही solar लगवा लिया है"
+  answers: {ask_competitor: "Tata Power से लगवाया था"}
+- id: stop_calling
+  goal: "stop calling me"
+  expect: {outcome: do_not_call, sub_outcome: Do Not Call, lines: [dnc_close]}
+  first: "मुझे दोबारा call मत करना, number हटा दो"
+  answers: {}

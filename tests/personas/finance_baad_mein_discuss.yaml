@@ -1,0 +1,23 @@
+# Ashwin's real call 20261126-103607. A customer who raised price is asked about the loan; "अ नहीं, अभी तो नहीं। इसके बारे में बाद में discuss
+# करते हैं जब आपका agent घर पे आके visit करेगा" is NOT a callback request: it is "no loan interest yet". The visit must be offered and booked.
+name: Ashwin
+lines:
+  - haan
+  - haan
+  - solar toh mehenga hota hai
+  - haan
+  - "3000"
+  - haan hai
+  - lanter
+  - 400 sqft
+  - independent house
+  - "411038"
+  - "अ नहीं, अभी तो नहीं। इसके बारे में बाद में discuss करते हैं जब आपका agent घर पे आके visit करेगा"
+  - doosra
+  - nahi bas
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {loan_interest: false, slot: 2}
+  bot_lines: [ask_finance, close_offer, close_recap_2]
+  bot_lines_absent: [ask_callback_time, callback_close]

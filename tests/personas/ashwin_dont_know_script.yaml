@@ -1,0 +1,7 @@
+# Ashwin's real call, replayed: "I don't know" on the roof type and size is left for the visit at once; the call goes on to the booking.
+name: Ashwin
+lines: [haan, haan, haan, haan, "3000", haan hai, "वो तो मुझे नहीं पता", "नहीं पता", "आप बहुत सवाल पूछ रहे हैं", independent house, "411038", doosra, nahi]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {slot: 2}

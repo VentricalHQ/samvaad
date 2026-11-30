@@ -1,0 +1,8 @@
+# The bill and the roof said in one early answer are never asked.
+name: Naveen
+lines: [haan, haan, "mera bill 3000 aata hai, lanter ki chhat 400 sqft", haan, haan hai, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, roof_type: rcc, roof_area_sqft: 400}
+  bot_lines_absent: [ask_bill, ask_bill_over_1500, ask_roof_combo, ask_roof_type, ask_roof_area]

@@ -1,0 +1,177 @@
+# Objection evaluation set: python -m voice_agent.evals.run --cases evals/objections.jsonl [--live]. Add real calls with source "real".
+{"id": "obj_price_01", "stage": "interest", "text": "solar toh bahut mehenga hota hai", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_02", "stage": "pitch", "text": "itna mehenga? hum afford nahi kar sakte", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_03", "stage": "bill", "text": "budget nahi hai abhi", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_04", "stage": "roof_type", "text": "पैसे नहीं हैं अभी इतने", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_05", "stage": "close", "text": "it's too expensive for us", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_06", "stage": "interest", "text": "पैनल बहुत महंगे आते हैं", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_07", "stage": "pitch", "text": "costly lagta hai mujhe ye sab", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_08", "stage": "bill", "text": "itna paisa nahi hai mere paas lagane ke liye", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_09", "stage": "roof_type", "text": "kitna kharcha aayega? bahut mehenga hoga", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_10", "stage": "close", "text": "yeh toh expensive hai yaar", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_11", "stage": "interest", "text": "mehenga hai, abhi nahi ho payega", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_12", "stage": "pitch", "text": "ghar ka budget tight chal raha hai", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_13", "stage": "bill", "text": "afford nahi hoga hum se", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_14", "stage": "roof_type", "text": "लाखों का खर्चा है, हम नहीं कर सकते", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_price_15", "stage": "close", "text": "paise ki dikkat hai abhi", "expect": {"intent": "objection", "objection_type": "price"}, "source": "synthetic"}
+{"id": "obj_monsoon_01", "stage": "interest", "text": "baarish mein kaam karta hai kya?", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_02", "stage": "pitch", "text": "barish ke mausam mein toh bijli nahi banegi na", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_03", "stage": "bill", "text": "monsoon mein kya hoga", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_04", "stage": "roof_type", "text": "बारिश में दिक्कत नहीं होगी?", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_05", "stage": "close", "text": "badlon wale din kaam karta hai?", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_06", "stage": "interest", "text": "cloudy weather mein panel chalte hain?", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_07", "stage": "pitch", "text": "सर्दी और बारिश में output कम हो जाता होगा", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_08", "stage": "bill", "text": "bohot baarish hoti hai hamare yahan", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_09", "stage": "roof_type", "text": "बरसात में पैनल खराब नहीं होंगे?", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_10", "stage": "close", "text": "monsoon season mein solar ka kya fayda", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_11", "stage": "interest", "text": "baarish mein toh kuch nahi milega", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_12", "stage": "pitch", "text": "धूप कम रहती है हमारे यहाँ, बादल रहते हैं", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_13", "stage": "bill", "text": "barish ke din bijli kaise banegi", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_14", "stage": "roof_type", "text": "rainy season mein toh dikkat hogi na", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_monsoon_15", "stage": "close", "text": "what happens in the monsoon, there is no sun", "expect": {"intent": "objection", "objection_type": "monsoon"}, "source": "synthetic"}
+{"id": "obj_maintenance_01", "stage": "interest", "text": "maintenance kaun karega", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_02", "stage": "pitch", "text": "safai karni padegi roz?", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_03", "stage": "bill", "text": "देखभाल कौन करेगा", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_04", "stage": "roof_type", "text": "panel kharab ho jayenge toh repair kaun karega?", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_05", "stage": "close", "text": "zyada maintenance hota hoga na", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_06", "stage": "interest", "text": "rakhrakhav mushkil hoga", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_07", "stage": "pitch", "text": "रखरखाव का झंझट रहता है", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_08", "stage": "bill", "text": "service kaun dega baad mein", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_09", "stage": "roof_type", "text": "dhool mitti se kharab ho jate hain na, safai kaun karega", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_10", "stage": "close", "text": "panels ko saaf kaun karega", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_11", "stage": "interest", "text": "maintenance ki tension hai", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_12", "stage": "pitch", "text": "bahut jhanjhat hai maintenance ka", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_13", "stage": "bill", "text": "मेंटेनेंस का खर्चा कितना आएगा", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_14", "stage": "roof_type", "text": "install ke baad koi dekhne aayega ya nahi", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_maintenance_15", "stage": "close", "text": "who will maintain and clean the panels", "expect": {"intent": "objection", "objection_type": "maintenance"}, "source": "synthetic"}
+{"id": "obj_roof_safety_01", "stage": "interest", "text": "chhat leak ho jayegi", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_02", "stage": "pitch", "text": "छत खराब हो जाएगी", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_03", "stage": "bill", "text": "chhat purani hai, bhaar sehegi?", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_04", "stage": "roof_type", "text": "drilling se chhat kamzor ho jaegi", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_05", "stage": "close", "text": "leakage ka darr hai", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_06", "stage": "interest", "text": "chhat tapakne lagegi", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_07", "stage": "pitch", "text": "panel ke weight se chhat toot jayegi", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_08", "stage": "bill", "text": "पैनल लगाने से छत में सीलन आ जाएगी", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_09", "stage": "roof_type", "text": "roof damage ho jata hai solar lagane se", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_10", "stage": "close", "text": "chhat pe holes karne padenge, paani aayega", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_11", "stage": "interest", "text": "छत पुरानी है, डर लगता है", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_12", "stage": "pitch", "text": "bahut weight hota hai, chhat bardasht karegi?", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_13", "stage": "bill", "text": "seepage ho gaya toh kaun zimmedar", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_14", "stage": "roof_type", "text": "roof ko nuksaan toh nahi hoga", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_roof_safety_15", "stage": "close", "text": "chhat kamzor hai meri", "expect": {"intent": "objection", "objection_type": "roof_safety"}, "source": "synthetic"}
+{"id": "obj_think_later_01", "stage": "interest", "text": "soch ke batata hoon", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_02", "stage": "pitch", "text": "sochna padega thoda", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_03", "stage": "bill", "text": "soch kar bataunga", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_04", "stage": "roof_type", "text": "I will think about it", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_05", "stage": "close", "text": "let me think", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_06", "stage": "interest", "text": "सोच के बताता हूँ", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_07", "stage": "pitch", "text": "sochenge hum", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_08", "stage": "bill", "text": "abhi decide nahi kiya, sochna hai", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_09", "stage": "roof_type", "text": "thoda time dijiye sochne ke liye", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_10", "stage": "close", "text": "main sochkar call karunga", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_11", "stage": "interest", "text": "pehle sochna padega", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_12", "stage": "pitch", "text": "mujhe kuch din sochne do", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_13", "stage": "bill", "text": "मैं सोचूँगा इस बारे में", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_14", "stage": "roof_type", "text": "will think and let you know", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_think_later_15", "stage": "close", "text": "dekhte hain, soch ke bolenge", "expect": {"intent": "objection", "objection_type": "think_later"}, "source": "synthetic"}
+{"id": "obj_ask_family_01", "stage": "interest", "text": "ghar walon se puchna padega", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_02", "stage": "pitch", "text": "family se baat karni padegi", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_03", "stage": "bill", "text": "parivar se puchh kar bataunga", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_04", "stage": "roof_type", "text": "beta se puchna padega", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_05", "stage": "close", "text": "पत्नी से पूछना पड़ेगा", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_06", "stage": "interest", "text": "husband se discuss karna hoga", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_07", "stage": "pitch", "text": "papa se puchna padega pehle", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_08", "stage": "bill", "text": "mummy ko batana padega", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_09", "stage": "roof_type", "text": "ghar mein sab se baat karke bataunga", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_10", "stage": "close", "text": "मेरे भाई से पूछना होगा", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_11", "stage": "interest", "text": "my wife has to agree first", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_12", "stage": "pitch", "text": "अकेले decide नहीं कर सकता, घरवालों से पूछूँगा", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_13", "stage": "bill", "text": "wife se baat karni hai", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_14", "stage": "roof_type", "text": "bete ki raay leni padegi", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_ask_family_15", "stage": "close", "text": "sab ki sehmati chahiye", "expect": {"intent": ["ask_family", "objection"], "objection_type": "ask_family"}, "source": "synthetic"}
+{"id": "obj_competitor_01", "stage": "interest", "text": "tata power se baat chal rahi hai", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_02", "stage": "pitch", "text": "already quote mil gaya hai", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_03", "stage": "bill", "text": "dusri company se baat ho gayi", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_04", "stage": "roof_type", "text": "Adani wale aaye the", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_05", "stage": "close", "text": "waaree se le rahe hain", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_06", "stage": "interest", "text": "doosri company ne kam price bataya", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_07", "stage": "pitch", "text": "another company ne quote diya hai", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_08", "stage": "bill", "text": "हमने पहले ही एक कंपनी से बात कर ली है", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_09", "stage": "roof_type", "text": "other vendor se compare kar rahe hain", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_10", "stage": "close", "text": "luminous se baat ho rahi hai", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_11", "stage": "interest", "text": "ek aur company ka representative aaya tha", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_12", "stage": "pitch", "text": "kisi aur se quotation le liya", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_13", "stage": "bill", "text": "टाटा पावर वाले से बात हो रही है", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_14", "stage": "roof_type", "text": "we are talking to another company", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_competitor_15", "stage": "close", "text": "pehle se hi kisi se baat kar li hai", "expect": {"intent": ["competitor", "objection"], "objection_type": "competitor"}, "source": "synthetic"}
+{"id": "obj_trust_01", "stage": "interest", "text": "pata nahi aap genuine ho ya fraud", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_02", "stage": "pitch", "text": "bharosa nahi hota in companies pe", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_03", "stage": "bill", "text": "scam toh nahi hai na", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_04", "stage": "roof_type", "text": "भरोसा नहीं है", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_05", "stage": "close", "text": "dhokha ho jata hai aise", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_06", "stage": "interest", "text": "fake company lagti hai", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_07", "stage": "pitch", "text": "is SolarSquare genuine?", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_08", "stage": "bill", "text": "aap log fraud toh nahi ho", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_09", "stage": "roof_type", "text": "log paise lekar bhaag jate hain", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_10", "stage": "close", "text": "kya guarantee hai ki aap real ho", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_11", "stage": "interest", "text": "कंपनी सही है ये कैसे मानें", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_12", "stage": "pitch", "text": "विश्वास नहीं होता", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_13", "stage": "bill", "text": "do I trust you? how do I know you are legit", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_14", "stage": "roof_type", "text": "pehle bhi ek company ne thaga tha", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_trust_15", "stage": "close", "text": "legit hai kya ye?", "expect": {"intent": "objection", "objection_type": "trust"}, "source": "synthetic"}
+{"id": "obj_not_interested_01", "stage": "interest", "text": "interested nahi hoon", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_02", "stage": "pitch", "text": "nahi chahiye", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_03", "stage": "bill", "text": "mujhe is mein interest nahi hai", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_04", "stage": "roof_type", "text": "not interested", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_05", "stage": "interest", "text": "रुचि नहीं है", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_06", "stage": "pitch", "text": "jarurat nahi hai solar ki", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_07", "stage": "bill", "text": "mujhe nahi lena", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_08", "stage": "roof_type", "text": "dhanyavaad par nahi chahiye", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_09", "stage": "interest", "text": "filhaal rehne dijiye, dhanyavaad", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_10", "stage": "pitch", "text": "koi interest nahi hai mujhe", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_11", "stage": "bill", "text": "no thanks, not for me", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_12", "stage": "roof_type", "text": "मुझे नहीं चाहिए", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_13", "stage": "interest", "text": "iski zaroorat nahi hai", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_14", "stage": "pitch", "text": "please rehne do, mujhe nahi karwana", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "obj_not_interested_15", "stage": "bill", "text": "naa, nahi karna hai", "expect": {"intent": ["not_interested", "objection"], "objection_type": "not_interested"}, "source": "synthetic"}
+{"id": "neg_01", "stage": "bill", "text": "bijli ka bill bahut zyada aata hai", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "high_bill"}
+{"id": "neg_02", "stage": "interest", "text": "bill mehenga aata hai isliye solar dekh raha hoon", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "high_bill"}
+{"id": "neg_03", "stage": "bill", "text": "light bill 8000 tak aa jata hai garmi mein", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "high_bill"}
+{"id": "neg_04", "stage": "bill", "text": "AC ki wajah se bill kaafi aata hai", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "high_bill"}
+{"id": "neg_05", "stage": "interest", "text": "bill se pareshan hoon, kam karna hai", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "high_bill"}
+{"id": "neg_06", "stage": "bill", "text": "electricity expensive ho gayi hai ab", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "high_bill"}
+{"id": "neg_07", "stage": "pitch", "text": "बिजली का बिल बहुत ज्यादा आता है इसलिए", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "high_bill"}
+{"id": "neg_08", "stage": "bill", "text": "हर महीने बिल बढ़ता ही जा रहा है", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "high_bill"}
+{"id": "neg_09", "stage": "timeline", "text": "agle saal tak sochenge", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "timeline"}
+{"id": "neg_10", "stage": "timeline", "text": "do teen mahine baad lagwane ka sochenge", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "timeline"}
+{"id": "neg_11", "stage": "timeline", "text": "is saal ke end tak karwa lenge", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "timeline"}
+{"id": "neg_12", "stage": "timeline", "text": "sochenge kuch mahine baad", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "timeline"}
+{"id": "neg_13", "stage": "timeline", "text": "abhi nahi, diwali ke baad dekhenge", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "timeline"}
+{"id": "neg_14", "stage": "interest", "text": "please call mat karo", "expect": {"intent": ["dnc"], "no_objection": true}, "source": "synthetic", "category": "dnc"}
+{"id": "neg_15", "stage": "bill", "text": "phone mat karna dobara", "expect": {"intent": ["dnc"], "no_objection": true}, "source": "synthetic", "category": "dnc"}
+{"id": "neg_16", "stage": "pitch", "text": "mera number list se hata do apna", "expect": {"intent": ["dnc"], "no_objection": true}, "source": "synthetic", "category": "dnc"}
+{"id": "neg_17", "stage": "close", "text": "don't call me again", "expect": {"intent": ["dnc"], "no_objection": true}, "source": "synthetic", "category": "dnc"}
+{"id": "neg_18", "stage": "roof_type", "text": "dobara call mat karna mujhe", "expect": {"intent": ["dnc"], "no_objection": true}, "source": "synthetic", "category": "dnc"}
+{"id": "neg_19", "stage": "interest", "text": "abhi busy hoon, baad mein call karna", "expect": {"intent": ["busy", "callback"], "no_objection": true}, "source": "synthetic", "category": "callback"}
+{"id": "neg_20", "stage": "bill", "text": "kal shaam ko call kijiye", "expect": {"intent": ["busy", "callback"], "no_objection": true}, "source": "synthetic", "category": "callback"}
+{"id": "neg_21", "stage": "pitch", "text": "thodi der baad phone karna", "expect": {"intent": ["busy", "callback"], "no_objection": true}, "source": "synthetic", "category": "callback"}
+{"id": "neg_22", "stage": "interest", "text": "I'm driving, call me later", "expect": {"intent": ["busy", "callback"], "no_objection": true}, "source": "synthetic", "category": "callback"}
+{"id": "neg_23", "stage": "close", "text": "baad mein baat karte hain", "expect": {"intent": ["busy", "callback"], "no_objection": true}, "source": "synthetic", "category": "callback"}
+{"id": "neg_24", "stage": "roof_type", "text": "abhi time nahi hai, callback karo", "expect": {"intent": ["busy", "callback"], "no_objection": true}, "source": "synthetic", "category": "callback"}
+{"id": "neg_25", "stage": "close", "text": "EMI milega kya?", "expect": {"intent": ["question"], "no_objection": true}, "source": "synthetic", "category": "question"}
+{"id": "neg_26", "stage": "close", "text": "installation mein kitna time lagta hai?", "expect": {"intent": ["question"], "no_objection": true}, "source": "synthetic", "category": "question"}
+{"id": "neg_27", "stage": "close", "text": "subsidy ke liye kya documents chahiye?", "expect": {"intent": ["question"], "no_objection": true}, "source": "synthetic", "category": "question"}
+{"id": "neg_28", "stage": "close", "text": "warranty kitni hoti hai?", "expect": {"intent": ["question"], "no_objection": true}, "source": "synthetic", "category": "question"}
+{"id": "neg_29", "stage": "interest", "text": "visit free hai kya?", "expect": {"intent": ["question"], "no_objection": true}, "source": "synthetic", "category": "question"}
+{"id": "neg_30", "stage": "bill", "text": "loan kaise milta hai aap logon se?", "expect": {"intent": ["question"], "no_objection": true}, "source": "synthetic", "category": "question"}
+{"id": "neg_31", "stage": "close", "text": "company kab se kaam kar rahi hai?", "expect": {"intent": ["question"], "no_objection": true}, "source": "synthetic", "category": "question"}
+{"id": "neg_32", "stage": "roof_type", "text": "aap kaun si company ho?", "expect": {"intent": ["question", "other"], "no_objection": true}, "source": "synthetic", "category": "question"}
+{"id": "neg_33", "stage": "bill", "text": "3000", "expect": {"intent": ["answer"], "no_objection": true}, "source": "synthetic", "category": "answer"}
+{"id": "neg_34", "stage": "roof_type", "text": "lanter ki chhat hai", "expect": {"intent": ["answer"], "no_objection": true}, "source": "synthetic", "category": "answer"}
+{"id": "neg_35", "stage": "interest", "text": "haan", "expect": {"intent": ["answer"], "no_objection": true}, "source": "synthetic", "category": "answer"}
+{"id": "neg_36", "stage": "pitch", "text": "haan theek hai", "expect": {"intent": ["answer"], "no_objection": true}, "source": "synthetic", "category": "answer"}
+{"id": "neg_37", "stage": "bill", "text": "teen hazaar aata hai", "expect": {"intent": ["answer"], "no_objection": true}, "source": "synthetic", "category": "answer"}
+{"id": "neg_38", "stage": "roof_type", "text": "kya bola", "expect": {"intent": ["repeat"], "no_objection": true}, "source": "synthetic", "category": "filler"}
+{"id": "neg_39", "stage": "interest", "text": "haan boliye", "expect": {"intent": ["answer", "other"], "no_objection": true}, "source": "synthetic", "category": "filler"}
+{"id": "neg_40", "stage": "bill", "text": "hmm", "expect": {"intent": ["other"], "no_objection": true}, "source": "synthetic", "category": "filler"}
+{"id": "neg_41", "stage": "pitch", "text": "mujhe kuch samajh nahi aaya", "expect": {"intent": ["repeat", "other", "confused"], "no_objection": true}, "source": "synthetic", "category": "filler"}

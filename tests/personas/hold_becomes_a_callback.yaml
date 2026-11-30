@@ -1,0 +1,6 @@
+# The customer keeps looking and would rather wait: after about 90 s a callback is offered.
+name: Rekha
+lines: [haan, haan, haan, haan, "3000", haan hai, lanter, 400 sqft, independent house, ek minute, "<tick 1>", "<tick 2>", nahi ruko, "<tick 3>", kal shaam 5 baje, haan, nahi bas]
+expect:
+  outcome: callback
+  bot_lines: [hold_ok, hold_checkin, hold_continue_offer, ask_callback_time, callback_close]

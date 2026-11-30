@@ -1,0 +1,8 @@
+# "बता तो दिया": an apology and straight on to the next question; the bill is left for the visit.
+name: Anil
+lines: [haan, haan, haan, haan, "बता तो दिया", haan hai, lanter 400 sqft, independent house, "411038", dopahar, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  bot_lines: [apology_short]
+  bot_lines_absent: [handover, ask_bill_over_1500]

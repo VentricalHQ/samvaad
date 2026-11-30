@@ -1,0 +1,10 @@
+# The roof size needs measuring: after the check-in and the offer to go on, the item is put aside, the other questions go on, and the size
+# is asked again right before the summary.
+name: Mohan
+lines: [haan, haan, haan, haan, "3000", haan hai, lanter, ek minute naap ke batata hoon, "<tick 1>", "<tick 2>", haan theek hai, independent house, "411038", 400 sqft, doosra, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {roof_area_sqft: 400, slot: 2}
+  bot_lines: [hold_ok, hold_checkin, hold_continue_offer, ask_pending_prefix, close_offer]
+  bot_lines_absent: [noisy_line_close]

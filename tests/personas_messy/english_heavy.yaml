@@ -1,0 +1,23 @@
+# English-heavy customer: number words and answers the Hindi parsers don't know.
+name: Neha
+min_llm_calls: 4
+lines:
+  - Yes sure, go ahead
+  - Yes I was exploring solar for my home
+  - Sounds good, please proceed
+  - My monthly electricity bill is around three thousand rupees
+  - Yes we have a government meter in my name
+  - It's an RCC slab roof
+  - About fifteen hundred square feet
+  - Independent house
+  - It's in my name
+  - MSEDCL
+  - Pune, 411038
+  - Within the next couple of months
+  - Not really looking at a loan right now
+  - Second slot works for me
+  - No that's all, thank you
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, roof_area_sqft: 1500, slot: 2}

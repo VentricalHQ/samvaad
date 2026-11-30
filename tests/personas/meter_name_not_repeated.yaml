@@ -1,0 +1,8 @@
+# The meter is in the customer's own name: nothing about names is asked at all (the name question is only for someone else's meter).
+name: Ashwin
+lines: [haan, haan, haan, haan, "3000", "मेरे ही नाम पे है", lanter, 400 sqft, independent house, "411038", doosra, nahi]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {meter_status: self, slot: 2}
+  bot_lines_absent: [ask_house_name, ask_name_match]

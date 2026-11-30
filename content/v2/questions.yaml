@@ -1,0 +1,584 @@
+# Approved short answers for common customer questions, for Track A's library seeding.
+# answer: at most two sentences, figure-free (no digits, no rupee amounts, no percentages, no guarantee or offer wording),
+# only facts from the knowledge base and the fact sheet. defer: true means the bot must not answer the specific
+# question (price, savings, amounts, eligibility for one house); its answer only defers to the expert visit.
+# questions: 3-5 ways customers phrase it (Hindi, Hinglish, English), for matching.
+- id: how_solar_works
+  script: 2
+  topic: basics
+  defer: false
+  questions:
+  - solar कैसे काम करता है
+  - solar panel बिजली कैसे बनाते हैं
+  - how does solar work
+  - ये panels क्या करते हैं
+  - solar से बिजली कैसे बनती है
+  answer: Panels धूप से बिजली बनाते हैं, inverter उसे घर के लायक बनाता है. बची बिजली grid जाती है.
+- id: net_metering
+  script: 2
+  topic: basics
+  defer: false
+  questions:
+  - net metering क्या होता है
+  - net meter क्या है
+  - extra बिजली का क्या होता है
+  - जो बिजली बच जाए उसका क्या
+  - net metering कैसे होती है
+  answer: ज़्यादा बिजली grid में जाती है, कम पड़ने पर grid से मिलती है. process हमारी team संभालती है.
+- id: inverter_what
+  script: 2
+  topic: basics
+  defer: false
+  questions:
+  - inverter क्या करता है
+  - inverter क्यों लगता है
+  - inverter का क्या काम है
+  - what is an inverter
+  answer: Inverter panels की बिजली को घर के लायक बनाता है, और system की सुरक्षा भी देखता है.
+- id: on_grid_basic
+  script: 2
+  topic: basics
+  defer: false
+  questions:
+  - on grid क्या होता है
+  - grid से जुड़ा system क्या है
+  - grid connected solar क्या है
+  - on-grid और off-grid में क्या फ़र्क है
+  answer: On-grid system grid से जुड़ा रहता है, तो ज़रूरत पर grid से बिजली मिलती है.
+- id: battery_needed
+  script: 2
+  topic: basics
+  defer: false
+  questions:
+  - battery चाहिए क्या
+  - battery लगानी पड़ेगी
+  - क्या battery ज़रूरी है
+  - बैटरी के बिना चलेगा
+  - do I need a battery
+  answer: Battery चाहिए या नहीं, यह आपकी ज़रूरत और backup पर निर्भर है. expert visit पर सही सलाह देंगे.
+- id: power_cut
+  script: 2
+  topic: basics
+  defer: true
+  questions:
+  - light जाने पर क्या होगा
+  - power cut में solar चलेगा
+  - बिजली जाने पर panels काम करेंगे
+  - लाइट कटने पर क्या होता है
+  - what happens in a power cut
+  answer: Power cut में system कैसे चलेगा, यह system के type पर है. expert visit पर साफ़ समझा देंगे.
+- id: night_usage
+  script: 2
+  topic: basics
+  defer: false
+  questions:
+  - रात में solar से बिजली मिलती है
+  - night में क्या होगा
+  - रात को panels काम करते हैं क्या
+  - raat ko light kahan se aayegi
+  answer: रात में panels बिजली नहीं बनाते, तब आपके घर की बिजली grid से मिलती है.
+- id: cloudy_weather
+  script: 2
+  topic: weather
+  defer: false
+  questions:
+  - बादल में panels चलते हैं
+  - cloudy weather में solar
+  - बारिश में solar काम करता है क्या
+  - monsoon में बिजली बनेगी
+  - धूप न हो तो क्या होगा
+  answer: बादल या बारिश में भी panels बिजली बनाते हैं, बस थोड़ी कम, और grid backup भी रहता है.
+- id: dust_cleaning
+  script: 2
+  topic: maintenance
+  defer: false
+  questions:
+  - panels की सफ़ाई कौन करेगा
+  - panels साफ़ कैसे होंगे
+  - धूल जम जाएगी तो
+  - cleaning कौन करता है
+  - panels ko saaf kaun karega
+  answer: Installation के बाद regular सफ़ाई और health checks हमारी service में आते हैं, सफ़ाई की चिंता नहीं.
+- id: maintenance_needed
+  script: 2
+  topic: maintenance
+  defer: false
+  questions:
+  - maintenance कितना लगता है
+  - maintenance का झंझट तो नहीं
+  - बाद में देखभाल कौन करेगा
+  - after sales service मिलती है क्या
+  - रखरखाव कैसा रहेगा
+  answer: SolarSquare after-sales service और regular maintenance देती है, तो देखभाल की ज़िम्मेदारी हमारी team की रहती है.
+- id: panel_life
+  script: 2
+  topic: basics
+  defer: false
+  questions:
+  - panels कितने साल चलते हैं
+  - panel की life कितनी है
+  - कितने समय तक चलेगा system
+  - how long do panels last
+  - कब तक काम करेगा solar
+  answer: अच्छा rooftop system लंबे समय तक चलता है. असल performance quality, installation, मौसम और maintenance पर निर्भर है.
+- id: app_monitoring
+  script: 2
+  topic: basics
+  defer: false
+  questions:
+  - generation कैसे देखेंगे
+  - कोई app है क्या
+  - monitoring कैसे होती है
+  - बिजली कितनी बनी ये कैसे पता चलेगा
+  - can I track generation
+  answer: SolarSquare की app से आप अपने system की generation और performance देख सकते हैं.
+- id: experience_centre
+  script: 2
+  topic: company
+  defer: true
+  questions:
+  - experience centre कहाँ है
+  - क्या मैं पहले देख सकता हूँ
+  - live setup देखना है
+  - showroom है क्या
+  - can I visit an experience centre
+  answer: कई शहरों में SolarSquare के Experience Centres हैं. आपके शहर में है या नहीं, expert बता देंगे.
+- id: install_time
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - installation में कितना समय लगता है
+  - कितने दिन में लग जाएगा
+  - कब तक लग जाएगा
+  - how long does installation take
+  - लगाने में कितना टाइम
+  answer: design approve होने के बाद installation एक दिन में भी हो सकता है, उपलब्धता, छत और मौसम देखकर.
+- id: visit_what
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - visit में क्या होता है
+  - expert आकर क्या करेंगे
+  - पहली visit में क्या होगा
+  - what happens in the visit
+  - आप लोग क्या देखने आएँगे
+  answer: पहली visit में team छत देखकर feasibility और design बनाती है. दूसरी में expert पूरी जानकारी देते हैं.
+- id: visit_free
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - visit का कोई charge है
+  - visit free है क्या
+  - क्या visit के पैसे लगेंगे
+  - is the visit free
+  - visit पर कुछ देना होगा
+  answer: जी, दोनों visits free हैं और इनमें कोई commitment नहीं है.
+- id: visit_prep
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - visit पर क्या तैयार रखूँ
+  - क्या दिखाना पड़ेगा
+  - bill साथ रखना है क्या
+  - visit से पहले क्या करना है
+  - what should I keep ready
+  answer: अपना बिजली का बिल पास रखिए और छत का access दिलवा दीजिए, बाकी expert visit पर बता देंगे.
+- id: home_presence
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - क्या घर पर रहना ज़रूरी है
+  - मैं न रहूँ तो चलेगा
+  - कोई और भी मिल सकता है
+  - do I have to be at home
+  - family में से कोई मिल जाए तो
+  answer: छत का access देने के लिए घर पर कोई होना चाहिए, आप या परिवार का कोई भी चलेगा.
+- id: documents_needed
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - कौन से documents चाहिए
+  - कागज़ात क्या लगेंगे
+  - दस्तावेज़ क्या देने होंगे
+  - what documents are needed
+  - कुछ papers लगते हैं क्या
+  answer: शुरुआत में बिजली का बिल काफ़ी है. बाकी कागज़ expert बताएँगे, paperwork में team मदद करती है.
+- id: discom_paperwork
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - बिजली विभाग का काम कौन करेगा
+  - DISCOM के चक्कर लगाने पड़ेंगे
+  - name change कौन करवाएगा
+  - DISCOM पर registration में क्या SolarSquare मेरी help करेगा
+  - registration का काम आप करवाओगे क्या
+  answer: Net metering जैसे DISCOM के काम SolarSquare संभालती है, ताकि आपको दफ़्तरों के चक्कर न लगाने पड़ें.
+- id: subsidy_steps
+  script: 2
+  topic: subsidy
+  defer: false
+  questions:
+  - subsidy कैसे मिलती है
+  - subsidy का process क्या है
+  - subsidy के लिए क्या करना होगा
+  - how do I apply for subsidy
+  - सरकारी सब्सिडी कैसे लेनी है
+  answer: Subsidy में portal registration और DISCOM की जाँच जैसे steps होते हैं, paperwork में हम मदद करते हैं.
+- id: pm_surya_ghar
+  script: 2
+  topic: subsidy
+  defer: false
+  questions:
+  - PM Surya Ghar क्या है
+  - सूर्य घर योजना क्या है
+  - मुफ़्त बिजली योजना क्या है
+  - what is PM Surya Ghar
+  - सरकार की solar scheme क्या है
+  answer: यह सरकार की rooftop solar scheme है. eligibility नियमों पर है, और paperwork में हम मदद करते हैं.
+- id: subsidy_amount
+  script: 2
+  topic: subsidy
+  defer: true
+  questions:
+  - subsidy कितनी मिलेगी
+  - कितना पैसा वापस आएगा
+  - सब्सिडी की amount कितनी है
+  - how much subsidy will I get
+  - मुझे कितनी सब्सिडी मिलेगी
+  answer: इसका सही जवाब आपके घर देखकर ही मिलेगा, हमारे expert visit पर आपको साफ़ बता देंगे.
+- id: loan_process
+  script: 2
+  topic: finance
+  defer: false
+  questions:
+  - loan कैसे मिलेगा
+  - EMI पर मिल जाएगा क्या
+  - finance का process क्या है
+  - can I take a loan
+  - किस्तों में हो सकता है क्या
+  answer: SolarSquare financing और EMI के options देती है. eligibility और terms expert visit पर बताई जाती हैं.
+- id: loan_approval
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - loan पास हो जाएगा क्या
+  - क्या loan पक्का मिलेगा
+  - approval की गारंटी है क्या
+  - मेरा loan approve होगा
+  - क्या सब को loan मिल जाता है
+  answer: Loan approval eligibility पर निर्भर है, पहले से पक्का नहीं कह सकते. exact terms expert visit पर बताएँगे.
+- id: emi_amount
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - EMI कितनी बनेगी
+  - महीने की किस्त कितनी होगी
+  - monthly EMI कितनी
+  - what will the EMI be
+  - हर महीने कितना देना होगा
+  answer: EMI system के size पर तय होती है. दूसरी visit में expert EMI और terms समझाते हैं.
+- id: price_total
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - कुल खर्चा कितना आएगा
+  - solar की price क्या है
+  - कितने का पड़ेगा
+  - how much does it cost
+  - लागत कितनी होगी
+  answer: Price छत और खपत पर तय होती है. दूसरी visit में expert price और EMI समझाते हैं.
+- id: savings_amount
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - कितनी बचत होगी
+  - bill कितना कम होगा
+  - कितने पैसे बचेंगे
+  - how much will I save
+  - बिजली का बिल कितना घटेगा
+  answer: इसका सही जवाब आपके घर देखकर ही मिलेगा, हमारे expert visit पर आपको साफ़ बता देंगे.
+- id: zero_bill
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - bill zero हो जाएगा क्या
+  - बिल बिल्कुल नहीं आएगा क्या
+  - क्या बिजली का बिल ख़त्म हो जाएगा
+  - will my bill be zero
+  - free बिजली मिलेगी क्या
+  answer: इसका सही जवाब आपके घर देखकर ही मिलेगा, हमारे expert visit पर आपको साफ़ बता देंगे.
+- id: payback
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - पैसा कितने साल में वापस आएगा
+  - payback period क्या है
+  - investment कब निकलेगा
+  - how soon will I recover the cost
+  - कितने साल में खर्चा निकलेगा
+  answer: इसका सही जवाब आपके घर देखकर ही मिलेगा, हमारे expert visit पर आपको साफ़ बता देंगे.
+- id: discount_offer
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - कोई discount चल रहा है
+  - कोई offer है क्या
+  - छूट मिलेगी क्या
+  - any discount available
+  - सस्ता कर दो
+  answer: इसका सही जवाब आपके घर देखकर ही मिलेगा, हमारे expert visit पर आपको साफ़ बता देंगे.
+- id: gst_question
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - GST कितना लगेगा
+  - टैक्स कितना है
+  - gst कम हुआ है क्या
+  - what is the GST
+  - सरकारी टैक्स कितना लगता है
+  answer: इसका सही जवाब आपके घर देखकर ही मिलेगा, हमारे expert visit पर आपको साफ़ बता देंगे.
+- id: system_size
+  script: 2
+  topic: finance
+  defer: true
+  questions:
+  - कितने kW का system लगेगा
+  - मेरे घर के लिए कौन सा size ठीक रहेगा
+  - कितने panels लगेंगे
+  - how big a system do I need
+  - system size कितनी होगी
+  answer: System का size बिजली की खपत और छत की जगह पर है, expert visit पर तय होगा.
+- id: roof_area_needed
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - कितनी छत चाहिए
+  - कितनी जगह लगेगी
+  - छत छोटी है तो चलेगा
+  - how much roof space is needed
+  - space कितना चाहिए
+  answer: Panels के लिए छत पर shadow-free जगह चाहिए, कितनी, यह आपके system के design में तय होता है.
+- id: shadow_issue
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - छाया पड़ती है तो
+  - पेड़ की छाया से दिक्कत होगी
+  - shadow आए तो क्या
+  - क्या सामने बिल्डिंग से दिक्कत है
+  - shade का असर पड़ेगा
+  answer: पहली visit में हमारी team shadow का analysis करती है, और उसी के हिसाब से design बनता है.
+- id: tin_shed_roof
+  script: 2
+  topic: process
+  defer: true
+  questions:
+  - टीन की छत पर लग सकता है
+  - tin shed पर solar
+  - पतरे वाली छत चलेगी
+  - can it go on a tin roof
+  - टीन शेड पर panels
+  answer: टीन की छत पर लगाना structure के type पर निर्भर है, expert visit पर देखकर बता देंगे.
+- id: roof_safety
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - छत को नुकसान तो नहीं होगा
+  - roof में leakage तो नहीं होगी
+  - छत कमज़ोर हुई तो
+  - is my roof safe
+  - छत टूट तो नहीं जाएगी
+  answer: Installation से पहले छत का structural assessment होता है, और structure तेज़ हवा के लिए बनी है.
+- id: wind_safety
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - तेज़ हवा में panels उड़ेंगे
+  - आँधी में क्या होगा
+  - cyclone में safe है क्या
+  - storm से panels को ख़तरा
+  - हवा से नुकसान हो सकता है
+  answer: Mounting structure तेज़ हवा को ध्यान में रखकर design की जाती है और IIT Bombay से approved है.
+- id: warranty_general
+  script: 2
+  topic: warranty
+  defer: true
+  questions:
+  - warranty कितनी मिलती है
+  - guarantee क्या है
+  - अगर कुछ ख़राब हुआ तो
+  - what warranty do I get
+  - panel ख़राब हो जाए तो
+  answer: Warranty और service की शर्तें system और plan पर निर्भर हैं, details expert visit पर बताएँगे.
+- id: generation_guarantee
+  script: 2
+  topic: warranty
+  defer: true
+  questions:
+  - generation की guarantee है क्या
+  - कम बिजली बनी तो क्या
+  - performance की गारंटी
+  - do you guarantee output
+  - bijli kam bani to kya hoga
+  answer: इसका सही जवाब आपके घर देखकर ही मिलेगा, हमारे expert visit पर आपको साफ़ बता देंगे.
+- id: company_background
+  script: 2
+  topic: company
+  defer: false
+  questions:
+  - SolarSquare क्या है
+  - आपकी company कैसी है
+  - आप लोग कौन हो
+  - tell me about your company
+  - कंपनी कितनी पुरानी है
+  answer: SolarSquare घरों, societies और businesses के लिए rooftop solar करती है, design से maintenance तक सब संभालती है.
+- id: customers_trust
+  script: 2
+  topic: company
+  defer: false
+  questions:
+  - क्या आप भरोसेमंद हो
+  - कितने लोगों ने लगवाया है
+  - क्या सच में काम करते हो
+  - is it a genuine company
+  - आप पर कैसे भरोसा करूँ
+  answer: हमारे बहुत से customers संतुष्ट हैं, और visit free है, तो आप खुद देखकर भरोसा कर सकते हैं.
+- id: local_vendor_compare
+  script: 2
+  topic: company
+  defer: false
+  questions:
+  - local वाले से सस्ता मिल रहा है
+  - दूसरी कंपनी से क्या फ़र्क है
+  - आपमें और दूसरों में क्या अलग है
+  - how are you different from local vendors
+  - बाकी लोग कम में कर देते हैं
+  answer: SolarSquare design, installation और maintenance खुद संभालती है. हमारा free design देखकर आराम से compare कीजिए.
+- id: society_solar
+  script: 2
+  topic: company
+  defer: false
+  questions:
+  - society के लिए भी करते हैं
+  - apartment में लगवा सकते हैं
+  - flat में solar लग सकता है क्या
+  - do you do housing societies
+  - सोसाइटी की छत पर
+  answer: जी, SolarSquare housing societies के लिए भी solar करती है. उसके लिए सही team आपसे संपर्क करेगी.
+- id: commercial_solar
+  script: 2
+  topic: company
+  defer: false
+  questions:
+  - दुकान के लिए लग सकता है
+  - factory में solar
+  - commercial के लिए भी करते हो
+  - do you do commercial solar
+  - office के लिए चाहिए
+  answer: जी, SolarSquare businesses के लिए भी solar करती है. उसके लिए सही team आपसे संपर्क करेगी.
+- id: city_coverage
+  script: 2
+  topic: company
+  defer: true
+  questions:
+  - मेरे शहर में सेवा है क्या
+  - क्या आप हमारे यहाँ आते हो
+  - आप किन शहरों में हो
+  - do you serve my city
+  - हमारे area में available है
+  answer: आपके शहर या pincode पर सेवा है या नहीं, यह जाँचकर हमारी team बताएगी.
+- id: call_recorded
+  script: 2
+  topic: company
+  defer: false
+  questions:
+  - क्या ये call record हो रही है
+  - रिकॉर्डिंग क्यों
+  - is this call recorded
+  - आप record क्यों कर रहे हो
+  answer: जी, quality के लिए यह call record होती है.
+- id: number_source
+  script: 2
+  topic: company
+  defer: false
+  questions:
+  - मेरा नंबर कहाँ से मिला
+  - आपको मेरा number किसने दिया
+  - आप मुझे क्यों call कर रहे हो
+  - how did you get my number
+  - मैंने कब enquiry की थी
+  answer: आपने solar के बारे में enquiry की थी, उसी के सिलसिले में यह call है.
+- id: contact_us
+  script: 2
+  topic: company
+  defer: false
+  questions:
+  - आपका number क्या है
+  - कहाँ संपर्क करूँ
+  - customer care का नंबर
+  - how can I contact you
+  - आपकी website क्या है
+  answer: SolarSquare की website या helpline पर संपर्क कर सकते हैं, मैं भी आपकी बात team तक पहुँचा दूँगी.
+- id: ac_on_solar
+  script: 2
+  topic: basics
+  defer: true
+  questions:
+  - AC चल जाएगा क्या
+  - पूरा घर चलेगा
+  - fridge और AC दोनों चलेंगे
+  - can I run my AC on solar
+  - कितने उपकरण चलेंगे
+  answer: क्या-क्या चलेगा, यह system के size पर निर्भर है, expert visit पर आपकी ज़रूरत देखकर तय होगा.
+- id: move_house
+  script: 2
+  topic: basics
+  defer: true
+  questions:
+  - घर बदला तो क्या होगा
+  - shift करना पड़ा तो
+  - system साथ ले जा सकते हैं क्या
+  - what if I move house
+  - मकान बेचूँ तो
+  answer: इसका सही जवाब आपके घर देखकर ही मिलेगा, हमारे expert visit पर आपको साफ़ बता देंगे.
+- id: what_next
+  script: 2
+  topic: process
+  defer: false
+  questions:
+  - अब आगे क्या होगा
+  - बाकी process क्या है
+  - आगे का प्रोसेस बताइए
+  - what are the next steps
+  - visit के बाद क्या
+  answer: पहले दो free visits होती हैं, design बनता है, expert समझाते हैं, फिर आप तय कीजिए.
+- id: lightning_safety
+  script: 2
+  topic: basics
+  defer: true
+  questions:
+  - बिजली गिरने पर क्या होगा
+  - lightning से नुकसान
+  - क्या solar सुरक्षित है
+  - is solar safe
+  - करंट का ख़तरा तो नहीं
+  answer: Installation में सुरक्षा का ध्यान रखा जाता है, इसकी पूरी जानकारी expert visit पर देंगे.

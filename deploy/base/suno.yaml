@@ -1,0 +1,56 @@
+# Samvaad Suno (the listener): IndicConformer on the CPU, an in-cluster Service the voice agent reaches as ws://suno:8095 (SUNO_URL). No volume, no hostPath: the model is in the image.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: suno
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: suno
+  template:
+    metadata:
+      labels:
+        app: suno
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: suno
+          image: suno
+          ports:
+            - name: ws
+              containerPort: 8095
+          env:
+            - {name: OMP_NUM_THREADS, value: "2"}
+          readinessProbe:
+            tcpSocket: {port: ws}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: {port: ws}
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}  # enough to finish an utterance in ~0.1 s without starving the agent pod
+            limits: {cpu: "2", memory: 2Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: suno
+spec:
+  type: ClusterIP
+  selector:
+    app: suno
+  ports:
+    - name: ws
+      port: 8095
+      targetPort: ws

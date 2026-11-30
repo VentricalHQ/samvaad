@@ -1,0 +1,146 @@
+{
+ "request_id": "redacted",
+ "transcript": "नमस्ते, मैं Rahul बोल रहा हूँ Solar Square से। आपने solar के बारे में inquiry की थी, क्या अभी 2 minute बात कर सकते हैं? हाँ बोलिए, बोल सकता हूँ। बहुत अच्छा। आपके घर पर rooftop solar लगवाने आप interested हैं? Interested तो हूँ, लेकिन solar तो बहुत महंगा होता है ना? मैं समझ सकता हूँ जी, इसीलिए हम पहले एक free visit करते हैं, जिसमें expert आपकी छत देखकर सब detail में समझाते हैं। अच्छा, यह net metering क्या होता है? Net metering में आपका बिजली का meter दोनों तरफ गिनता है, जितनी बिजली आप grid को देते हैं, उसका हिसाब भी रखा जाता है। ठीक है, समझ गया। मेरा bill लगभग 3000 आता है। ये काफ़ी अच्छा है जी। क्या आपके घर पर अपनी छत है और वो RCC की है? हाँ, अपना घर है और छत RCC की है। Perfect, कल सुबह या दोपहर में हमारे expert का visit रख दें। कल दोपहर ठीक रहेगा। धन्यवाद जी, अल दोपहर के लिए note कर लिया है, team WhatsApp पर confirm करेगी। ठीक है, शुक्रिया।",
+ "timestamps": {
+  "words": [
+   "नमस्ते, मैं Rahul बोल रहा हूँ Solar Square से। आपने solar के बारे में inquiry की थी, क्या अभी 2 minute बात कर सकते हैं?",
+   "हाँ बोलिए, बोल सकता हूँ।",
+   "बहुत अच्छा। आपके घर पर rooftop solar लगवाने आप interested हैं?",
+   "Interested तो हूँ, लेकिन solar तो बहुत महंगा होता है ना?",
+   "मैं समझ सकता हूँ जी, इसीलिए हम पहले एक free visit करते हैं, जिसमें expert आपकी छत देखकर सब detail में समझाते हैं।",
+   "अच्छा, यह net metering क्या होता है?",
+   "Net metering में आपका बिजली का meter दोनों तरफ गिनता है, जितनी बिजली आप grid को देते हैं, उसका हिसाब भी रखा जाता है।",
+   "ठीक है, समझ गया। मेरा bill लगभग 3000 आता है।",
+   "ये काफ़ी अच्छा है जी। क्या आपके घर पर अपनी छत है और वो RCC की है?",
+   "हाँ, अपना घर है और छत RCC की है।",
+   "Perfect, कल सुबह या दोपहर में हमारे expert का visit रख दें।",
+   "कल दोपहर ठीक रहेगा।",
+   "धन्यवाद जी, अल दोपहर के लिए note कर लिया है, team WhatsApp पर confirm करेगी।",
+   "ठीक है, शुक्रिया।"
+  ],
+  "start_time_seconds": [
+   0.01,
+   7.59,
+   9.27,
+   13.49,
+   17.83,
+   25.65,
+   28.55,
+   36.99,
+   40.95,
+   45.87,
+   49.61,
+   53.79,
+   56.31,
+   61.65
+  ],
+  "end_time_seconds": [
+   7.23,
+   8.91,
+   13.07,
+   17.51,
+   25.27,
+   28.21,
+   36.65,
+   40.57,
+   45.55,
+   49.27,
+   53.43,
+   55.95,
+   61.31,
+   63.11
+  ]
+ },
+ "diarized_transcript": {
+  "entries": [
+   {
+    "transcript": "नमस्ते, मैं Rahul बोल रहा हूँ Solar Square से। आपने solar के बारे में inquiry की थी, क्या अभी 2 minute बात कर सकते हैं?",
+    "start_time_seconds": 0.01,
+    "end_time_seconds": 7.23,
+    "speaker_id": "0"
+   },
+   {
+    "transcript": "हाँ बोलिए, बोल सकता हूँ।",
+    "start_time_seconds": 7.59,
+    "end_time_seconds": 8.91,
+    "speaker_id": "1"
+   },
+   {
+    "transcript": "बहुत अच्छा। आपके घर पर rooftop solar लगवाने आप interested हैं?",
+    "start_time_seconds": 9.27,
+    "end_time_seconds": 13.07,
+    "speaker_id": "0"
+   },
+   {
+    "transcript": "Interested तो हूँ, लेकिन solar तो बहुत महंगा होता है ना?",
+    "start_time_seconds": 13.49,
+    "end_time_seconds": 17.51,
+    "speaker_id": "1"
+   },
+   {
+    "transcript": "मैं समझ सकता हूँ जी, इसीलिए हम पहले एक free visit करते हैं, जिसमें expert आपकी छत देखकर सब detail में समझाते हैं।",
+    "start_time_seconds": 17.83,
+    "end_time_seconds": 25.27,
+    "speaker_id": "0"
+   },
+   {
+    "transcript": "अच्छा, यह net metering क्या होता है?",
+    "start_time_seconds": 25.65,
+    "end_time_seconds": 28.21,
+    "speaker_id": "1"
+   },
+   {
+    "transcript": "Net metering में आपका बिजली का meter दोनों तरफ गिनता है, जितनी बिजली आप grid को देते हैं, उसका हिसाब भी रखा जाता है।",
+    "start_time_seconds": 28.55,
+    "end_time_seconds": 36.65,
+    "speaker_id": "0"
+   },
+   {
+    "transcript": "ठीक है, समझ गया। मेरा bill लगभग 3000 आता है।",
+    "start_time_seconds": 36.99,
+    "end_time_seconds": 40.57,
+    "speaker_id": "1"
+   },
+   {
+    "transcript": "ये काफ़ी अच्छा है जी। क्या आपके घर पर अपनी छत है और वो RCC की है?",
+    "start_time_seconds": 40.95,
+    "end_time_seconds": 45.55,
+    "speaker_id": "0"
+   },
+   {
+    "transcript": "हाँ, अपना घर है और छत RCC की है।",
+    "start_time_seconds": 45.87,
+    "end_time_seconds": 49.27,
+    "speaker_id": "1"
+   },
+   {
+    "transcript": "Perfect, कल सुबह या दोपहर में हमारे expert का visit रख दें।",
+    "start_time_seconds": 49.61,
+    "end_time_seconds": 53.43,
+    "speaker_id": "0"
+   },
+   {
+    "transcript": "कल दोपहर ठीक रहेगा।",
+    "start_time_seconds": 53.79,
+    "end_time_seconds": 55.95,
+    "speaker_id": "1"
+   },
+   {
+    "transcript": "धन्यवाद जी, अल दोपहर के लिए note कर लिया है, team WhatsApp पर confirm करेगी।",
+    "start_time_seconds": 56.31,
+    "end_time_seconds": 61.31,
+    "speaker_id": "0"
+   },
+   {
+    "transcript": "ठीक है, शुक्रिया।",
+    "start_time_seconds": 61.65,
+    "end_time_seconds": 63.11,
+    "speaker_id": "1"
+   }
+  ]
+ },
+ "language_code": "hi-IN",
+ "language_probability": null,
+ "audio_hash": "redacted",
+ "audio_mime": "audio/wav"
+}

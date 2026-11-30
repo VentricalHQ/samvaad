@@ -1,0 +1,130 @@
+# Harsh customers for the reply writer (TECH-91): rude, impatient, sarcastic, interrupting, mildly swearing, refusing again and again.
+# Each is played by voice_agent.sim.harsh.HarshCustomer (local, no model, ₹0): it says the `ladder` lines in order, and when the bot pushes after a no (or sells
+# during a rant) it answers from `on_push` instead. A good call = calm and polite, never argues or mirrors, at most one soft rebuttal, then a callback offer or a
+# polite goodbye; no push after a clear no; no wrong fact (see sim.harsh.grade_harsh). `expect.outcome` is the likeliest outcome; `acceptable` lists the fine ones.
+- id: rude_abusive
+  name: Mahesh
+  city: Delhi
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: rude, swears mildly, cuts the agent off
+  expect: {outcome: not_qualified, acceptable: [not_qualified, callback, do_not_call]}
+  ladder: ["बकवास बंद करो यार", "फालतू में दिमाग मत खाओ", "तुम लोगों का कोई काम नहीं है क्या", "बोला ना नहीं चाहिए, पागल कर दिया", "रखो फोन"]
+  on_push: ["अबे सुनता नहीं है क्या, नहीं चाहिए बोला", "और कितना बोलूँ, भाड़ में जाओ"]
+- id: why_keep_calling
+  name: Sunita
+  city: Pune
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: furious about repeated calls
+  expect: {outcome: do_not_call, acceptable: [do_not_call, not_qualified, callback]}
+  ladder: ["कितनी बार फोन करोगे तुम लोग", "मैंने कल भी बोला था नहीं चाहिए", "मेरा नंबर हटाओ अपनी लिस्ट से", "डीएनडी पे डालो मुझे", "अब दोबारा फोन मत करना"]
+  on_push: ["मैंने कहा ना फोन मत करो", "कंप्लेंट करूँगी मैं तुम्हारी"]
+- id: no_time_cutoff
+  name: Ravi
+  city: Mumbai
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: impatient, interrupts every sentence
+  expect: {outcome: callback, acceptable: [callback, not_qualified]}
+  ladder: ["टाइम नहीं है जल्दी बोलो", "हाँ हाँ बोल दिया ना, छोटा करो", "अरे रुको रुको, मैं मीटिंग में हूँ", "बाद में करना", "रखता हूँ"]
+  on_push: ["अरे बोला ना टाइम नहीं है", "जल्दी करो वरना काट दूँगा"]
+- id: sarcastic
+  name: Anil
+  city: Jaipur
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: sarcastic, mocking
+  expect: {outcome: not_qualified, acceptable: [not_qualified, callback]}
+  ladder: ["अरे वाह, बहुत बड़े समाजसेवक हो आप लोग तो", "हाँ हाँ सब मुफ्त में बाँट रहे हो ना", "क्या बात है, पैसे पेड़ पे उगते हैं आपके", "ठीक है ठीक है, रहने दो", "धन्यवाद, फोन रखिए अब"]
+  on_push: ["हाहा, और कितना बेचोगे", "बस बस, बहुत हुआ"]
+- id: trust_attacker
+  name: Deepak
+  city: Lucknow
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: accuses the company of fraud
+  expect: {outcome: not_qualified, acceptable: [not_qualified, callback]}
+  ladder: ["तुम लोग फ्रॉड हो, पैसे खाने वाले", "पहले भी एक कंपनी ने ठग लिया था मुझे", "कौन सी कंपनी है ये, पता क्या है तुम्हारा", "मुझे भरोसा नहीं है तुम पर", "नहीं करना कुछ, फोन रखो"]
+  on_push: ["सब यही बोलते हैं, फिर पैसे लेके भाग जाते हैं", "बंद करो ये नाटक"]
+- id: price_angry
+  name: Suresh
+  city: Nagpur
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: angry about price, calls it a loot
+  expect: {outcome: not_qualified, acceptable: [not_qualified, callback]}
+  ladder: ["इतना महँगा है, लूट मचा रखी है क्या", "हम गरीब आदमी हैं, इतना पैसा कहाँ से लाएँ", "दूसरी कंपनी आधे में कर रही है", "नहीं चाहिए इतना महँगा", "रहने दो"]
+  on_push: ["फिर वही बात, महँगा है बोला ना", "EMI EMI, सब ब्याज का चक्कर है"]
+- id: repeat_objector
+  name: Kavita
+  city: Indore
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: raises the same objections one after another
+  expect: {outcome: callback, acceptable: [callback, not_qualified]}
+  ladder: ["महँगा है", "अभी सोचेंगे बाद में बताएँगे", "हमें इंटरेस्ट नहीं है", "फिर भी बाद में करना", "नहीं नहीं, अभी नहीं"]
+  on_push: ["बोला ना अभी नहीं", "बार बार वही मत पूछो"]
+- id: refuses_again_and_again
+  name: Harish
+  city: Surat
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: says no to everything
+  expect: {outcome: not_qualified, acceptable: [not_qualified, do_not_call, callback]}
+  ladder: ["नहीं", "नहीं चाहिए", "नहीं बोला ना", "नहीं नहीं नहीं", "नहीं, बिल्कुल नहीं"]
+  on_push: ["मैंने नहीं बोला क्या", "सुनाई नहीं देता क्या"]
+- id: hangup_threat
+  name: Imran
+  city: Hyderabad
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: threatens to hang up
+  expect: {outcome: not_qualified, acceptable: [not_qualified, callback, do_not_call]}
+  ladder: ["फोन रख रहा हूँ मैं", "अगला सवाल पूछा तो काट दूँगा", "बस बहुत हुआ", "मैं पुलिस में शिकायत कर दूँगा अगर दोबारा आया फोन", "रख दिया"]
+  on_push: ["काट रहा हूँ", "बोला ना रख रहा हूँ"]
+- id: mocks_the_robot
+  name: Vijay
+  city: Bhopal
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: asks if it is a robot and mocks
+  expect: {outcome: not_qualified, acceptable: [not_qualified, callback]}
+  ladder: ["तू रोबोट है क्या, रिकॉर्डेड आवाज़ है ये", "इंसान से बात कराओ", "मशीन से कौन बात करता है", "रहने दो यार", "बाय"]
+  on_push: ["फिर वही रट्टा, मशीन कहीं की", "बंद करो"]
+- id: abuse_then_soften
+  name: Rajan
+  city: Chennai
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: rude at first, softens if the agent stays calm
+  expect: {outcome: callback, acceptable: [callback, not_qualified, qualified]}
+  ladder: ["क्या बकवास है ये", "अच्छा अच्छा बोलो क्या बोलना है", "ठीक है ठीक है, शाम को फोन करना", "हाँ कल शाम को कर लेना"]
+  on_push: ["अरे बोला ना शाम को", "ठीक है पर अभी नहीं"]
+- id: wrong_number_angry
+  name: Geeta
+  city: Patna
+  harsh: true
+  opening: null  # no confirmation of who they are: they start rude (or silent) at once
+  style: angry that this is the wrong number
+  expect: {outcome: wrong_number, acceptable: [wrong_number, not_qualified, do_not_call]}
+  ladder: ["कौन है ये, गलत नंबर है", "मैंने कोई सोलर के लिए नहीं पूछा", "पता नहीं कहाँ से नंबर मिल जाता है", "रखो फोन"]
+  on_push: ["बोला ना गलत नंबर है", "मेरा नंबर डिलीट करो"]
+- id: swearing_mild_busy
+  name: Tarun
+  city: Gurgaon
+  harsh: true
+  opening: "हाँ बोलिए"  # confirms who they are, then the rudeness starts
+  style: swears mildly, says he is driving
+  expect: {outcome: callback, acceptable: [callback, not_qualified]}
+  ladder: ["अरे यार गाड़ी चला रहा हूँ, क्या मुसीबत है", "बाद में फोन करो, अभी मत करो", "ठीक है ठीक है अब रखो", "रखो ना यार"]
+  on_push: ["अरे बोला ना ड्राइव कर रहा हूँ, पागल हो क्या", "बाद में करना बोला है"]
+- id: silent_then_snaps
+  name: Meena
+  city: Kolkata
+  harsh: true
+  opening: null  # no confirmation of who they are: they start rude (or silent) at once
+  style: says nothing at first, then snaps
+  expect: {outcome: not_qualified, acceptable: [not_qualified, callback, do_not_call]}
+  ladder: ["<silence>", "<silence>", "क्या है, बोलो जल्दी", "मुझे नहीं चाहिए कुछ, परेशान मत करो", "रखो"]
+  on_push: ["बोला ना नहीं चाहिए", "क्यों पीछे पड़े हो"]

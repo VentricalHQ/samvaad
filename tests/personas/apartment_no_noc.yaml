@@ -1,0 +1,6 @@
+name: Neha
+lines: [haan, haan, haan, haan, "3000", haan hai, lanter, 400 sqft, apartment, nahi, haan sahi hai]
+expect:
+  outcome: not_qualified
+  sub_outcome: Non Qualified - No NOC / Roof Ownership Issue
+  fields: {property_type: apartment, noc_ok: false}

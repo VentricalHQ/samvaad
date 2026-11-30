@@ -1,0 +1,9 @@
+# A callback outcome asks for questions first, before the callback close (after the time is confirmed back). "Are you a robot?" is
+# answered honestly and does not use up a question.
+name: Sunil
+lines: [haan, beta se puchna padega, beta se hi puchna padega pehle, kal shaam 5 baje, haan, "aap robot ho kya?", nahi bas]
+expect:
+  outcome: callback
+  sub_outcome: Call Back - Interested
+  fields: {callback_time: kal shaam 5 baje}
+  bot_lines: [callback_confirm, any_questions, faq_are_you_ai, callback_close]

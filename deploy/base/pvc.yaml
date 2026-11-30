@@ -1,0 +1,10 @@
+# Call records and recordings. Default storage class, so it is portable (kind: local-path, EKS: gp3/EBS).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: voice-agent-data
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 2Gi

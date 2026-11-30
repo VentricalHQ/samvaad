@@ -1,0 +1,8 @@
+# "I will think about it", twice: the second time becomes a callback.
+name: Harish
+lines: [haan, soch ke batata hoon, abhi bhi sochna padega, kal shaam 5 baje, haan, nahi bas]
+expect:
+  outcome: callback
+  sub_outcome: Call Back - Interested
+  fields: {objections: [think_later], callback_time: kal shaam 5 baje}
+  bot_lines: [rebuttal_think_later, ask_callback_time, any_questions, callback_close]

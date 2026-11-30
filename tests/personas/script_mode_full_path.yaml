@@ -1,0 +1,10 @@
+# The whole script-mode path with the naturalness lines: the bill is said back, what we heard is summarised, and the visit is offered
+# straight after the required items (no electricity-company, timeline or loan questions).
+name: Rahul
+lines: [haan, haan, haan, haan, "3000", haan hai, lanter, 400 sqft, independent house, "Pune 411001", doosra, nahi bas]
+expect:
+  outcome: qualified
+  sub_outcome: Meeting Scheduled
+  fields: {bill_amount: 3000, city: Pune, slot: 2}
+  bot_lines: [ack_bill, summary_before_slots, close_offer, close_recap_2]
+  bot_lines_absent: [ask_discom, ask_discom_city, ask_timeline, ask_finance]

@@ -1,0 +1,9 @@
+# No "busy" keyword anywhere: only the LLM can tell this is a callback request.
+name: Suresh
+min_llm_calls: 1
+lines:
+  - abhi gaadi chala raha hoon, safar mein hoon
+  - shaam ko saat baje ke baad phone kijiye
+expect:
+  outcome: callback
+  sub_outcome: Call Back - Interested

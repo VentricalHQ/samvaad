@@ -1,0 +1,7 @@
+# Three turns in a row of mumbles: offer to call back later; a yes becomes a "Noisy line" callback.
+name: Kamal
+lines: [haan, haan, haan, haan, hmm, hmm, hmm, haan]
+expect:
+  outcome: callback
+  sub_outcome: Noisy line
+  bot_lines: [noisy_line_close, callback_close]
