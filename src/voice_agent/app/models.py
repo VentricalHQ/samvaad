@@ -35,7 +35,7 @@ def _load(directory: Path, family: str = "intent") -> tuple[dict, str | None, st
 
 
 def _bundles(directory: Path) -> tuple[dict, str | None, dict, str]:
-    """(bundle runs, current bundle, components {family: runs}, source): the Samvad bundles and the component registries they point to."""
+    """(bundle runs, current bundle, components {family: runs}, source): the Samvaad bundles and the component registries they point to."""
     from voice_agent.train import bundle
 
     conn = registry.get_conn() if os.environ.get("DATABASE_URL") else None
@@ -79,7 +79,7 @@ def create_router(data_dir: str | Path | None = None) -> APIRouter:
 
     @router.get("")
     def list_models(all: int = Query(0), family: str | None = Query(None), view: str = Query("bundles")):
-        """view=bundles (default): the Samvad releases, each = intent + reply chooser. view=components, or a family: the component models."""
+        """view=bundles (default): the Samvaad releases, each = intent + reply chooser. view=components, or a family: the component models."""
         if family is None and view != "components":
             from voice_agent.train import bundle
 
@@ -94,7 +94,7 @@ def create_router(data_dir: str | Path | None = None) -> APIRouter:
 
     @router.get("/live-agreement")
     def live_agreement(script: str | None = Query(None)):
-        """Per Samvad version (family samvad; an older call under its component version), how often the shadow models agreed with the live controller
+        """Per Samvaad version (family samvad; an older call under its component version), how often the shadow models agreed with the live controller
         on the saved real calls (a scan of DATA_DIR/calls). ?script=5.0.0 keeps only the calls that ran that script version."""
         from voice_agent.store import CallStore
         from voice_agent.train.shadow import live_agreement_by_version

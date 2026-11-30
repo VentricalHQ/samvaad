@@ -1,5 +1,5 @@
 """A keyword net under the interpreters: the big objection and question topics in Roman, Devanagari and mixed speech, for a remark the parsers, the Q&A bank, the language
-model and Samvad all left as OTHER. Built from the real concerns of the training calls (sim.concerns lists what was missed). It is only ever asked about a remark
+model and Samvaad all left as OTHER. Built from the real concerns of the training calls (sim.concerns lists what was missed). It is only ever asked about a remark
 that nothing else understood, so a plain answer to the current question never gets here; each rule needs words that are about the topic, not a bare "nahi".
 
 read(text) -> ("objection", <objection type>) | ("question", <Q&A bank id>) | None

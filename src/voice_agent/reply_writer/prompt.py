@@ -1,4 +1,4 @@
-"""The prompt of Samvad's reply writer (TECH-91), model-agnostic: the same builder drives Sarvam's chat model, a local mlx model, or the fine-tuning data.
+"""The prompt of Samvaad's reply writer (TECH-91), model-agnostic: the same builder drives Sarvam's chat model, a local mlx model, or the fine-tuning data.
 
 build_prompt(persona, label, context_turns, ...) -> Prompt(messages, system, user, fact_ids, example_ids): persona and gender, the hard rules, the slice of the fact sheet
 that matters for this moment, what to do for this kind of moment, the examples (hand-written first, then retrieved), and the last turns of the call.
@@ -203,7 +203,7 @@ PENDING_LINE = "End with this question, once, word for word, as the last thing y
 
 
 def samvad_memory(fields: dict, answered: dict[str, str]) -> str:
-    """The 0.4.0 'CALL MEMORY:' block of Samvad's own writer: the captured facts and the last 4 answered topics; no openers line, no AGAIN line (those stay Sarvam-only). Must stay byte-equal
+    """The 0.4.0 'CALL MEMORY:' block of Samvaad's own writer: the captured facts and the last 4 answered topics; no openers line, no AGAIN line (those stay Sarvam-only). Must stay byte-equal
     to samvad-writer/prompt04.py, which the model was trained on (tests/reply_writer/fixtures/ref04_cases.jsonl)."""
     lines = []
     known = known_facts(fields or {})
@@ -237,7 +237,7 @@ def _norm_words(text: str) -> list[str]:
 
 
 def stop_at_pending(pending: str, text: str) -> str | None:
-    """The 0.4.0 stop condition for the streamed reply of Samvad's own model (the pending question is appended by us, word for word, so the model need not spend time writing it):
+    """The 0.4.0 stop condition for the streamed reply of Samvaad's own model (the pending question is appended by us, word for word, so the model need not spend time writing it):
     the text before the pending question once the model starts it (its first 3 words), or, if the question has not begun after ~25 words, the text up to the first sentence end that
     comes after at least 6 words. None: keep streaming."""
     words = text.split()

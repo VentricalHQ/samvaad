@@ -1,4 +1,4 @@
-"""Samvad corrections (Track B): people say "the bot should have said X here" (move) or "the customer meant Y" (intent) on a saved call. A reviewer approves or
+"""Samvaad corrections (Track B): people say "the bot should have said X here" (move) or "the customer meant Y" (intent) on a saved call. A reviewer approves or
 rejects each one; only APPROVED corrections reach training:
     chooser_pairs(store)  approved move corrections as weighted chooser pairs (the context the models saw -> the right act)
     intent_rows(store)    approved intent corrections as labelled rows for the intent classifier

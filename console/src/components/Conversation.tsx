@@ -137,7 +137,7 @@ export function Conversation({
                     <span className="sr-only">Written live by AI</span>
                   </span>
                 )}
-                {bot && t.decided_by && <span className="text-subtle" title={t.decided_by === "samvad" ? "Samvaad's reply chooser picked this line" : "The controller's rules picked this line"}>decided by {t.decided_by === "samvad" ? "Samvaad" : t.decided_by}</span>}
+                {bot && t.decided_by && <span className="text-subtle" title={t.decided_by === "samvad" ? "Samvaad Chuno picked this line" : "The controller's rules picked this line"}>decided by {t.decided_by === "samvad" ? "Samvaad" : t.decided_by}</span>}
                 {!bot && sttText(t.listener, t.stt_ms) && <span className="tabular text-subtle" title="Who turned the speech into text, and how long after the customer stopped">heard by {sttText(t.listener, t.stt_ms)}</span>}
                 {bot && t.writer && <span className={cn("rounded-pill px-1.5 py-px font-medium", t.writer.backend_used === "samvad" ? "bg-accent-soft text-accent" : t.writer.backend_used === "sarvam" ? "bg-warning-bg text-warning-fg" : "bg-neutral-bg text-neutral-fg")} title={writerTitle(t.writer)}>{writerLabel(t.writer)}{t.writer.writer_version ? ` ${t.writer.writer_version}` : ""}</span>}
                 {bot && t.timings?.first_sentence_reused && <span className="rounded-pill bg-info-bg px-1.5 py-px font-medium text-info-fg" title="The first sentence was spoken before the whole reply was written">first sentence early</span>}

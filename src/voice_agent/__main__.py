@@ -46,7 +46,7 @@ def build_app_settings(settings: Settings, call_options=None):
         if not writer_available(settings.data_dir):
             likho = {"likho": "the writer's data files (reply_writer/train.jsonl, curated.jsonl) are missing"}
         suno = {} if os.environ.get("SUNO_URL") else {"suno": "no Suno server is configured (SUNO_URL)"}
-        led = {} if load_chooser_for_call(None) is not None else {"samvad_led": "no reply chooser model on this server"}
+        led = {} if load_chooser_for_call(None) is not None else {"samvad_led": "no Chuno (reply chooser) model on this server"}
         return {"writer": likho, "likho_backup": {}, "listener": suno, "samvad_led": {True: led["samvad_led"]} if led else {}}
 
     app_settings = open_settings(env, availability, lambda: [p.id for p in list_personas()])
@@ -220,7 +220,7 @@ def build_scorecards(settings: Settings, store):
 
 
 def build_corrections(settings: Settings, store):
-    """The Samvad corrections router (Track B), or None if it cannot start."""
+    """The Samvaad corrections router (Track B), or None if it cannot start."""
     try:
         from voice_agent.app.corrections import create_router  # noqa: PLC0415
         from voice_agent.corrections import CorrectionStore  # noqa: PLC0415
@@ -231,7 +231,7 @@ def build_corrections(settings: Settings, store):
             if os.environ.get("PERCALL_TRAIN", "on").strip().lower() not in ("off", "0", "false", "no") else None  # (it needs the corpus database; without it a run fails with its reason)
         return create_router(CorrectionStore(settings.data_dir), store, settings.data_dir, trainer)
     except Exception as exc:
-        print(f"Samvad corrections unavailable ({exc})")
+        print(f"Samvaad corrections unavailable ({exc})")
         return None
 
 
@@ -356,7 +356,7 @@ def main() -> None:
                 _vseen.update(at=_time.monotonic(), v=up_versions())
             return _vseen["v"]
 
-        call_options.add(*samvad_writes_options(lambda: writer_available(settings.data_dir), _samvad_up, lambda: (os.environ.get("WRITER_BACKEND") or "sarvam").strip().lower(), _versions))  # the per-call toggle "Samvad writes replies": on by default when its data files are there
+        call_options.add(*samvad_writes_options(lambda: writer_available(settings.data_dir), _samvad_up, lambda: (os.environ.get("WRITER_BACKEND") or "sarvam").strip().lower(), _versions))  # the per-call toggle "Samvaad writes replies": on by default when its data files are there
         if writer_available(settings.data_dir):
             import threading  # noqa: PLC0415
 

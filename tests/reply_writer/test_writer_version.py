@@ -1,4 +1,4 @@
-"""A call can name the Samvad writer adapter version (A/B per call, TECH-91): its own server, the version in every turn's writer meta and in the call record's models."""
+"""A call can name the Samvaad writer adapter version (A/B per call, TECH-91): its own server, the version in every turn's writer meta and in the call record's models."""
 import asyncio
 
 import pytest
@@ -35,7 +35,7 @@ def test_only_versions_whose_server_answers_are_listed(server, monkeypatch):  # 
     provider, _ = samvad_writes_options(lambda: True, versions=lambda: ["0.4.1"])
     assert provider()["writer_versions"] == ["0.4.1"]
     provider, _ = samvad_writes_options(lambda: False, versions=lambda: ["0.4.1"])
-    assert provider()["writer_versions"] == []  # no Samvad writer on this machine: no dropdown
+    assert provider()["writer_versions"] == []  # no Samvaad writer on this machine: no dropdown
 
 
 def test_the_writer_turn_meta_carries_the_version(server):  # noqa: F811
@@ -69,7 +69,7 @@ def test_an_unknown_or_down_version_falls_back_as_a_down_server_does(monkeypatch
     down = build(samvad_writes=True, writer_backend="samvad", writer_version="0.4.1").writer
     assert getattr(down.chat, "backend", "sarvam") == "sarvam" and down.pre_attempts[0]["reason"] == "unavailable:0.4.1"
     monkeypatch.setenv("SARVAM_LLM", "off")
-    assert build(samvad_writes=True, writer_backend="samvad", writer_version="9.9.9").writer is None  # no Samvad, no Sarvam: the script line, as today
+    assert build(samvad_writes=True, writer_backend="samvad", writer_version="9.9.9").writer is None  # no Samvaad, no Sarvam: the script line, as today
     monkeypatch.setenv("SARVAM_LLM", "on")
 
 

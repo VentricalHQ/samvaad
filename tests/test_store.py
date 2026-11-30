@@ -152,6 +152,6 @@ def test_one_bad_record_never_breaks_the_history_or_the_other_calls(tmp_path):
 def test_list_rows_carry_the_writer_version_of_an_a_b_call(tmp_path):
     store = CallStore(tmp_path)
     store.save(make("w1", 6.0, models={"writer_version": "0.4.2", "writer_url": "http://x:8092"}))
-    store.save(make("w2", 5.0))  # a call on the default server, or without Samvad's writer
+    store.save(make("w2", 5.0))  # a call on the default server, or without Samvaad's writer
     rows = {row["id"]: row for row in store.list()}
     assert rows["w1"]["writer_version"] == "0.4.2" and rows["w2"]["writer_version"] is None

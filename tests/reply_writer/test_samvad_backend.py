@@ -1,4 +1,4 @@
-"""The switch from Sarvam's chat to Samvad's own writer, and SARVAM_LLM=off (TECH-91). Offline: a fake local server on 127.0.0.1, no Sarvam call."""
+"""The switch from Sarvam's chat to Samvaad's own writer, and SARVAM_LLM=off (TECH-91). Offline: a fake local server on 127.0.0.1, no Sarvam call."""
 import asyncio
 import json
 import threading
@@ -71,7 +71,7 @@ def test_the_writer_records_the_backend_and_the_cost_is_zero_for_samvad(server):
     text = asyncio.run(writer.write([SimpleNamespace(line_id="rebuttal_price", text="x")], record))
     assert text and writer.last_meta["backend"] == "samvad" and writer.last_meta["source"] == "written" and writer.last_meta.get("cost_inr", 0) == 0
     system = SEEN[-1]["messages"][0]["content"]
-    assert "Never state a price" not in system and "Examples of how good callers" not in system and "a woman" in system  # Samvad's own model gets the SHORT prompt it was fine-tuned on
+    assert "Never state a price" not in system and "Examples of how good callers" not in system and "a woman" in system  # Samvaad's own model gets the SHORT prompt it was fine-tuned on
 
 
 def test_sarvam_llm_off_stops_every_chat_call_and_the_interpreter_falls_back_quietly(monkeypatch):
@@ -84,7 +84,7 @@ def test_sarvam_llm_off_stops_every_chat_call_and_the_interpreter_falls_back_qui
 
     interp = Interpreter(chat, {})
     got = asyncio.run(interp("कुछ अजीब सा बोला", CallRecord(call_id="c", lead_name="x", started_at=0.0)))
-    assert got.intent.value == "other" and interp.errors >= 1  # the parsers and Samvad's models carry on; no exception reaches the call
+    assert got.intent.value == "other" and interp.errors >= 1  # the parsers and Samvaad's models carry on; no exception reaches the call
     monkeypatch.setenv("SARVAM_LLM", "on")
     assert llm_enabled() is True
 
@@ -126,7 +126,7 @@ def test_the_call_picks_the_writer_backend_and_never_a_half_working_one(monkeypa
     down = build(samvad_writes=True, writer_backend="samvad").writer  # the local server is not answering at call start: Sarvam writes every turn, and says why
     assert getattr(down.chat, "backend", "sarvam") == "sarvam" and down.pre_attempts[0]["reason"] == "unavailable"
     monkeypatch.setenv("SARVAM_LLM", "off")
-    assert build(samvad_writes=True, writer_backend="samvad").writer is None  # no Samvad and no Sarvam: the script
+    assert build(samvad_writes=True, writer_backend="samvad").writer is None  # no Samvaad and no Sarvam: the script
     monkeypatch.setenv("SARVAM_LLM", "on")
 
 
@@ -222,7 +222,7 @@ def test_a_reply_that_just_repeats_the_earlier_answer_is_refused_and_the_script_
     assert repeat_problems("बिलकुल अलग बात", first) == []
 
 
-# ---------------------------------------------------------------- the enforced chain: Samvad, then Sarvam, then the approved script line
+# ---------------------------------------------------------------- the enforced chain: Samvaad, then Sarvam, then the approved script line
 def _writer(primary, backup=None, **kw):
     from voice_agent.nlu.responder import load_fact_sheet
     from voice_agent.personas import Persona
@@ -270,7 +270,7 @@ def test_a_late_samvad_falls_to_sarvam_in_the_same_turn_and_the_attempts_say_why
     w = _writer(slow, lambda m: json.dumps({"reply": GOOD}, ensure_ascii=False), primary_timeout_s=0.1)
     assert _run(w) == GOOD
     assert w.last_meta["backend_used"] == "sarvam" and no_ms(w.last_meta["attempts"]) == [{"backend": "samvad", "reason": "slow"}, {"backend": "sarvam", "reason": None}]
-    assert all(isinstance(a["ms"], int) and a["ms"] >= 0 for a in w.last_meta["attempts"])  # each attempt says how long it took (call 7cff: why was Samvad slow?)
+    assert all(isinstance(a["ms"], int) and a["ms"] >= 0 for a in w.last_meta["attempts"])  # each attempt says how long it took (call 7cff: why was Samvaad slow?)
 
 
 def test_an_erroring_or_check_failing_samvad_falls_to_sarvam_and_if_sarvam_fails_too_the_script_line_is_said():
@@ -318,7 +318,7 @@ def test_the_short_prompt_goes_to_samvad_and_the_full_prompt_with_memory_to_sarv
 
     _run(_writer(samvad, sarvam))
     assert "Never state a price" not in prompts["samvad"][0]["content"] and "Reply in Hindi written in Devanagari" not in prompts["samvad"][0]["content"]
-    assert "ONE reply only" not in prompts["samvad"][-1]["content"]  # the guard text is not in what Samvad was trained on
+    assert "ONE reply only" not in prompts["samvad"][-1]["content"]  # the guard text is not in what Samvaad was trained on
     assert prompts["sarvam"][0]["content"].startswith("Reply in Hindi written in Devanagari") and "ONE reply only" in prompts["sarvam"][-1]["content"]
 
 
@@ -329,9 +329,9 @@ def test_a_call_that_starts_with_the_samvad_server_down_uses_sarvam_every_turn_a
     assert w.pre_attempts == [{"backend": "samvad", "reason": "unavailable"}] and w.backup_chat is None
     monkeypatch.setattr("voice_agent.reply_writer.local_chat.available", lambda *a, **k: True)
     chain = build(samvad_writes=True, writer_backend="samvad").writer
-    assert chain.chat.backend == "samvad" and chain.backup_chat is not None and chain.pre_attempts == []  # Samvad first, Sarvam its backup
+    assert chain.chat.backend == "samvad" and chain.backup_chat is not None and chain.pre_attempts == []  # Samvaad first, Sarvam its backup
     monkeypatch.setenv("SARVAM_LLM", "off")
-    assert build(samvad_writes=True, writer_backend="samvad").writer.backup_chat is None  # no Sarvam at all: Samvad alone, then the script line
+    assert build(samvad_writes=True, writer_backend="samvad").writer.backup_chat is None  # no Sarvam at all: Samvaad alone, then the script line
     monkeypatch.setenv("SARVAM_LLM", "on")
     assert build(samvad_writes=True, writer_backend="sarvam").writer.backup_chat is None  # "Sarvam" is Sarvam alone, as before
 
@@ -354,7 +354,7 @@ def test_the_call_summary_counts_who_said_each_written_turn():
     assert CallRecord.from_dict(r.to_dict()).writer_used == {"samvad": 1}
 
 
-# ---------------------------------------------------------------- "brain: samvad": Samvad end to end, Sarvam's chat only as the writer's backup
+# ---------------------------------------------------------------- "brain: samvad": Samvaad end to end, Sarvam's chat only as the writer's backup
 def test_a_samvad_brain_call_makes_no_sarvam_chat_call_except_the_writers_backup(monkeypatch, tmp_path):
     from voice_agent.nlu.interpreter import LLMDisabled
 
@@ -373,7 +373,7 @@ def test_a_samvad_brain_call_makes_no_sarvam_chat_call_except_the_writers_backup
     monkeypatch.setattr("voice_agent.reply_writer.local_chat.available", lambda *a, **k: True)
     session = build(samvad_writes=True, writer_backend="samvad")
     with pytest.raises(LLMDisabled):
-        session.interpreter.chat([{"role": "user", "content": "x"}])  # the interpreter cannot reach Sarvam: the parsers and Samvad's models read the customer
+        session.interpreter.chat([{"role": "user", "content": "x"}])  # the interpreter cannot reach Sarvam: the parsers and Samvaad's models read the customer
     assert session.writer.backup_chat is not None and session.writer.backup_chat in made and len(made) == 1  # the ONLY Sarvam chat client of the call is the writer's backup
     assert session.writer.chat.backend == "samvad" and session.learning is False  # the post-call review (a Sarvam chat call) is off too
     made.clear()
@@ -443,11 +443,11 @@ def test_at_an_answer_moment_there_is_no_writer_call_at_all_and_at_a_question_sa
     assert calls == []
     visit = "जी, दोनों visits free हैं और उनमें कोई commitment नहीं है।"
     w2 = _writer(lambda m: calls.append("samvad") or visit, lambda m: calls.append("sarvam") or json.dumps({"reply": visit}, ensure_ascii=False))
-    assert asyncio.run(w2.write([SimpleNamespace(line_id="faq_x", text="x")], call("question", "visit_free"), topic="visit_free")) == visit  # a real question: allowed for the writer, not for Samvad's own model
+    assert asyncio.run(w2.write([SimpleNamespace(line_id="faq_x", text="x")], call("question", "visit_free"), topic="visit_free")) == visit  # a real question: allowed for the writer, not for Samvaad's own model
     assert calls == ["sarvam"] and w2.last_meta["backend_used"] == "sarvam" and w2.last_meta["attempts"][0] == {"backend": "samvad", "reason": "skipped:answer_moment"}
     calls.clear()
     w3 = _writer(lambda m: calls.append("samvad") or GOOD, lambda m: "unused")
-    assert asyncio.run(w3.write([SimpleNamespace(line_id="rebuttal_price", text="x")], call("objection", "price"))) == GOOD and calls == ["samvad"]  # an objection: Samvad is tried first
+    assert asyncio.run(w3.write([SimpleNamespace(line_id="rebuttal_price", text="x")], call("objection", "price"))) == GOOD and calls == ["samvad"]  # an objection: Samvaad is tried first
 
 
 def no_ms(attempts):

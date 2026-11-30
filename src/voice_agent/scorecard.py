@@ -2,9 +2,9 @@
 corpus. Read-only; no model, no cost.
 
 Per call (call_scorecard): words per bot turn, first-audio latency, ack-word rate, "जी" rate, repeated asks, identical replies to the same concern, barge-ins,
-questions per minute, question order against the blueprint, the share of replies Samvad decided, the customer's repeat/annoyance count, the outcome.
+questions per minute, question order against the blueprint, the share of replies Samvaad decided, the customer's repeat/annoyance count, the outcome.
 A bot TURN here is one reply: the consecutive bot lines between two customer turns (a rebuttal plus the next question is one turn).
-aggregate() groups cards by script version and Samvad-led on/off. benchmark_from_calls() gives the same metrics from human calls (Hot / Cold), computed locally
+aggregate() groups cards by script version and Samvaad-led on/off. benchmark_from_calls() gives the same metrics from human calls (Hot / Cold), computed locally
 from the corpus (python -m voice_agent.scorecard --benchmark) and cached in DATA_DIR/scorecards/benchmark.json.
 """
 import json
@@ -120,7 +120,7 @@ def call_scorecard(record) -> dict:
 
 
 def aggregate(cards: list[dict]) -> list[dict]:
-    """One group per (script version, Samvad-led): the mean of each per-call metric over the calls that have it, latency percentiles over all first-audio
+    """One group per (script version, Samvaad-led): the mean of each per-call metric over the calls that have it, latency percentiles over all first-audio
     readings, the order score averaged, outcome counts. Newest-version-first."""
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for c in cards:

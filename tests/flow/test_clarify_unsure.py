@@ -1,4 +1,4 @@
-"""Precision-first Samvad: when it is not sure it returns its top two readings and the controller asks ONE short clarifying question (once per topic), never when the rules
+"""Precision-first Samvaad: when it is not sure it returns its top two readings and the controller asks ONE short clarifying question (once per topic), never when the rules
 decide (a clear no, abuse, a wrong number, a stop request), then reads the answer as usual."""
 import copy
 from types import SimpleNamespace

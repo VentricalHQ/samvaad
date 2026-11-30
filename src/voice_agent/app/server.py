@@ -29,13 +29,13 @@ class StartCall(BaseModel):
     model_version: str | None = None  # the intent model for this call (Track B; None = the current one): passed to the session factory as given
 
     persona: str | None = None  # who speaks on this call (a persona id; None = pari): its name, voice and live script (GET /api/personas)
-    brain: Literal["sarvam", "samvad"] | None = None  # the same switch under its clearer name: "samvad" = Samvad end to end (its own models; Sarvam's chat only as the writer's backup), "sarvam" = as before
+    brain: Literal["sarvam", "samvad"] | None = None  # the same switch under its clearer name: "samvad" = Samvaad end to end (its own models; Sarvam's chat only as the writer's backup), "sarvam" = as before
     speed: list[Literal["cache", "first_sentence", "race"]] | None = None  # "experimental speed" for Likho: which switches are ON for this call (default none: all OFF)
     listener: Literal["sarvam", "suno"] | None = None  # who hears the customer on this call: Sarvam's STT (default) or Samvaad Suno (Whisper on this Mac); Sarvam if Suno is down at call start
     writer_backend: Literal["sarvam", "samvad"] | None = None  # which model writes the replies on this call (default: the server's WRITER_BACKEND)
-    writer_version: str | None = Field(default=None, pattern=r"^[0-9][0-9A-Za-z._-]{0,20}$")  # which Samvad writer adapter version writes on this call (GET /api/call/options writer_versions: those whose server answers); None = the default server
-    samvad_writes: bool | None = None  # Samvad writes the words of the answers on this call (default off; the controller still decides the state and the move)
-    samvad_led: bool | None = None  # Samvad decides the questions for this call (needs a reply chooser; see GET /api/call/options)
+    writer_version: str | None = Field(default=None, pattern=r"^[0-9][0-9A-Za-z._-]{0,20}$")  # which Samvaad writer adapter version writes on this call (GET /api/call/options writer_versions: those whose server answers); None = the default server
+    samvad_writes: bool | None = None  # Samvaad writes the words of the answers on this call (default off; the controller still decides the state and the move)
+    samvad_led: bool | None = None  # Samvaad decides the questions for this call (needs a reply chooser; see GET /api/call/options)
     experimental_speed: bool | None = None  # guess the next line on the STT partials and prepare it (TECH-91; default: the Settings page's experimental_speed, off)
     stt_silence_ms: int | None = None  # end-of-turn silence for this call (Track B: 500 or 400; see GET /api/call/options)
 
@@ -176,9 +176,9 @@ def create_app(
         if body.brain and not body.writer_backend:
             chosen["writer_backend"] = body.brain  # "brain" is the clearer name for the same per-call switch (writer_backend still works)
         if body.samvad_led is None and call_options is not None and call_options.as_dict().get("samvad_led"):
-            chosen["samvad_led"] = True  # Samvad-led is the default when a chooser is loaded; an explicit false opts out
+            chosen["samvad_led"] = True  # Samvaad-led is the default when a chooser is loaded; an explicit false opts out
         if body.samvad_writes is None and call_options is not None and call_options.as_dict().get("default_samvad_writes"):
-            chosen["samvad_writes"] = True  # Samvad writes replies by default when its data files are there; an explicit false opts out
+            chosen["samvad_writes"] = True  # Samvaad writes replies by default when its data files are there; an explicit false opts out
         if app_settings is not None:  # the saved settings are the defaults of what the call did not choose
             from voice_agent.app_settings import call_defaults  # noqa: PLC0415
 
@@ -259,7 +259,7 @@ def create_app(
         app.include_router(prewarm)
     if scorecards is not None:  # /api/calls/{id}/scorecard and /api/scorecards: how human the bot sounded (Track B)
         app.include_router(scorecards)
-    if corrections is not None:  # POST /api/calls/{id}/corrections and /api/samvad/corrections: people correct Samvad (Track B)
+    if corrections is not None:  # POST /api/calls/{id}/corrections and /api/samvad/corrections: people correct Samvaad (Track B)
         app.include_router(corrections)
     if candidates is not None:  # /api/candidate-replies: the writer's spoken replies, to approve or reject (TECH-91)
         app.include_router(candidates)

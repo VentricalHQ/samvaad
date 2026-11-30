@@ -69,8 +69,8 @@ const withDisplay = (r: Rec): ModelSummary => { const s = strip(r); return { ...
 
 // Bundles: "Samvaad 2.0.0" = an intent model + a chooser. Stable only if every component is; all deprecated is deprecated.
 const BUNDLE_DEFS: { version: string; bump: ModelSummary["bump"]; reason: string; at: string; current?: boolean; parts: [string, string][]; changelog: Changelog; set?: string }[] = [
-  { version: "2.0.0", bump: "major", reason: "intent 2.0.0 with the first reply chooser", at: "2026-11-26T15:00:00Z", current: true, parts: [["intent", "2.0.0"], ["reply-chooser", "1.0.0"]],
-    changelog: { summary: "A wider intent model and the first reply chooser, released together.", data: { added: 2615, removed: 0 }, features: ["Samvaad Chuno 1.0.0 picks the next reply", "intent reads the previous agent line"], metrics: { real_bot_calls: metric("260 real bot turns", 0.87, 0.9) }, unknowns: ["chooser has no earlier version to compare with"] } },
+  { version: "2.0.0", bump: "major", reason: "intent 2.0.0 with the first Chuno", at: "2026-11-26T15:00:00Z", current: true, parts: [["intent", "2.0.0"], ["reply-chooser", "1.0.0"]],
+    changelog: { summary: "A wider Samjho and the first Chuno, released together.", data: { added: 2615, removed: 0 }, features: ["Samvaad Chuno 1.0.0 picks the next reply", "intent reads the previous agent line"], metrics: { real_bot_calls: metric("260 real bot turns", 0.87, 0.9) }, unknowns: ["chooser has no earlier version to compare with"] } },
   { version: "1.1.1", bump: "patch", reason: "intent 1.1.1, no chooser yet", at: "2026-11-24T10:00:00Z", parts: [["intent", "1.1.1"]],
     changelog: { summary: "135 more reviewed remarks.", data: { added: 135, removed: 0 }, fixes: ["“baad mein dekhte hain” is no longer taken for a price worry"], metrics: { real_bot_calls: metric("212 real bot turns", 0.86, 0.87) } } },
   { version: "1.0.0", bump: "initial", reason: "the first bundle", at: "2026-11-12T12:00:00Z", parts: [["intent", "1.0.0"]], changelog: { summary: "The first classifier on its own.", unknowns: ["exact training files were not recorded"] } },

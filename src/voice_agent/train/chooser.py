@@ -309,7 +309,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--note", default="")
     ap.add_argument("--prod-batches", type=int, help="also train on production call batches 1..N (good-quality calls only for agent moves)")
     ap.add_argument("--experiment", type=int, help="with --register: register as a pre-release <next>-exp.N (no release number used)")
-    ap.add_argument("--corrections", action="store_true", help="also train on the approved Samvad corrections (move corrections, weighted)")
+    ap.add_argument("--corrections", action="store_true", help="also train on the approved Samvaad corrections (move corrections, weighted)")
     ap.add_argument("--concerns", help="the concern_replies export (jsonl): weight pairs by whether the human reply satisfied the customer")
     ap.add_argument("--unsatisfied-weight", type=float, default=SATISFIED_WEIGHT[False], help="with --concerns: weight of a pair whose reply did not satisfy (0 = leave them out)")
     ap.add_argument("--quality-weights", action="store_true", help="weight pairs by call quality: Hot x3, Moderate x1, Cold x0.3, top agent x2; reports agreement with Hot-call moves")

@@ -9,30 +9,30 @@ from voice_agent.script_store import ScriptStore
 
 
 def samvad_led_options(chooser_available: Callable[[], bool], threshold: Callable[[], float]):
-    """The Samvad-led switch for CallOptions.add: {"samvad_led": bool, "samvad_threshold": float} where samvad_led says whether this machine has a reply chooser to
+    """The Samvaad-led switch for CallOptions.add: {"samvad_led": bool, "samvad_threshold": float} where samvad_led says whether this machine has a reply chooser to
     lead with; a call that asks for it without one is refused before it starts."""
     def provider() -> dict:
         return {"samvad_led": bool(chooser_available()), "default_samvad_led": True, "samvad_threshold": threshold()}  # (the call bar shows the switch ON by default; no chooser, no lead)
 
     def check(chosen: dict) -> str | None:
-        return "Samvad-led needs a reply chooser model, and this machine has none" if chosen.get("samvad_led") and not chooser_available() else None
+        return "Samvaad-led needs a Chuno (reply chooser) model, and this machine has none" if chosen.get("samvad_led") and not chooser_available() else None
 
     return provider, check
 
 
 def samvad_writes_options(available: Callable[[], bool], samvad_up: Callable[[], bool] | None = None, default_backend: Callable[[], str] | None = None,
                           versions: Callable[[], list[str]] | None = None):
-    """The "Samvad writes replies" switch for CallOptions.add: {"samvad_writes": bool (the writer's data files are there), "default_samvad_writes": the same}: on by default when it
+    """The "Samvaad writes replies" switch for CallOptions.add: {"samvad_writes": bool (the writer's data files are there), "default_samvad_writes": the same}: on by default when it
     can run, off when its data files are missing. A call that asks for it without them is refused before it starts."""
     def provider() -> dict:
         ok = bool(available())
         return {"samvad_writes": ok, "default_samvad_writes": ok,
-                "writer_backends": ["samvad", "sarvam"],  # "Reply writer: Samvad | Sarvam": samvad = Samvad's own model with Sarvam as its backup per turn, sarvam = Sarvam alone (both then the script line)
+                "writer_backends": ["samvad", "sarvam"],  # "Reply writer: Samvaad | Sarvam": samvad = Samvaad's own model with Sarvam as its backup per turn, sarvam = Sarvam alone (both then the script line)
                 "default_writer_backend": (default_backend() if default_backend else "sarvam"), "samvad_server_up": bool(samvad_up()) if samvad_up else None,
-                **({"writer_versions": list(versions()) if ok else []} if versions else {})}  # the Samvad writer adapter versions whose server answers now ("Writer version" dropdown, only when Samvad writes); a call may name one (writer_version) or leave the default
+                **({"writer_versions": list(versions()) if ok else []} if versions else {})}  # the Samvaad writer adapter versions whose server answers now ("Writer version" dropdown, only when Samvaad writes); a call may name one (writer_version) or leave the default
 
     def check(chosen: dict) -> str | None:
-        return "Samvad writes replies needs its data files (DATA_DIR/reply_writer/train.jsonl and curated.jsonl), and this machine has none" if chosen.get("samvad_writes") and not available() else None
+        return "Samvaad writes replies needs its data files (DATA_DIR/reply_writer/train.jsonl and curated.jsonl), and this machine has none" if chosen.get("samvad_writes") and not available() else None
 
     return provider, check
 

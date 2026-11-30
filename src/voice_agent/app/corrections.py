@@ -1,4 +1,4 @@
-"""Samvad corrections API (Track B):
+"""Samvaad corrections API (Track B):
     POST /api/calls/{call_id}/corrections {turn_index, kind: "move"|"intent", bot_line?, samvad_line?, right_line? | right_label?, note?, by} -> {id}   (status pending)
     GET  /api/samvad/corrections?status=pending|approved|rejected -> {corrections: [...]}   (newest first; no status = all)
     POST /api/samvad/corrections/{id} {status: approved|rejected, by} -> the row
@@ -27,7 +27,7 @@ class Correction(BaseModel):
     samvad_line: str | None = None
     right_line: str | None = None
     right_label: str | None = None
-    samvad_label: str | None = None  # intent: what Samvad read (the page sends it; kept in the context)
+    samvad_label: str | None = None  # intent: what Samvaad read (the page sends it; kept in the context)
     note: str | None = None
     by: str
 
@@ -90,7 +90,7 @@ def create_router(store: CorrectionStore, calls: CallStore, data_dir: str | Path
             if not body.right_line:
                 raise HTTPException(422, "a move correction needs right_line")
             if act_of(body.right_line, script_table((record.script or {}).get("version"))) is None:
-                raise HTTPException(422, f"{body.right_line!r} is not a line Samvad can learn")
+                raise HTTPException(422, f"{body.right_line!r} is not a line Samvaad can learn")
         else:
             if speaker != "customer":
                 raise HTTPException(422, "an intent correction is about a customer turn")
@@ -128,7 +128,7 @@ def create_router(store: CorrectionStore, calls: CallStore, data_dir: str | Path
 
     @router.post("/api/calls/{call_id}/train")
     def train_on_call(call_id: str):
-        """"Train on this call": retrain Samvad now on the corpus, the gold set and every approved correction, this call credited. Local, no paid call."""
+        """"Train on this call": retrain Samvaad now on the corpus, the gold set and every approved correction, this call credited. Local, no paid call."""
         if trainer is None:
             raise HTTPException(503, "per-call training is not available on this server")
         return trainer.request(call_id)

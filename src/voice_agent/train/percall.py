@@ -1,4 +1,4 @@
-"""Training per call (Track B): approving the corrections of a call (or "Train on this call") retrains Samvad's intent model locally, in the background.
+"""Training per call (Track B): approving the corrections of a call (or "Train on this call") retrains Samvaad's intent model locally, in the background.
 
     request(call_ids)  queue a run; calls asked for while a run is going are coalesced into the next one (one run at a time)
     A run = `nice -n 19 python -m voice_agent.train.run --corpus --prod-batches N --groups prev --gold-train 3 --corrections --experiment --parent <current>`:
@@ -141,7 +141,7 @@ class PerCallTrainer:
                     self._start()
 
     def _make_current(self, experiment: str, conn) -> None:
-        """The experiment becomes the release and intent-current.joblib; a Samvad bundle with the current reply chooser is made current."""
+        """The experiment becomes the release and intent-current.joblib; a Samvaad bundle with the current reply chooser is made current."""
         from voice_agent.train import bundle as bundles
 
         release = registry.cut_release(experiment, self.models_dir, conn) if not registry.is_release(experiment) else experiment

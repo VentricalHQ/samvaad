@@ -9,8 +9,8 @@ export function VersionChips({ script, family, hash, model, chooser, writer, lis
     v || dashes ? <StatusPill tone="neutral" className="normal-case" key={label}><span title={tip}>{label} <span className="tabular">{v ?? "—"}</span></span></StatusPill> : null;
   const a = chip(scriptFamilyName(family) ?? "Script", script, `${title ?? "The script version"}${hash ? ` · hash ${hash}` : ""}`);
   const b = chip(familyName("intent"), model, `${title ?? "The shadow model"}: it reads the customer's words and records a prediction, but never changes what the bot says`);
-  const d = bundle ? chip("Samvaad", bundle, bundleTip ?? "The Samvaad bundle (intent model + reply chooser)") : null;
-  const c = chooser ? chip(familyName("reply-chooser"), chooser, "The reply chooser: picks which line the bot says next") : null;
+  const d = bundle ? chip("Samvaad", bundle, bundleTip ?? "The Samvaad bundle (Samjho + Chuno)") : null;
+  const c = chooser ? chip(familyName("reply-chooser"), chooser, "Chuno: picks which line the bot says next") : null;
   const w = writer ? chip(familyName("reply-writer"), writer, "The Samvaad Likho that wrote this call's replies") : null;
   const l = listener ? chip(familyName("suno"), listener, "The Samvaad Suno that turned the customer's speech into text") : null;
   if (!a && !b && !c && !d && !w && !l) return null;

@@ -1,4 +1,4 @@
-"""Run Sarvam's writer (the same build_prompt, examples and checks a call with the toggle on uses) on the SAME moments as the Samvad model's evaluation (samvad-writer/gen.py), so the two are compared like with like.
+"""Run Sarvam's writer (the same build_prompt, examples and checks a call with the toggle on uses) on the SAME moments as the Samvaad model's evaluation (samvad-writer/gen.py), so the two are compared like with like.
 
     python -m voice_agent.reply_writer.eval_moments --rows /Users/.../samvad-writer/data/rows/rows_test.jsonl --n 60 --out .../sarvam_eval60.jsonl --cap-inr 2
 

@@ -1,4 +1,4 @@
-"""Samvad's own writer backend (TECH-91): a chat callable that talks to a local OpenAI-compatible server (mlx_lm.server loading Qwen3 + the LoRA adapter on the Mac host).
+"""Samvaad's own writer backend (TECH-91): a chat callable that talks to a local OpenAI-compatible server (mlx_lm.server loading Qwen3 + the LoRA adapter on the Mac host).
 
 local_chat(base_url) -> chat(messages) -> str, the same shape as nlu.interpreter.sarvam_chat, so the SamvadWriter, its checks, timeout and approved-line fallback are unchanged. The
 call costs ₹0 (no `prompt_tokens` are reported, which is what the writer's cost log reads) and the record says backend "samvad". Qwen3's thinking mode is switched off for every

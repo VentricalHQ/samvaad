@@ -113,6 +113,6 @@ def test_summary_shape_for_the_models_page(d):
     bundle.promote_bundle("2.0.0", d) if False else None
     existing, _ = registry.runs(d, None, "samvad")
     s = bundle.summary("2.0.0", existing["2.0.0"], "2.0.0", bundle.component_runs(d))
-    assert s["display"] == "Samvad 2.0.0 · candidate · current" and s["family"] == "samvad"
+    assert s["display"] == "Samvaad 2.0.0 · candidate · current" and s["family"] == "samvad"
     assert s["components"] == [{"family": "intent", "family_name": "Samvaad Samjho", "version": "2.0.0", "status": "stable"},
                                {"family": "reply-chooser", "family_name": "Samvaad Chuno", "version": "1.0.0", "status": "candidate"}]

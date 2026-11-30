@@ -1,8 +1,8 @@
-"""Offline calibration of Samvad's decision rule (threshold on the normalised score, margin over the next different score).
+"""Offline calibration of Samvaad's decision rule (threshold on the normalised score, margin over the next different score).
 
 For each held-out human turn (customer label -> the agent's move) the candidates are the line of the move the human made plus 1-3 other moves that a human also
 made after the same customer label in the training calls (the realistic alternatives), in random order: the controller's own pick is the first of them, so on
-average it agrees with the human 1/k of the time. For each (threshold, margin): coverage = the share of turns Samvad decides, precision = how often what it
+average it agrees with the human 1/k of the time. For each (threshold, margin): coverage = the share of turns Samvaad decides, precision = how often what it
 picks is the human's move; `controller` is the controller's own agreement on the same turns. Run: python -m voice_agent.train.calibrate [--script 5]."""
 import argparse
 import os

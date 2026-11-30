@@ -734,7 +734,7 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("b")
     sub.add_parser("backfill")
     sub.add_parser("migrate")
-    bp = sub.add_parser("bundle", help="Samvad bundles: one version for intent + reply chooser")
+    bp = sub.add_parser("bundle", help="Samvaad bundles: one version for Samjho (intent) + Chuno (reply chooser)")
     bsub = bp.add_subparsers(dest="bcmd", required=True)
     bsub.add_parser("list")
     bsub.add_parser("show").add_argument("version")
@@ -781,10 +781,10 @@ def main(argv: list[str] | None = None) -> int:
             elif args.bcmd == "show":
                 print(json.dumps(bundles.summary(resolve(args.version, existing), existing[resolve(args.version, existing)], current, comps), ensure_ascii=False, indent=1))
             elif args.bcmd == "create":
-                print("created Samvad", bundles.create_bundle(directory, args.intent, args.chooser, conn, args.note, args.first_version, args.writer, "major" if args.major else "minor" if args.minor else "patch" if args.patch else None, args.suno))
+                print("created Samvaad", bundles.create_bundle(directory, args.intent, args.chooser, conn, args.note, args.first_version, args.writer, "major" if args.major else "minor" if args.minor else "patch" if args.patch else None, args.suno))
             elif args.bcmd == "promote":
                 record = bundles.promote_bundle(args.version, directory, conn)
-                print(f"Samvad {record['version']} is current: intent {record['components']['intent']} + reply chooser {record['components']['reply-chooser']}"
+                print(f"Samvaad {record['version']} is current: Samjho {record['components']['intent']} + Chuno {record['components']['reply-chooser']}"
                       + (f" + reply writer {record['components']['reply-writer']} (adapter on the host)" if record["components"].get("reply-writer") else "")
                       + " (copy intent-current.joblib and reply-chooser-current.joblib to the pod's /data/models)")
             return 0

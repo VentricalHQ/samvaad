@@ -1,4 +1,4 @@
-"""Samvad-led mode: the reply chooser's top pick may replace the controller's next question, and nothing else. Every guardrail stays in the controller."""
+"""Samvaad-led mode: the reply chooser's top pick may replace the controller's next question, and nothing else. Every guardrail stays in the controller."""
 import copy
 
 import pytest
@@ -40,7 +40,7 @@ def ids(r):
 
 
 async def go(call, *texts):
-    """Says the texts; a decider is only active for the last turn (Samvad decides the question after it)."""
+    """Says the texts; a decider is only active for the last turn (Samvaad decides the question after it)."""
     decider, call.controller.decider = call.controller.decider, None
     call.start()
     r = None
@@ -110,7 +110,7 @@ async def test_the_pitch_check_is_never_replaced(tmp_path):
     call.start()
     call.controller.decider = picks("ask_bill")
     r = await call.say("haan")
-    assert ids(r) == ["intro"] and r.decided_by == "script"  # the greeting is never Samvad's either
+    assert ids(r) == ["intro"] and r.decided_by == "script"  # the greeting is never Samvaad's either
 
 
 async def test_a_disqualification_is_the_controllers_whatever_samvad_would_say(tmp_path):
@@ -139,7 +139,7 @@ async def test_a_detour_comes_back_to_the_controllers_question_not_samvads(tmp_p
     assert r.decided_by == "script" and ids(r)[-1] == "ask_timeline"
 
 
-# ------------------------------------------------------------ assist: Samvad reads what the rules and the model left as OTHER
+# ------------------------------------------------------------ assist: Samvaad reads what the rules and the model left as OTHER
 
 async def test_assist_reads_an_unknown_remark_but_never_overrides_what_was_understood(tmp_path):
     from voice_agent.nlu.types import Intent, Interpretation
@@ -153,12 +153,12 @@ async def test_assist_reads_an_unknown_remark_but_never_overrides_what_was_under
     call = make(tmp_path)
     await go(call, "haan", "haan", "haan")  # the timeline is asked next
     call.controller.assist = assist
-    await call.say("bas aise hi")  # nothing the rules or the model understand: Samvad is asked
+    await call.say("bas aise hi")  # nothing the rules or the model understand: Samvaad is asked
     assert calls and calls[0][1] == "timeline"
     said = next(t for t in reversed(call.record.turns) if t.speaker == "customer")
     assert said.intent == "objection" and said.detected == "think_later"
     calls.clear()
-    r = await call.say("panels कितने साल चलते हैं")  # a Q&A bank question: understood, never given to Samvad
+    r = await call.say("panels कितने साल चलते हैं")  # a Q&A bank question: understood, never given to Samvaad
     assert calls == [] and any(u.line_id.startswith("qa_") for u in r.utterances)
 
 
@@ -187,7 +187,7 @@ async def _quiet(call):
     return ids(await call.say("bas aise hi"))
 
 
-# ------------------------------------------------------------ Samvad is asked everywhere, but only picks among the next questions
+# ------------------------------------------------------------ Samvaad is asked everywhere, but only picks among the next questions
 
 async def test_samvad_is_asked_at_the_close_and_for_detours_but_only_to_be_logged(tmp_path):
     asked = []
@@ -210,7 +210,7 @@ async def test_samvad_is_asked_at_the_close_and_for_detours_but_only_to_be_logge
     assert asked and r.decided_by == "script" and not r.end_call and ids(r)[0].startswith(("qa_", "faq_", "deep_"))
 
 
-# ------------------------------------------------------------ Samvad-led: applied wherever there is a choice
+# ------------------------------------------------------------ Samvaad-led: applied wherever there is a choice
 
 def picks_with(first_id, score=0.9):
     """A decider that ranks `first_id` first with a normalised score; it also records what it was offered and writes the reading on the turn like the session does."""
@@ -230,7 +230,7 @@ async def test_samvad_picks_the_next_question_after_a_detour_answer_too(tmp_path
     d = picks_with("ask_meter")
     d.call = call
     call.controller.decider = d
-    r = await call.say("panels कितने साल चलते हैं")  # a detour answer, then the pending question: Samvad may pick another pending one
+    r = await call.say("panels कितने साल चलते हैं")  # a detour answer, then the pending question: Samvaad may pick another pending one
     assert ids(r)[0].startswith(("qa_", "faq_")) and ids(r)[-1] == "ask_meter" and r.decided_by == "samvad"
     stats = call.record.samvad
     assert stats["choices"] >= 1 and stats["applied"] >= 1 and 0 < stats["share"] <= 1

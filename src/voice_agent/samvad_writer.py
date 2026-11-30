@@ -1,6 +1,6 @@
-"""Samvad writes the words (TECH-91), behind a per-call toggle (default OFF). The controller still decides the STATE and the MOVE (disqualify, booking, goodbye, refusal, slot:
+"""Samvaad writes the words (TECH-91), behind a per-call toggle (default OFF). The controller still decides the STATE and the MOVE (disqualify, booking, goodbye, refusal, slot:
 all unchanged); at a moment where the call is answering the customer (a question, an objection, an ordinary answer with the next question pending) the WORDS come from here:
-the customer's label (Samvad's own reading) -> similar human replies -> reply_writer.prompt.build_prompt -> the call's Sarvam chat client, with a time limit -> reply_writer.checks.
+the customer's label (Samvaad's own reading) -> similar human replies -> reply_writer.prompt.build_prompt -> the call's Sarvam chat client, with a time limit -> reply_writer.checks.
 A reply that fails a check, is late or errors is NOT said: the session says the approved line the script had chosen, and the reason is logged on the turn.
 
 The class has the same `write(moves, record, ...)` shape as the retired Responder, so the session's existing live-line path (stream into TTS, fall back to the script) carries it."""
@@ -74,7 +74,7 @@ def data_paths(data_dir: str | Path | None) -> tuple[Path, Path]:
 
 
 def samvad_prompt_version() -> str:
-    """"0.3" (the default) or "0.4": which prompt form Samvad's own model is served with. Set SAMVAD_WRITER_PROMPT=0.4 only when the 0.4.0 adapter is the one served."""
+    """"0.3" (the default) or "0.4": which prompt form Samvaad's own model is served with. Set SAMVAD_WRITER_PROMPT=0.4 only when the 0.4.0 adapter is the one served."""
     return "0.4" if os.environ.get("SAMVAD_WRITER_PROMPT", "0.3").strip().startswith("0.4") else "0.3"
 
 
@@ -132,7 +132,7 @@ def _clean(raw: str | None) -> str:
     return " ".join(text.strip(" \"'`“”‘’*").split())
 
 
-# The moments Samvad's own model is offered: objections only. Its replies at answer, question, hurry and other moments were off topic or garbled, so those go straight to the backup
+# The moments Samvaad's own model is offered: objections only. Its replies at answer, question, hurry and other moments were off topic or garbled, so those go straight to the backup
 # (Sarvam, then the script line), exactly as backend=sarvam does.
 SAMVAD_LABELS = {"price", "trust", "competitor", "ask_family", "think_later", "not_interested", "roof_safety", "maintenance", "monsoon", "annoyance", "dnc"}
 
@@ -184,7 +184,7 @@ def samvad_may_write(label: str | None) -> bool:
     return label in SAMVAD_LABELS
 
 
-PRIMARY_TIMEOUT_S = 1.5  # (SAMVAD_PRIMARY_TIMEOUT_S overrides it per writer)  # Samvad's own model, when Sarvam is its backup: it answers in about a second on this Mac or the turn moves on
+PRIMARY_TIMEOUT_S = 1.5  # (SAMVAD_PRIMARY_TIMEOUT_S overrides it per writer)  # Samvaad's own model, when Sarvam is its backup: it answers in about a second on this Mac or the turn moves on
 
 
 _EMPATHY_OPENER = re.compile(r"^\W*(?:जी[,।]?\s+)?(?:मैं\s+)?समझ\s+(?:सकती|सकता|रही|रहा)\s+हूँ\s*[।,.!]?\s*")
@@ -205,9 +205,9 @@ class SamvadWriter:
                  primary_timeout_s: float | None = None, pre_attempts: list[dict] | None = None, approved: Any = None):
         """`chat(messages) -> str` is the call's chat client; `persona` is voice_agent.personas.Persona (name, gender, style).
 
-        The chain per written turn (TECH-91): `chat` first (Samvad's own model: the short prompt, `primary_timeout_s`); when it is late, errors or fails check_reply, `backup_chat` (Sarvam: the full prompt with
+        The chain per written turn (TECH-91): `chat` first (Samvaad's own model: the short prompt, `primary_timeout_s`); when it is late, errors or fails check_reply, `backup_chat` (Sarvam: the full prompt with
         call memory) for the same turn within what is left of `timeout_s` (the turn's total budget); when that fails too the approved script line is said. Without `backup_chat` it is one attempt (Sarvam only)
-        with the whole `timeout_s`. `pre_attempts` are attempts already made before the call (Samvad's server was down at call start): they are listed on every turn."""
+        with the whole `timeout_s`. `pre_attempts` are attempts already made before the call (Samvaad's server was down at call start): they are listed on every turn."""
         self.chat, self.backup_chat, self.persona, self.fact_sheet, self.timeout_s, self.index = chat, backup_chat, persona, fact_sheet, timeout_s, index
         self.primary_timeout_s = primary_timeout_s if primary_timeout_s is not None else float(os.environ.get("SAMVAD_PRIMARY_TIMEOUT_S", PRIMARY_TIMEOUT_S))
         self.pre_attempts = list(pre_attempts or [])
@@ -215,7 +215,7 @@ class SamvadWriter:
         self._prestart_note: dict | None = None  # what became of it, for the turn's last_meta
         self.speed: set[str] = set()  # the "experimental speed" switches this call asked for (SPEED_FLAGS)
         self.on_first_sentence: Callable[[str], None] | None = None  # first_sentence: told (on the event loop) when a stream has its first complete sentence
-        self.approved = approved  # ApprovedPool: the two approved replies shown to Samvad's own model ("adapt one"), as in its 0.3.0 training; None = the plain short prompt (0.2.0 and older)
+        self.approved = approved  # ApprovedPool: the two approved replies shown to Samvaad's own model ("adapt one"), as in its 0.3.0 training; None = the plain short prompt (0.2.0 and older)
         self.gender = persona.gender
         self.last_meta: dict | None = None  # what the last write did: {source, reason, backend_used, attempts, example_ids, ms, label}
 
@@ -225,7 +225,7 @@ class SamvadWriter:
         meta = {"source": source, "reason": reason, "example_ids": example_ids, "ms": int(1000 * (time.perf_counter() - t0)), "label": label, "backend": backend_of(chat),
                 "backend_used": used or ("script" if source == "fallback" else backend_of(chat)), "attempts": [*self.pre_attempts, *(attempts or [])]}  # which model wrote the reply, and every attempt before it
         if getattr(self.chat, "writer_version", None):
-            meta |= {"writer_version": self.chat.writer_version, "writer_url": self.chat.writer_url}  # which adapter server this call's Samvad writer used (A/B per call)
+            meta |= {"writer_version": self.chat.writer_version, "writer_url": self.chat.writer_url}  # which adapter server this call's Samvaad writer used (A/B per call)
         if spent:  # the tokens the chat call used (as the client reports them) and what they cost
             tokens_in, tokens_out = spent.get("prompt_tokens") or 0, (spent.get("completion_tokens") or 0)
             meta |= {"tokens_in": tokens_in, "tokens_out": tokens_out, "cost_inr": round(tokens_in * LLM_IN_PER_TOKEN + tokens_out * LLM_OUT_PER_TOKEN, 5)}
@@ -260,7 +260,7 @@ class SamvadWriter:
         return live_label(turn.intent, turn.detected) if turn is not None else None
 
     async def _attempt(self, chat: Any, timeout: float, record: Any, label: str | None, context: list[dict], examples: list[dict], pending: str | None) -> tuple[str | None, str | None, list[str], dict | None]:
-        """One try with one chat model: (the reply or None, why not, the example ids, the tokens used). Samvad's own model gets the SHORT prompt it was fine-tuned on (no rules, no examples, no
+        """One try with one chat model: (the reply or None, why not, the example ids, the tokens used). Samvaad's own model gets the SHORT prompt it was fine-tuned on (no rules, no examples, no
         guard text); any other chat model gets the plain rules, the examples as turns and the call memory."""
         raw, reason, example_ids, spent, previous = await self._gen(chat, timeout, record, label, context, examples, pending)
         if raw is None:

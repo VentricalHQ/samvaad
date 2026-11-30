@@ -66,7 +66,7 @@ class CallStore:
                              "score": d.get("lead_score"), "mode": d.get("mode") or "script",
                              "callback_label": (d.get("fields") or {}).get("callback_label"),
                              "callback_at": (d.get("fields") or {}).get("callback_at"),
-                             "writer_version": (d.get("models") or {}).get("writer_version")})  # the Samvad writer adapter version that wrote on the call (A/B), None = the default server or no Samvad writer
+                             "writer_version": (d.get("models") or {}).get("writer_version")})  # the Samvaad writer adapter version that wrote on the call (A/B), None = the default server or no Samvaad writer
             except Exception as exc:  # a corrupt record must not break the history page
                 log.warning("skipping unreadable call record %s: %r", path, exc)
                 continue

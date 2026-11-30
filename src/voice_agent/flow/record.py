@@ -38,7 +38,7 @@ class Turn:
     stt_fallback: dict | None = None  # customer turns heard by Sarvam although the call's listener is Suno: {text, reason (low_confidence | language), suno_text, suno_confidence, audio_s, ms}
     stt_confidence: dict | None = None  # customer turns heard by Suno: {mean, min, tokens} (CTC probabilities)
     stt_ms: int | None = None  # customer turns: from the end of the speech (the endpointer's speech-ended) to the final transcript
-    writer: dict | None = None  # Samvad writes replies: {source: written|fallback, reason, example_ids, ms, label} for the turn the writer was asked about
+    writer: dict | None = None  # Samvaad writes replies: {source: written|fallback, reason, example_ids, ms, label} for the turn the writer was asked about
     generated: bool = False  # Natural mode: the responder wrote this bot turn's text
     fallback: bool = False  # Natural mode: the responder fell back to the scripted line for this turn
     intent: str | None = None  # customer turns: what the controller took this for (answer, objection, question, dont_know, other...)
@@ -75,15 +75,15 @@ class CallRecord:
     generated_turns: int = 0  # Natural mode: bot turns the responder worded
     fallback_turns: int = 0  # Natural mode: bot turns that fell back to the scripted line
     script: dict[str, str] | None = None  # which script ran: {version, hash, questions_hash, objections_hash}
-    writer_cost_inr: float = 0.0  # Samvad writes replies: what the writer's chat calls cost on this call (also part of cost_inr)
+    writer_cost_inr: float = 0.0  # Samvaad writes replies: what the writer's chat calls cost on this call (also part of cost_inr)
     writer_turns: int = 0  # ... and how many bot turns the writer was asked about
     writer_used: dict[str, int] = field(default_factory=dict)  # ... and who said them: {"samvad": n, "sarvam": n, "script": n} (the call summary's shares)
-    samvad: dict | None = None  # Samvad-led: {choices, applied, share}: the turns with a real choice and how many of them Samvad decided
+    samvad: dict | None = None  # Samvaad-led: {choices, applied, share}: the turns with a real choice and how many of them Samvaad decided
     persona: str | None = None  # who spoke on this call (a persona id) and the name it went by
     persona_version: str | None = None  # the Bots-tab version of the persona that spoke ("yaml": the file in content/personas/)
     agent_name: str | None = None
     listener: dict[str, Any] | None = None  # which listener heard this call: {requested, used: "sarvam"|"suno", reason} (reason when Suno was asked for and Sarvam's STT was used instead)
-    models: dict[str, Any] | None = None  # the Samvad models this call ran with: {bundle, intent, chooser} versions (Track B)
+    models: dict[str, Any] | None = None  # the Samvaad models this call ran with: {bundle, intent, chooser} versions (Track B)
     turn_taking: dict[str, Any] | None = None  # {stt_silence_ms, backchannel}: how this call took turns (Track B), for comparing settings
     app_settings: dict[str, Any] | None = None  # the effective Settings-page values this call ran with (the defaults, with what the call chose on top)
     speculative: dict[str, Any] | None = None  # TTS made ahead of need, in characters and ₹ (all of it is in cost_inr): {chars, cost_inr, guess_chars, guess_cost_inr, wasted_guess_*}

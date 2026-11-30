@@ -1,4 +1,4 @@
-"""Samvad in the decision path (Track B): the two things the call flow may ask of the models while a call is going on, both synchronous and fast.
+"""Samvaad in the decision path (Track B): the two things the call flow may ask of the models while a call is going on, both synchronous and fast.
 
 choose(chooser, candidates, context, threshold, script_version) -> (id, score, guess)
     The reply chooser's pick among the candidate line ids the controller offers (the controller's own pick first). When it is not sure (the customer's label
@@ -78,7 +78,7 @@ def allowed_at(label: str, stage: str | None) -> bool:
     return only is None or stage in only
 
 
-# What each label is about, in words a customer would recognise, for the clarifying question when Samvad is unsure ("माफ़ कीजिए, आप price के बारे में कह रहे हैं?")
+# What each label is about, in words a customer would recognise, for the clarifying question when Samvaad is unsure ("माफ़ कीजिए, आप price के बारे में कह रहे हैं?")
 CLARIFY_TOPIC = {"price": "price", "think_later": "थोड़ा समय लेकर सोचने", "trust": "company के भरोसे", "roof_safety": "छत की safety", "monsoon": "बारिश", "maintenance": "maintenance",
                  "competitor": "दूसरी कंपनी", "not_interested": "अभी interest न होने", "callback": "बाद में call करने", "question": "कुछ पूछने", "hurry": "जल्दी में होने",
                  "annoyance": "बार-बार call आने", "repeat": "बात दोबारा सुनने", "hold": "कुछ देर रुकने", "dnc": "call बंद करने", "wrong_person": "गलत नंबर"}
@@ -94,7 +94,7 @@ def clarify_question(candidates: list[dict]) -> str | None:
 def assist(model, text: str, context: dict, stage: str | None, min_conf: float = DEFAULT_MIN_CONF, thresholds: dict | None = None) -> dict | None:
     """`context`: prev, prev_customer, stage, topic, summary (what the model was trained to use; missing keys are fine).
 
-    With `thresholds` (precision.py: {label: {threshold}}, a label without a threshold is never acted on) the reading is PRECISION-FIRST: below its label's threshold Samvad does
+    With `thresholds` (precision.py: {label: {threshold}}, a label without a threshold is never acted on) the reading is PRECISION-FIRST: below its label's threshold Samvaad does
     not guess. It returns {"unsure": True, "intent": None, "label": "unsure", "candidates": [top two {label, intent, detected, confidence}], "clarify": <the question>, ...} and
     the controller asks that one short question instead of answering. "other" and "answer" never need a clarification. None when the model has nothing to say at all."""
     if model is None or not (text or "").strip():

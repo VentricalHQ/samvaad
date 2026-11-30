@@ -423,9 +423,9 @@ class LLMDisabled(RuntimeError):
 
 
 def disabled_chat() -> Callable[[list[dict]], str]:
-    """A chat that never calls anything: used where a call must not touch Sarvam's chat API (the Samvad brain: the interpreter falls back to the parsers and Samvad's own models)."""
+    """A chat that never calls anything: used where a call must not touch Sarvam's chat API (the Samvaad brain: the interpreter falls back to the parsers and Samvaad's own models)."""
     def disabled(messages: list[dict]) -> str:
-        raise LLMDisabled("this call uses Samvad's own models: no Sarvam chat call is made here")
+        raise LLMDisabled("this call uses Samvaad's own models: no Sarvam chat call is made here")
 
     disabled.last_meta = None
     disabled.model_name = "disabled"
@@ -434,8 +434,8 @@ def disabled_chat() -> Callable[[list[dict]], str]:
 
 
 def llm_enabled() -> bool:
-    """False when SARVAM_LLM is off/0/false/no: the calls then use Sarvam for speech-to-text and text-to-speech ONLY (the NLU interpreter falls back to the parsers and Samvad's
-    own models, the post-call review and the suggestion tools are unavailable, and the writer is Samvad's own)."""
+    """False when SARVAM_LLM is off/0/false/no: the calls then use Sarvam for speech-to-text and text-to-speech ONLY (the NLU interpreter falls back to the parsers and Samvaad's
+    own models, the post-call review and the suggestion tools are unavailable, and the writer is Samvaad's own)."""
     import os
 
     return os.environ.get("SARVAM_LLM", "on").strip().lower() not in ("off", "0", "false", "no")

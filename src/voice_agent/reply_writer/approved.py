@@ -1,4 +1,4 @@
-"""Approved replies for a moment (TECH-91): what Samvad's own model is shown as "adapt one of these", byte-exact with the 0.3.0 training prompt (samvad-writer/build4.py).
+"""Approved replies for a moment (TECH-91): what Samvaad's own model is shown as "adapt one of these", byte-exact with the 0.3.0 training prompt (samvad-writer/build4.py).
 
 Pool per label: the approved library replies (library_items: status approved, kind rebuttal or reassure, type == label, persona NULL or the persona's id, in position order); when there are none,
 the satisfied concern replies for that topic that pass check_reply and are at most 20 words. Score: Jaccard over the lowercase word sets of the customer's last turn and each candidate; the top two by

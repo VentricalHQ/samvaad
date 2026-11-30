@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--dropout", type=float, default=0.2)
     ap.add_argument("--prod-batches", type=int, help="with --corpus: also use production call batches 1..N (source prod_ozonetel; quality tags kept)")
     ap.add_argument("--prod-weight", type=int, default=1, help="with --prod-batches: count each production-call row this many times in training")
-    ap.add_argument("--corrections", action="store_true", help="also train on the approved Samvad intent corrections (source 'correction')")
+    ap.add_argument("--corrections", action="store_true", help="also train on the approved Samvaad intent corrections (source 'correction')")
     ap.add_argument("--concerns", help="the concern_replies export: real customer objections/questions with a topic, as labelled rows (needs --corpus)")
     ap.add_argument("--concerns-holdout", type=float, default=0.2, help="with --concerns: this share of the concern calls (and the corpus test calls) is held out of training and measured on")
     ap.add_argument("--no-concern-rows", action="store_true", help="with --concerns: hold the calls out but add no concern rows (the baseline to compare against)")
@@ -202,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
         extra = [r for r in intent_rows(CorrectionStore(data_dir)) if normalize(r["text"]) not in frozen]  # a turn that became gold is not trained on
         correction_calls = sorted({str(r["call_id"]) for r in extra if r.get("call_id")})
         rows += extra
-        sources.append({"name": "approved Samvad corrections", "rows": len(extra), "hash": content_hash(extra) if extra else None})
+        sources.append({"name": "approved Samvaad corrections", "rows": len(extra), "hash": content_hash(extra) if extra else None})
         print(f"approved intent corrections: {len(extra)} rows added")
     correction_calls = locals().get("correction_calls", [])
     gold_fit, opus_fit = [], []

@@ -86,7 +86,7 @@ def _json(path: Path) -> dict:
 
 
 def _bundle_options(directory: Path) -> dict | None:
-    """The Samvad bundles selectable on this machine (their intent file is here): stable first, newest first within a status. None without a bundle registry."""
+    """The Samvaad bundles selectable on this machine (their intent file is here): stable first, newest first within a status. None without a bundle registry."""
     registry_ = _json(directory / "registry-samvad.json")
     bundles = registry_.get("runs") or {}
     if not bundles:
@@ -107,7 +107,7 @@ def _bundle_options(directory: Path) -> dict | None:
 
 
 def resolve_call_models(version: str | None = None, directory: Path | None = None) -> dict:
-    """{bundle, intent, chooser, writer} versions for a call: a Samvad bundle version names both components; a plain intent version names just the intent
+    """{bundle, intent, chooser, writer} versions for a call: a Samvaad bundle version names both components; a plain intent version names just the intent
     (the chooser is then the current one); no version means the current bundle, if there is one."""
     directory = directory or models_directory()
     registry_ = _json(directory / "registry-samvad.json")
@@ -229,7 +229,7 @@ def turns_agreement(turns) -> dict:
 
 def live_agreement_by_version(records, script: str | None = None) -> list[dict]:
     """What the shadow models said on real saved calls, per model version: the intent reading against the controller's decision and the chooser's
-    pick against the controller's. A call that ran with a Samvad bundle counts under the bundle (family "samvad"); an older call under the
+    pick against the controller's. A call that ran with a Samvaad bundle counts under the bundle (family "samvad"); an older call under the
     component's own version (family "intent" or "reply-chooser"). `script`: only calls that ran this script version (CallRecord.script["version"]).
     [{version, family, calls, since (ISO UTC), intent: {n, agree, pct}|None, chooser: {n, agree, pct, guessing}|None}], newest first."""
     from datetime import datetime, timezone

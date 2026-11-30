@@ -50,11 +50,11 @@ class Reply:
     locked: bool = False  # some utterance must be spoken verbatim: Natural mode must not reword this reply
     branch: str = ""  # which kind of move this reply is: hook, ask, re-ask, faq, faq-miss, rebuttal, close, callback, hold, silent, end:<outcome>
     candidates: list[str] = field(default_factory=list)  # approved line ids the controller could say now: what it said, then the questions still pending
-    decided_by: str = "script"  # "samvad" when the reply chooser's pick replaced the controller's question (Samvad-led mode)
+    decided_by: str = "script"  # "samvad" when the reply chooser's pick replaced the controller's question (Samvaad-led mode)
 
 
 class Unsure:
-    """What the assist hook returns when Samvad is not sure (precision-first): the model's top two readings, [{label, intent, detected, confidence}], best first."""
+    """What the assist hook returns when Samvaad is not sure (precision-first): the model's top two readings, [{label, intent, detected, confidence}], best first."""
 
     def __init__(self, candidates: list[dict]):
         self.candidates = candidates
@@ -496,11 +496,11 @@ class Controller:
         self._scan, self._ordered, self._loop, self._pitch_open = list(SCAN), False, False, False
         self._later_pending = self._later_asked = False  # "can I call you some time later?" asked after a second not-interested (once), and waiting for the answer
         self.live_transfer = False  # a real transfer to a person exists (LIVE_TRANSFER): until then a "handover" is an expert callback, never a hang-up
-        self.assist = None  # Samvad-led mode: (text, stage) -> an Interpretation for a remark the rules and the language model left as OTHER, or None
-        self.decider = None  # Samvad-led mode: reply -> the chooser's reading of the controller's candidates (or None); the controller applies it within its guardrails
+        self.assist = None  # Samvaad-led mode: (text, stage) -> an Interpretation for a remark the rules and the language model left as OTHER, or None
+        self.decider = None  # Samvaad-led mode: reply -> the chooser's reading of the controller's candidates (or None); the controller applies it within its guardrails
         self.decide_threshold = 0.7  # the chooser's top score needed to replace the controller's question
         self._turn_prev = "identity"
-        self._unsure, self._clarified = None, set()  # Samvad's last "not sure" reading, and the topics already asked about (once each)
+        self._unsure, self._clarified = None, set()  # Samvaad's last "not sure" reading, and the topics already asked about (once each)
         self._refusal_offered, self._wrong_signals, self._turn_text = False, 0, ""  # a clear no: the callback is offered once; "wrong number" said so far
         self._concern_now: tuple[str, int] | None = None  # (concern topic, how many times) when this turn's reply is a concern's reply
         self._deep_said: set[str] = set()  # concern topics whose deeper reply was already said (chosen as the first reply)
@@ -842,7 +842,7 @@ class Controller:
         if n == 1:
             return None
         if n == 2 and topic in self._deep_said:
-            return None  # the deeper reply was said first (Samvad's choice): the usual one now, never the same twice
+            return None  # the deeper reply was said first (Samvaad's choice): the usual one now, never the same twice
         deep = f"deep_{topic}"
         if n == 2 and self._script_has(deep):
             self._turn_excused = True
@@ -876,7 +876,7 @@ class Controller:
         return self._handover(text)
 
     def _clarify(self, prev: str) -> "Reply | None":
-        """Samvad is not sure what the customer meant: ONE short question built from its top two readings ("आप price के बारे में पूछ रहे हैं या visit के?"), at most once per topic.
+        """Samvaad is not sure what the customer meant: ONE short question built from its top two readings ("आप price के बारे में पूछ रहे हैं या visit के?"), at most once per topic.
         Never on a clear no, abuse, a wrong number, a stop request or a language request (the rules decide those before this point and win), never in the middle of a confirmation,
         tenant flow, hold, callback, close or the pitch. The customer's answer is then read as usual."""
         from voice_agent.train.samvad import CLARIFY_TOPIC
@@ -1054,12 +1054,12 @@ class Controller:
         return reply
 
     def _pending_asks(self) -> dict[str, str]:
-        """{question line id: stage} for every item still to be asked (read-only): what Samvad may pick between. Never the pitch."""
+        """{question line id: stage} for every item still to be asked (read-only): what Samvaad may pick between. Never the pitch."""
         r, f, out = self.record, self.record.fields, {}
         flags = list(r.flags)
         try:
             for stage in self._scan:
-                if stage in ("identity", "opening", "interest", "pitch") or self._status(stage) != "ask":  # (the greeting and the pitch are never Samvad's)
+                if stage in ("identity", "opening", "interest", "pitch") or self._status(stage) != "ask":  # (the greeting and the pitch are never Samvaad's)
                     continue
                 if stage in ("roof_type", "roof_area") and "roof_type" not in f and "roof_area_sqft" not in f:
                     out["ask_roof_combo"] = "roof_type"
@@ -1074,12 +1074,12 @@ class Controller:
         return out
 
     def _take_pick(self, reply: "Reply") -> "Reply":
-        """Samvad-led mode: wherever the flow has a choice between approved lines, Samvad's pick is APPLIED when it clears the threshold and margin (Track B's decide()):
+        """Samvaad-led mode: wherever the flow has a choice between approved lines, Samvaad's pick is APPLIED when it clears the threshold and margin (Track B's decide()):
         - the next question: any other pending item (a detour answer, a concern reply or a ladder step is followed by the pending question too);
         - a concern's reply: the usual answer or its deeper one (deep_<topic>), never one already said.
-        Below the threshold the script's own reply stands and the reading says why (blocked_by). The hard rules stay above Samvad: only lines that exist in the script for this
+        Below the threshold the script's own reply stands and the reading says why (blocked_by). The hard rules stay above Samvaad: only lines that exist in the script for this
         state; never in the middle of a confirmation, tenant flow, hold, day question or the pitch; a slot in progress stays a slot and the visit is not offered before the gates
-        are through; the callback, handover, disqualification, refusal and goodbye lines are never Samvad's to pick; the booking is never at risk."""
+        are through; the callback, handover, disqualification, refusal and goodbye lines are never Samvaad's to pick; the booking is never at risk."""
         r = self.record
         if reply.end_call or self._confirm or self._tenant or r.hold or self._asking_day or self._pitch_open or self._cb_pending or not self._v2:
             return reply
@@ -1095,7 +1095,7 @@ class Controller:
                 alternatives |= {deep, usual}
                 reply.candidates = list(dict.fromkeys([*reply.candidates, deep]))
         if len(alternatives) < 2:
-            if len(reply.candidates) >= 2:  # no real choice here (the close, a callback or ladder rung): Samvad is asked for the log only
+            if len(reply.candidates) >= 2:  # no real choice here (the close, a callback or ladder rung): Samvaad is asked for the log only
                 try:
                     self.decider(reply)
                     self._mark_pick(False, "no_alternative", counted=False)
@@ -1149,8 +1149,8 @@ class Controller:
         return reply
 
     def _mark_pick(self, applied: bool, blocked_by: str | None, counted: bool = True) -> None:
-        """On the customer turn's chooser reading: was Samvad's pick applied, and if not, which guardrail or rule held it back (for the console). A turn with a real choice counts
-        toward the call's share of decisions Samvad made (record.samvad)."""
+        """On the customer turn's chooser reading: was Samvaad's pick applied, and if not, which guardrail or rule held it back (for the console). A turn with a real choice counts
+        toward the call's share of decisions Samvaad made (record.samvad)."""
         turn = next((t for t in reversed(self.record.turns) if t.speaker == "customer"), None)
         if turn is not None and isinstance(turn.chooser, dict):
             turn.chooser["applied"], turn.chooser["blocked_by"] = applied, blocked_by
@@ -2669,7 +2669,7 @@ class Controller:
             result = replace(result, intent=Intent.OBJECTION, fields={**result.fields, **parsed_objection.fields})
         self._unsure = None
         if self.assist is not None and result.intent == Intent.OTHER and parsed_objection is None:
-            try:  # Samvad reads what the rules and the model did not understand (never over a DNC, wrong number, language or Q&A answer: those are not OTHER)
+            try:  # Samvaad reads what the rules and the model did not understand (never over a DNC, wrong number, language or Q&A answer: those are not OTHER)
                 heard = self.assist(text, r.stage)
                 if isinstance(heard, Unsure):
                     self._unsure = heard  # not sure: at most one short question (see _clarify), the answer is then read as usual

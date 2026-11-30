@@ -1,10 +1,10 @@
-"""Harsh simulated calls for Samvad's reply writer (TECH-91), all local and ₹0.
+"""Harsh simulated calls for Samvaad's reply writer (TECH-91), all local and ₹0.
 
     python -m voice_agent.sim.harsh --n 28                 # run N calls over evals/sim_personas_harsh.yaml and print the rates and failures
     python -m voice_agent.sim.harsh --setup pkg.mod:func   # func(controller) is called on each call's controller before it starts (how a writer is attached)
 
 The customer is a rule-based HarshCustomer (no model): it says its persona's `ladder` lines in order, and answers from `on_push` when the bot keeps selling after a
-no or during a rant. The interpreter is local too: the controller's own rules, then (if a model file is there) Samvad's intent model. For each call it reports whether
+no or during a rant. The interpreter is local too: the controller's own rules, then (if a model file is there) Samvaad's intent model. For each call it reports whether
 the bot replies were written by the writer or fell back to the approved line, every check_reply failure, and the harsh-call verdict (grade_harsh)."""
 import argparse
 import asyncio
@@ -103,7 +103,7 @@ class HarshCustomer:
 
 
 def local_interpreter(model_path: Path | None = None):
-    """An interpreter without a paid call: Samvad's intent model reads what the rules leave as OTHER (dnc and wrong number allowed, unlike live, where only the LLM may say them)."""
+    """An interpreter without a paid call: Samvaad's intent model reads what the rules leave as OTHER (dnc and wrong number allowed, unlike live, where only the LLM may say them)."""
     from voice_agent.nlu.types import Intent, Interpretation, Sentiment
     from voice_agent.train import samvad
     from voice_agent.train.shadow import load_shadow
@@ -221,7 +221,7 @@ class WriterTextCall(TextCall):
 
 
 def make_writer(meter: "SpendMeter", backend: str = "sarvam", url: str | None = None):
-    """The real writer: Sarvam's chat (₹ metered and capped) or Samvad's own local model (₹0, `url` = the mlx server): the same persona, fact sheet, checks and fallback a call with the toggle on uses."""
+    """The real writer: Sarvam's chat (₹ metered and capped) or Samvaad's own local model (₹0, `url` = the mlx server): the same persona, fact sheet, checks and fallback a call with the toggle on uses."""
     from voice_agent.config import load_settings
     from voice_agent.nlu.interpreter import sarvam_chat
     from voice_agent.nlu.responder import load_fact_sheet
@@ -229,7 +229,7 @@ def make_writer(meter: "SpendMeter", backend: str = "sarvam", url: str | None = 
     from voice_agent.samvad_writer import SamvadWriter, load_index
 
     settings = load_settings()
-    if backend == "chain":  # as a call with writer_backend=samvad: Samvad's own model first (1.5 s), Sarvam (metered and capped) as its backup, then the script line
+    if backend == "chain":  # as a call with writer_backend=samvad: Samvaad's own model first (1.5 s), Sarvam (metered and capped) as its backup, then the script line
         from voice_agent.reply_writer.local_chat import local_chat
 
         primary = local_chat(url, max_tokens=60, temperature=0.0, timeout_s=3.0)
@@ -301,7 +301,7 @@ def load_script(path: Path | None):
 
 
 def wait_for_idle(health_url: str | None, poll_s: float = 5.0, max_wait_s: float = 1800.0, say=print) -> None:
-    """Before a call: if the console shows a call in progress (GET /api/health active_call), wait until it ends (the local Samvad server is shared with it). Unreadable = idle."""
+    """Before a call: if the console shows a call in progress (GET /api/health active_call), wait until it ends (the local Samvaad server is shared with it). Unreadable = idle."""
     if not health_url:
         return
     import urllib.request
@@ -414,7 +414,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--script", type=Path, default=SCRIPT if SCRIPT.exists() else None, help="the line library yaml the calls run (default: content/v8, Pari's current)")
     ap.add_argument("--writer", action="store_true", help="attach the REAL reply writer (Sarvam chat, PAID, capped by --cap-inr); without it the scripted controller runs alone")
-    ap.add_argument("--backend", choices=["sarvam", "samvad", "chain"], default="sarvam", help="with --writer: Sarvam's chat (paid), Samvad's own local model (₹0), or the chain: Samvad first, Sarvam as its backup")
+    ap.add_argument("--backend", choices=["sarvam", "samvad", "chain"], default="sarvam", help="with --writer: Sarvam's chat (paid), Samvaad's own local model (₹0), or the chain: Samvaad first, Sarvam as its backup")
     ap.add_argument("--url", help="with --backend samvad: the local mlx server (default SAMVAD_WRITER_URL)")
     ap.add_argument("--health-url", help="before each call wait while this /api/health shows an active call (e.g. http://localhost:9305/api/health)")
     ap.add_argument("--cap-inr", type=float, default=10.0, help="stop when the writer's Sarvam spend (estimated) reaches this")

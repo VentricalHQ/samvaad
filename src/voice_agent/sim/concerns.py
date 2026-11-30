@@ -1,5 +1,5 @@
 """Replay the real customer concerns (objections and questions from the training calls, masked) through the controller offline: rules and the Q&A bank, the language model off,
-Samvad's intent assist on when a model is loaded. Per topic: RECOGNISED (the controller took it for that topic), REPLIED (an approved reply, not "noted for the expert" or a re-ask)
+Samvaad's intent assist on when a model is loaded. Per topic: RECOGNISED (the controller took it for that topic), REPLIED (an approved reply, not "noted for the expert" or a re-ask)
 and how often the reply is the approach that satisfied customers most (blueprint §12). Read-only on Postgres (concern_replies, call_turns, turn_labels).
 
     python -m voice_agent.sim.concerns --script 5.0.1=content/v5/lead_qualification.yaml --script 7.0.0=content/v7/lead_qualification.yaml [--md data/concern_eval.md]
@@ -133,7 +133,7 @@ def report(summaries: dict[str, dict], clean: dict[str, dict] | None = None) -> 
     names = list(summaries)
     topics = sorted({t for s in summaries.values() for t in s}, key=lambda t: -max(s.get(t, {"n": 0})["n"] for s in summaries.values()))
     pct = lambda a, b: "-" if not b else f"{100 * a / b:.0f}%"  # noqa: E731
-    out = ["# Real customer concerns replayed through the controller (rules + Q&A bank" + (", Samvad assist on" if os.environ.get("_ASSIST_ON") else ", Samvad assist off") + ", no language model)", ""]
+    out = ["# Real customer concerns replayed through the controller (rules + Q&A bank" + (", Samvaad assist on" if os.environ.get("_ASSIST_ON") else ", Samvaad assist off") + ", no language model)", ""]
     for name in names:
         s = summaries[name]
         n = sum(t["n"] for t in s.values())

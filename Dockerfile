@@ -21,7 +21,7 @@ COPY content ./content
 COPY scripts ./scripts
 COPY --from=console /build/console/dist /app/console-dist
 
-# Training (per-call Samvad training, train.run) runs in this image: scikit-learn, numpy, joblib and psycopg are in pyproject's base dependencies and `nice`
+# Training (per-call Samvaad training, train.run) runs in this image: scikit-learn, numpy, joblib and psycopg are in pyproject's base dependencies and `nice`
 # is in coreutils. TRAINER_HOST=pod lets it change releases and the current model in the shared registry; a run anywhere else may only add experiment records.
 ENV TRAINER_HOST=pod \
     CONSOLE_DIST=/app/console-dist \

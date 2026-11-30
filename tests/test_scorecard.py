@@ -67,7 +67,7 @@ def test_question_order_is_measured_against_the_blueprint():
 
 def test_a_samvad_led_call_is_recognised_and_its_share_counted():
     c = scorecard.call_scorecard(record(led=True))
-    assert c["samvad_led"] is True and c["metrics"]["samvad_share"] == pytest.approx(1 / 3, abs=0.001)  # of the six replies, the first line of two was Samvad's
+    assert c["samvad_led"] is True and c["metrics"]["samvad_share"] == pytest.approx(1 / 3, abs=0.001)  # of the six replies, the first line of two was Samvaad's
 
 
 def test_an_empty_or_one_sided_call_does_not_crash():

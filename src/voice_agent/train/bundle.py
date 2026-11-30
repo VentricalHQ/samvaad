@@ -1,4 +1,4 @@
-"""Samvad bundles: one version for the whole product. "Samvad 2.0.0" = {intent: 2.0.0, reply-chooser: 1.0.0}.
+"""Samvaad bundles: one version for the whole product. "Samvaad 2.0.0" = {intent: 2.0.0, reply-chooser: 1.0.0}.
 
 The two components keep their own versions internally; a bundle is what is current, stable and selectable per call. Its version is computed from its
 parent bundle by the rule in compute_bundle_version (README.md): PATCH by default, MINOR (--minor) and MAJOR (--major) only when asked for. Stored in registry-samvad.json (and model_runs
@@ -67,7 +67,7 @@ def bundle_changelog(record: dict, parent: dict | None, comps: dict[str, dict], 
             changed.append({"family": family, "family_name": registry.FAMILY_NAMES.get(family), "from": old, "to": version, "summary": changelog.get("summary")})
     intent_now, intent_old = (comps["intent"].get(record["components"]["intent"]) or {}), (comps["intent"].get(((parent or {}).get("components") or {}).get("intent")) or {})
     metrics = metric_deltas(intent_now, intent_old) if parent else {}
-    summary = "first Samvad release" if not parent else "; ".join(f"{c['family_name']} {c['from']} -> {c['to']}" + (f" ({c['summary']})" if c["summary"] else "") for c in changed)
+    summary = "first Samvaad release" if not parent else "; ".join(f"{c['family_name']} {c['from']} -> {c['to']}" + (f" ({c['summary']})" if c["summary"] else "") for c in changed)
     return {"summary": summary, "parent": (parent or {}).get("version"), "components_changed": changed, "metrics": metrics, "notes": note or None,
             "data": {"added": None, "removed": None, "by_source": None, "note": "see the components' own changelogs"}, "features": [], "labels": {"added": [], "removed": []},
             "fixes": [], "unknowns": []}
@@ -76,7 +76,7 @@ def bundle_changelog(record: dict, parent: dict | None, comps: dict[str, dict], 
 def create_bundle(directory: Path, intent: str, chooser: str, conn=None, note: str = "", first_version: str | None = None, writer: str | None = None, bump: str | None = None, suno: str | None = None) -> str:
     """Register a bundle of two component releases. The version is computed from the parent bundle (the highest); `first_version` is only for the
     very first bundle (history), and anything else that differs from the computed version is refused."""
-    registry.require_pod(conn, "create a Samvad bundle")
+    registry.require_pod(conn, "create a Samvaad bundle")
     comps = component_runs(directory, conn)
     components = {}
     for family, wanted in (("intent", intent), ("reply-chooser", chooser)):
@@ -106,7 +106,7 @@ def create_bundle(directory: Path, intent: str, chooser: str, conn=None, note: s
 
 def promote_bundle(version: str, directory: Path, conn=None) -> dict:
     """Make a bundle current: its components become the current intent model and the current reply chooser (the files the pod loads)."""
-    registry.require_pod(conn, "make a Samvad bundle current")
+    registry.require_pod(conn, "make a Samvaad bundle current")
     existing, _ = _all(directory, conn)
     version = registry.resolve(version, existing)
     record = existing[version]
@@ -128,7 +128,7 @@ def summary(version: str, record: dict, current: str | None, comps: dict[str, di
     parts = [{"family": f, "family_name": registry.FAMILY_NAMES.get(f), "version": v,
               "status": registry.status_of(v, comps[f][v]) if v in comps.get(f, {}) else None} for f, v in record["components"].items()]
     return {"version": version, "family": FAMILY, "family_name": "Samvaad", "kind": "release", "aliases": record.get("aliases") or [], "is_current": version == current,
-            "status": status, "display": " · ".join([f"Samvad {version}", status] + (["current"] if version == current else [])), "created_at": record.get("created_at"),
+            "status": status, "display": " · ".join([f"Samvaad {version}", status] + (["current"] if version == current else [])), "created_at": record.get("created_at"),
             "bump": record.get("bump"), "bump_reason": record.get("bump_reason"), "note": record.get("note"), "parent": record.get("parent"),
             "components": parts, "changelog": record.get("changelog"), "languages": _languages(record, comps)}
 

@@ -1,4 +1,4 @@
-"""Fine-tuning data for Samvad's reply writer (TECH-91), stage 1 (main environment): the chat rows.
+"""Fine-tuning data for Samvaad's reply writer (TECH-91), stage 1 (main environment): the chat rows.
 
 train rows = the dataset's train split sampled by moment kind (objection/question/intent moments in full and repeated by their over-sample weight; ordinary answers and
 "other" moments sampled), plus the hand-written curated examples repeated CURATED_REPEAT times (the gold standard for objection and rude moments). Each row is

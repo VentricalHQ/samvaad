@@ -1,4 +1,4 @@
-"""Precision-first Samvad (TECH-91): per-label confidence thresholds, so that a reading is only acted on when it is very likely right, and "unsure" otherwise.
+"""Precision-first Samvaad (TECH-91): per-label confidence thresholds, so that a reading is only acted on when it is very likely right, and "unsure" otherwise.
 
     python -m voice_agent.train.precision --target 0.9 --out data/models/intent-thresholds-<tag>.json
 

@@ -1,4 +1,4 @@
-"""Phase 1 of Samvad's reply writer (TECH-91): the training pairs, from the human corpus, locally.
+"""Phase 1 of Samvaad's reply writer (TECH-91): the training pairs, from the human corpus, locally.
 
 A pair = the conversation so far (the last ~6 utterances, roles marked) ending at a customer moment, the moment's label (objection type / question topic /
 intent / answer) and the agent's next reply (up to the customer's next turn). Source: calls rated good, by a top agent, Hot or ending in a confirmed meeting;

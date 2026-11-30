@@ -215,9 +215,9 @@ class CallSession:
         self.persona_id = persona_id
         if writer is not None:
             self.NATURAL_CAP_S = max(self.NATURAL_CAP_S, writer.timeout_s + 0.6)  # the writer's own time limit, plus the voice for its first words
-        self.writer = writer  # Samvad writes replies (TECH-91): per-call toggle, default off; the controller still decides the state and the move
+        self.writer = writer  # Samvaad writes replies (TECH-91): per-call toggle, default off; the controller still decides the state and the move
         self._writer_meta: dict | None = None
-        self.samvad_led = bool(samvad_led and chooser is not None)  # Samvad-led: the chooser's pick replaces the controller's question (guardrails stay in the controller)
+        self.samvad_led = bool(samvad_led and chooser is not None)  # Samvaad-led: the chooser's pick replaces the controller's question (guardrails stay in the controller)
         self.chooser = chooser  # the reply chooser (CHOOSER_MODEL): ranks the controller's candidates in shadow, never decides
         self.shadow = shadow  # the shadow intent classifier (SHADOW_MODEL), or None: records a prediction, never changes behaviour
         self.lead_name = lead_name
@@ -311,7 +311,7 @@ class CallSession:
         record.mode = self.mode  # "script" or "natural"
         record.persona, record.agent_name = self.persona_id, self.settings.agent_name  # who is speaking on this call
         record.listener = dict(self.listener_info) if self.listener_info else None
-        record.models = dict(self.models_info) if self.models_info else None  # the Samvad bundle and component versions this call ran with
+        record.models = dict(self.models_info) if self.models_info else None  # the Samvaad bundle and component versions this call ran with
         record.turn_taking = {"stt_silence_ms": self.settings.stt_silence_ms, "backchannel": self.backchannel_mode}
         add_private = getattr(self.tts, "add_private_terms", None)
         if add_private:
@@ -398,7 +398,7 @@ class CallSession:
         return decision
 
     def _samvad_assist(self, text: str, stage: str):
-        """Samvad's reading of a remark the rules and the language model left as OTHER: an Interpretation, or None. Never a stop request, wrong number, language
+        """Samvaad's reading of a remark the rules and the language model left as OTHER: an Interpretation, or None. Never a stop request, wrong number, language
         change or question (those must come from the rules or the model), only a label that makes sense at this stage and above SAMVAD_INTENT_MIN."""
         import os
 
@@ -868,7 +868,7 @@ class CallSession:
     # ---- Natural mode: the responder phrases the controller's moves ----------------------------------
 
     def _natural_eligible(self, reply: Reply) -> bool:
-        if self.writer is not None:  # Samvad writes the words of an answer to the customer; everything else (booking, gates, endings) is the script's own line
+        if self.writer is not None:  # Samvaad writes the words of an answer to the customer; everything else (booking, gates, endings) is the script's own line
             from voice_agent.samvad_writer import writable
 
             return writable(reply)  # (a locked line after the answer is kept as it is; the worded part is checked for locks inside)
@@ -962,7 +962,7 @@ class CallSession:
                 spent = float(self._writer_meta.get("cost_inr") or 0.0)
                 self.record.writer_turns += 1
                 used = self._writer_meta.get("backend_used") or "script"
-                self.record.writer_used[used] = self.record.writer_used.get(used, 0) + 1  # the call summary: how many turns Samvad wrote, Sarvam wrote, the script said
+                self.record.writer_used[used] = self.record.writer_used.get(used, 0) + 1  # the call summary: how many turns Samvaad wrote, Sarvam wrote, the script said
                 self.record.writer_cost_inr = round(self.record.writer_cost_inr + spent, 5)
                 self.record.cost_inr = round(self.record.cost_inr + spent, 5)  # what the call cost, the writer's calls included
         if text is None:
@@ -1400,11 +1400,11 @@ def build_session(settings, bus, store, lead_name: str, *, mic_factory, player, 
         objections = open_library(settings)  # approved rebuttals from the UI are used live
     if hasattr(objections, "for_persona") and who.id != DEFAULT:
         objections = objections.for_persona(who.id)  # only the replies that are shared or written for this persona
-    models = resolve_call_models(model_version)  # a Samvad bundle names both models; a plain intent version names just the intent
-    own_brain = bool(samvad_writes) and (writer_backend or os.environ.get("WRITER_BACKEND") or "sarvam").strip().lower() == "samvad"  # "brain: samvad": Samvad end to end
+    models = resolve_call_models(model_version)  # a Samvaad bundle names both models; a plain intent version names just the intent
+    own_brain = bool(samvad_writes) and (writer_backend or os.environ.get("WRITER_BACKEND") or "sarvam").strip().lower() == "samvad"  # "brain: samvad": Samvaad end to end
     from voice_agent.nlu.interpreter import disabled_chat
 
-    interpreter = Interpreter(disabled_chat() if own_brain else sarvam_chat(settings), lines.faq_index(), library=objections)  # (the Samvad brain reads the customer with the parsers and Samvad's models: no Sarvam chat call)
+    interpreter = Interpreter(disabled_chat() if own_brain else sarvam_chat(settings), lines.faq_index(), library=objections)  # (the Samvaad brain reads the customer with the parsers and Samvaad's models: no Sarvam chat call)
     mode = mode or getattr(settings, "conversation_mode", "script") or "script"
     responder = None
     if mode == "natural" and llm_enabled():
@@ -1412,7 +1412,7 @@ def build_session(settings, bus, store, lead_name: str, *, mic_factory, player, 
 
         responder = Responder(sarvam_chat(settings, temperature=0.45), persona=who.style, timeout_s=1.7)
     writer = None
-    if samvad_writes:  # per call, default off: Samvad words the answers (the controller still decides the state and the move); live Sarvam use is the operator's choice
+    if samvad_writes:  # per call, default off: Samvaad words the answers (the controller still decides the state and the move); live Sarvam use is the operator's choice
         from voice_agent.nlu.responder import load_fact_sheet
         from voice_agent.samvad_writer import SamvadWriter, load_index
 
@@ -1421,7 +1421,7 @@ def build_session(settings, bus, store, lead_name: str, *, mic_factory, player, 
         chat = backup = None
         pre: list[dict] = []
         sarvam = sarvam_chat(settings, temperature=0.3, max_tokens=110) if llm_enabled() else None  # JSON mode stays on: it is what stops sarvam-105b from thinking aloud
-        if backend == "samvad":  # the chain per turn: Samvad's own model, then Sarvam as its backup (full prompt, same turn), then the approved script line
+        if backend == "samvad":  # the chain per turn: Samvaad's own model, then Sarvam as its backup (full prompt, same turn), then the approved script line
             from voice_agent.reply_writer.local_chat import available, local_chat, writer_url
 
             url = writer_url(writer_version) if writer_version else None  # this call's adapter version (A/B): its own server; None for the default one
@@ -1431,7 +1431,7 @@ def build_session(settings, bus, store, lead_name: str, *, mic_factory, player, 
                 from voice_agent.reply_writer.local_chat import warm_up
 
                 warm_up(url)  # (background: the first request after idle is slow; the call's first turn must not be it)
-                chat, backup = local_chat(url, max_tokens=60, temperature=0.0, version=writer_version), sarvam  # greedy, as in the evaluation  # (shorter replies, faster; no backup when SARVAM_LLM is off: Samvad alone, then the script line)
+                chat, backup = local_chat(url, max_tokens=60, temperature=0.0, version=writer_version), sarvam  # greedy, as in the evaluation  # (shorter replies, faster; no backup when SARVAM_LLM is off: Samvaad alone, then the script line)
             else:  # the local server is not answering at call start: Sarvam writes every turn (and each turn's record says so)
                 chat, pre = sarvam, [{"backend": "samvad", "reason": "unavailable" + (f":{writer_version}" if writer_version else "")}]
         else:
@@ -1457,7 +1457,7 @@ def build_session(settings, bus, store, lead_name: str, *, mic_factory, player, 
 
                 prime_cache(chat, who.style, who.gender, writer.fact_sheet, sorted(SAMVAD_LABELS))  # (background: the system messages of Likho's labels are read once, before the first customer turn)
     if models.get("writer") and not (writer is not None and getattr(writer.chat, "backend", None) == "samvad"):
-        models = {**models, "writer": None}  # the call record names a writer version only when Samvad's own model was the writer on this call
+        models = {**models, "writer": None}  # the call record names a writer version only when Samvaad's own model was the writer on this call
     requested = (listener or os.environ.get("LISTENER") or "sarvam").strip().lower()
     if requested not in ("sarvam", "suno"):
         raise ValueError(f"listener must be sarvam or suno, got {listener!r}")
@@ -1488,5 +1488,5 @@ def build_session(settings, bus, store, lead_name: str, *, mic_factory, player, 
     if getattr(session, "record", None) is not None:
         session.record.persona_version = who.version  # which live version of the bot spoke on this call ("yaml": the file)
     if own_brain:
-        session.learning = False  # the post-call review is a Sarvam chat call too: the only Sarvam chat in a Samvad-brain call is the writer's backup
+        session.learning = False  # the post-call review is a Sarvam chat call too: the only Sarvam chat in a Samvaad-brain call is the writer's backup
     return session

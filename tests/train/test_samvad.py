@@ -58,7 +58,7 @@ def test_choose_is_fast_enough_to_sit_in_the_decision_path(chooser):
     assert times[int(0.95 * len(times))] < 20  # ms, p95
 
 
-# ---- Samvad Intent assist ---------------------------------------------------------------------------------------------------
+# ---- Samvaad Intent assist ---------------------------------------------------------------------------------------------------
 
 @pytest.fixture(scope="module")
 def intent():

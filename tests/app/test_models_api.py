@@ -196,7 +196,7 @@ def test_status_and_display_text_are_served_and_the_selector_lists_stable_first(
     assert [(m["version"], m["status"]) for m in options["models"]] == [("1.1.0", "stable"), ("1.2.0", "candidate"), ("1.0.0", "deprecated")]  # stable first
 
 
-# ---- Samvad bundles are the default view
+# ---- Samvaad bundles are the default view
 
 @pytest.fixture
 def bundled(tmp_path, monkeypatch):
@@ -232,7 +232,7 @@ def test_the_default_list_is_the_samvad_bundles_newest_first(bundled):
     assert body["view"] == "bundles" and body["family_name"] == "Samvaad" and body["current"] == "2.0.0"
     assert [m["version"] for m in body["models"]] == ["2.1.0", "2.0.0"]
     current = body["models"][1]
-    assert current["is_current"] and current["status"] == "stable" and current["display"] == "Samvad 2.0.0 · stable · current"
+    assert current["is_current"] and current["status"] == "stable" and current["display"] == "Samvaad 2.0.0 · stable · current"
     assert current["components"] == [{"family": "intent", "family_name": "Samvaad Samjho", "version": "2.0.0", "status": "stable"},
                                      {"family": "reply-chooser", "family_name": "Samvaad Chuno", "version": "1.0.0", "status": "stable"}]
     newest = body["models"][0]

@@ -17,7 +17,7 @@ export function SamvadReview({ call, onOpenTurn }: { call: SavedCall; onOpenTurn
   const r = reviewOf(call.turns.map((t, i) => ({ ...t, index: i })));
   const text = (i: number) => call.turns[i]?.text ?? "";
   if (r.judged === 0 && r.intent.n === 0) {
-    return <Card><p className="text-sm text-muted">No Samvaad readings were saved for this call (it may be older than the reply chooser, or the chooser was off).</p></Card>;
+    return <Card><p className="text-sm text-muted">No Samvaad readings were saved for this call (it may be older than Samvaad Chuno, or Chuno was off).</p></Card>;
   }
   return (
     <div className="space-y-4">

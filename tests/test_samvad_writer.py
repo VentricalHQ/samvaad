@@ -1,4 +1,4 @@
-"""Samvad writes the words (TECH-91), toggled per call, default off: the writer's checks and fallbacks, which replies it may word, and the session path. Offline: a fake chat, no paid call."""
+"""Samvaad writes the words (TECH-91), toggled per call, default off: the writer's checks and fallbacks, which replies it may word, and the session path. Offline: a fake chat, no paid call."""
 import asyncio
 import time
 from types import SimpleNamespace
