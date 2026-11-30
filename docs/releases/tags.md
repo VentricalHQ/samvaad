@@ -10,8 +10,7 @@ The bundle tag is `v2.4.0`. Component tags use `<component>-v<version>` and poin
 | `samjho-v2.3.0` | Samvaad Samjho (understands) |
 | `suno-v0.2.0` | Samvaad Suno (listens, experimental) |
 | `engine-v2.4.0` | Agent engine |
-| `console-v2.4.0` | Operator console |
 
 Create them on the release commit with `scripts/tag_release.sh`, then push with `git push origin --tags`.
 
-Scripts under `content/` are not tagged. They carry their own `script_version` and changelog in the repo.
+Scripts under `content/` and the operator console are not tagged. Scripts carry their own `script_version` and changelog, and the console version is in `console/package.json`.

@@ -10,7 +10,6 @@ tags=(
   "samjho-v2.3.0|Samvaad Samjho 2.3.0"
   "suno-v0.2.0|Samvaad Suno 0.2.0 (experimental)"
   "engine-v2.4.0|Agent engine 2.4.0"
-  "console-v2.4.0|Operator console 2.4.0"
 )
 for entry in "${tags[@]}"; do
   git tag -a "${entry%%|*}" -m "${entry#*|}" "$commit"
