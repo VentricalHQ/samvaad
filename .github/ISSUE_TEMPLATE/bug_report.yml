@@ -1,0 +1,46 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please don't paste API keys, real call audio, transcripts or personal data. For security problems, use a private advisory instead (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: A text-simulator command or a persona that reproduces it is ideal.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part
+      options: [Agent engine, Operator console, Script / lines, Simulator, Deploy, Other]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Samvaad version or commit
+      placeholder: 2.4.0
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python and Node versions, how you run it (local, Docker, Kubernetes).
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      render: shell

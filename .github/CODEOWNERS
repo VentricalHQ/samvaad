@@ -1,0 +1,9 @@
+# Default owner for everything. Replace with a team (for example @VentricalHQ/maintainers) when one exists.
+*                    @ashwin-pandey
+
+/.github/            @ashwin-pandey
+/SECURITY.md         @ashwin-pandey
+/src/voice_agent/    @ashwin-pandey
+/console/            @ashwin-pandey
+/content/            @ashwin-pandey
+/deploy/             @ashwin-pandey
