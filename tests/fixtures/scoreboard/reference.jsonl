@@ -1,0 +1,4 @@
+{"id": "t1", "reference": "मेरा बिजली का बिल तीन हज़ार रुपये आता है", "entities": {"amount": "3000"}}
+{"id": "t2", "reference": "मेरा नंबर 9876543210 है", "entities": {"phone": "9876543210"}}
+{"id": "t3", "reference": "मैं पुणे में रहता हूँ", "entities": {"city": ["पुणे", "Pune"]}}
+{"id": "t4", "reference": "हमारी कंपनी टाटा पावर है", "entities": {"company": ["टाटा पावर", "Tata Power"]}}

@@ -8,10 +8,17 @@ All notable changes to Samvaad are recorded here. The format follows [Keep a Cha
 
 - Repository health files: `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CODEOWNERS`, issue and pull request templates.
 - Automation: Dependabot configuration, a CI workflow (Python tests, console tests and build, Docker build) and a CodeQL workflow.
+- Phase 0 scoreboard: `python -m voice_agent.evals.scoreboard` scores each listener on the same fixed turns for error rate (WER, CER, entity accuracy), latency against a draft budget, and independence. See `docs/scoreboard.md`.
+- `docs/roadmap.md`.
 
 ### Changed
 
 - Regenerated `uv.lock`. It was out of date and was missing `openpyxl` and `pymongo` (and their dependencies `et-xmlfile` and `dnspython`), which `pyproject.toml` already declares.
+- `pytest` puts the repo root on its path, so `tests.*` imports resolve with plain `pytest` (one test file could not be imported before).
+
+### Fixed
+
+- A call's speculative speech tasks are now awaited when the call shuts down, so none outlives it (a test that checked this was flaky on slow machines).
 
 ## [2.4.0]
 

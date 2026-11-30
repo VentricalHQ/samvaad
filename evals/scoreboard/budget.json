@@ -1,0 +1,7 @@
+{
+  "_status": "DRAFT: proposed from what the code measures today; confirm or change before Phase 0 closes",
+  "_note": "final_ms is the engine's time for one turn (the endpoint wait, STT_SILENCE_MS = 500, is the same for every listener and is not in it). first_partial_ms is the time from the start of speech to the first partial.",
+  "final_ms": 700,
+  "first_partial_ms": 800,
+  "percentile": 95
+}

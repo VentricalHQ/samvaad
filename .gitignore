@@ -12,3 +12,6 @@ models/
 
 # Real customer call exports (PII): never commit
 docs/lrm_*.xlsx
+
+# Local scoreboard test set: real audio and transcripts, never commit
+evals/scoreboard/local/

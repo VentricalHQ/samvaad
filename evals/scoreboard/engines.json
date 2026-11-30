@@ -1,0 +1,5 @@
+{
+  "suno": {"needs_outside_service": false},
+  "whisper": {"needs_outside_service": false},
+  "sarvam": {"needs_outside_service": true}
+}
