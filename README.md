@@ -264,6 +264,8 @@ Samvaad makes calls that sound human. Please use it that way on purpose:
 
 Issues and pull requests are welcome. Good places to start: new languages and providers behind the `speech/` and `nlu/` interfaces, more scripted personas in `tests/personas/`, and docs.
 
+Where the project is going, and what each phase needs, is in the [roadmap](docs/roadmap.md).
+
 Before opening a PR, run `pytest -m 'not live'` and `cd console && npm test`.
 
 ## 📄 License
