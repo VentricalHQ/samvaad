@@ -468,6 +468,7 @@ def test_warm_up_sends_one_tiny_request_in_the_background_and_never_raises(monke
 def test_the_040_prompt_form_is_off_by_default_and_a_calm_label_never_gets_the_pending_question(monkeypatch):
     from voice_agent.samvad_writer import samvad_prompt_version
 
+    monkeypatch.delenv("SAMVAD_WRITER_PROMPT", raising=False)  # (a developer's .env may set it: the default is what this checks)
     assert samvad_prompt_version() == "0.3"
     monkeypatch.setenv("SAMVAD_WRITER_PROMPT", "0.4")
     assert samvad_prompt_version() == "0.4"
