@@ -55,6 +55,7 @@ RECORDING_NOTICE = "यह बातचीत quality के लिए record �
 SAFE_REPLY = "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।"
 CLOSE_REPLY = "ठीक है जी, समय देने के लिए धन्यवाद। अभी visit आगे नहीं बढ़ पाएगी, और कुछ बदला तो हमारी team आपसे संपर्क करेगी।"
 
+NAME_FORMS = {"pari": ("pari", "परी", "पारि", "पारी"), "rohit": ("rohit", "रोहित")}  # how a name may be written in a reply
 AI_QUESTION = re.compile(r"\b(ai|a\.i\.?|robot|bot|machine|computer|human|real person|recorded|automated)\b|रोबोट|मशीन|कंप्यूटर|इंसान|असली|एआई|ए\.आई|रिकॉर्डेड|insaan", re.I)
 DIGITS = re.compile(r"[0-9०-९][0-9०-९,.]*")
 MONEY = re.compile(r"₹|\brs\.?\b|rupee|रुपये|रुपए|रुपया|%|percent|प्रतिशत|\blakh\b|लाख|करोड़|\bcrore\b", re.I)
@@ -210,11 +211,14 @@ class AgentSession:
     def __init__(self, chat, instruction: str | None, facts: list[dict], never: list[str] | None = None, max_turns: int = MEMORY_TURNS, lead_name: str | None = None):
         self.chat = chat
         self.lead_name = (lead_name or "").strip() or None
+        self.agent_name = None
         self.instruction = (instruction or "").strip() or DEFAULT_INSTRUCTION
         self.facts = facts
         self.never = never or []
         self.history: list[dict] = []
         self.max_turns = max_turns
+        named = re.search(r"You are ([A-Z][A-Za-z]+)", self.instruction)
+        self.agent_name = named.group(1) if named else None  # the name the instruction gives the agent: the opening must use it
         self.spent_inr = 0.0
         self.ended = False
         self.fields: dict = {}  # what the customer has told us so far, merged across turns (each one verified against their words)
@@ -225,10 +229,11 @@ class AgentSession:
     def system_prompt(self) -> str:
         facts = "\n".join(f"- [{f['id']}] {f['text']}" for f in self.facts)
         never = "\n".join(f"- {n}" for n in self.never)
+        me = f"YOUR NAME IS {self.agent_name}. Introduce yourself only as {self.agent_name}, never by any other name.\n" if self.agent_name else ""
         who = (f"The customer's name is {self.lead_name}." if self.lead_name else
                "You do not know the customer's name. Never write a placeholder such as [name] or {name}: say \"ji\" or simply do not use a name.")
         return (
-            f"{self.instruction}\n\n{who}\n\n"
+            f"{self.instruction}\n\n{me}{who}\n\n"
             "HOW TO TALK\n"
             "- This is a phone call: reply in one or two short sentences, in the customer's own language (Hindi, Hinglish or English). Hindi words in Devanagari, English words in Latin letters.\n"
             "- Sound like a warm person. React to what they just said. Ask at most one question per turn.\n"
@@ -271,7 +276,10 @@ class AgentSession:
         def ask(msgs):
             nonlocal meta
             d, meta = self._ask(msgs)
-            attempts.append({"problems": reply_problems(str(d.get("reply") or ""), customer, facts_text), "said": str(d.get("reply") or "")[:160], **{k: meta[k] for k in ("ms", "cost_inr")}})
+            found = reply_problems(str(d.get("reply") or ""), customer, facts_text)
+            if opening and self.agent_name and not any(f in str(d.get("reply") or "").lower() for f in NAME_FORMS.get(self.agent_name.lower(), (self.agent_name.lower(),))):
+                found.append("wrong_name")  # the model introduced itself with another name than its instruction's
+            attempts.append({"problems": found, "said": str(d.get("reply") or "")[:160], **{k: meta[k] for k in ("ms", "cost_inr")}})
             return d
 
         data = ask(messages)
@@ -288,7 +296,7 @@ class AgentSession:
         policy += [f"field_rejected:{k}" for k in rejected]
         self.fields.update(fields_ok)
         self.gate = qualify(self.fields)
-        reply = SAFE_REPLY if failed else str(data.get("reply") or "").strip()
+        reply = (self.opening_fallback() if opening else SAFE_REPLY) if failed else str(data.get("reply") or "").strip()
         end = bool(data.get("end_call")) and not failed
         if end and self.gate["status"] not in failing and not CLOSING.search(reply):
             end = False  # the model flagged the end of the call on a reply that is not a goodbye: the call goes on
@@ -310,6 +318,12 @@ class AgentSession:
                          [] if failed else used, policy, attempts[-1]["problems"] if failed else [], meta, dict(self.gate))
         self._remember(user, turn)
         return turn
+
+    def opening_fallback(self) -> str:
+        """The opening the code says when the model's openings keep breaking a rule: a plain greeting with the agent's own name."""
+        name = f" {self.lead_name} जी" if self.lead_name else ""
+        me = f"मैं {self.agent_name} बोल रही हूँ। " if self.agent_name else ""
+        return f"नमस्ते{name}। {me}क्या अभी दो मिनट बात हो सकती है?"
 
     def _remember(self, user: str | None, turn: AgentTurn) -> None:
         if user is not None:

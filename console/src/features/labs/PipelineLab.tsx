@@ -1,20 +1,25 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Button, Card, ErrorState, Input, Skeleton, StatusPill } from "@/design-system";
 import { cn } from "@/lib/cn";
-import { type PipelineStart, type PipelineTurn, type StageResult, labsApi } from "@/lib/labs";
+import { type Lab, type PipelineStart, type PipelineTurn, type StageResult, labsApi } from "@/lib/labs";
 import { MAX_RECORD_MS, type MicRecording, micAvailable, micProblem, startRecording } from "@/lib/micRecorder";
 import { fmtElapsed } from "@/lib/wav";
-import { fmtMs, PIPELINE_STAGES, STATUS_LABEL, stageTone, timeShares } from "./model";
+import { fmtMs, STATUS_LABEL, stageTone, stagesFor, timeShares } from "./model";
 
 const BAR = ["bg-accent", "bg-sun", "bg-success-fg", "bg-warning-fg", "bg-danger-fg", "bg-muted"];
 
 // Pipeline: say or type one customer line and watch it pass through every stage of the agent, one conversation turn at a time. The call lives only in memory.
-export function PipelineLab() {
+export function PipelineLab({ lab }: { lab: Lab }) {
   const [call, setCall] = useState<PipelineStart | null>(null);
   const [script, setScript] = useState("");
   const [turns, setTurns] = useState<PipelineTurn[]>([]);
   const [text, setText] = useState("");
   const [writer, setWriter] = useState(false);
+  const [mode, setMode] = useState<"script" | "agent">("script");
+  const [instruction, setInstruction] = useState(lab.default_instruction ?? "");
+  const [lead, setLead] = useState("");
+  const [paidOk, setPaidOk] = useState(false);
+  const stages = stagesFor(mode);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Error | null>(null);
   const [recording, setRecording] = useState(false);
@@ -22,12 +27,18 @@ export function PipelineLab() {
   const rec = useRef<MicRecording | null>(null);
   const sid = useRef<string | null>(null);
 
+  const endSession = useCallback(() => { if (sid.current) void labsApi.pipelineEnd(sid.current).catch(() => undefined); sid.current = null; setCall(null); setTurns([]); setError(null); }, []);
   const begin = useCallback((s?: string) => {
-    if (sid.current) void labsApi.pipelineEnd(sid.current).catch(() => undefined);
-    sid.current = null; setCall(null); setTurns([]); setError(null);
-    labsApi.pipelineStart(s).then((c) => { sid.current = c.session_id; setCall(c); setScript(c.script); }, (e: Error) => setError(e));
-  }, []);
-  useEffect(() => { begin(); return () => { rec.current?.cancel(); if (sid.current) void labsApi.pipelineEnd(sid.current).catch(() => undefined); }; }, [begin]);
+    endSession();
+    labsApi.pipelineStart({ script: s }).then((c) => { sid.current = c.session_id; setCall(c); setScript(c.script); }, (e: Error) => setError(e));
+  }, [endSession]);
+  const startAgent = () => {
+    endSession(); setBusy(true);
+    labsApi.pipelineStart({ mode: "agent", instruction, leadName: lead.trim() || undefined, allowPaid: paidOk })
+      .then((c) => { sid.current = c.session_id; setCall(c); }, (e: Error) => setError(e)).finally(() => setBusy(false));
+  };
+  useEffect(() => { if (mode === "script") begin(); else endSession(); }, [mode, begin, endSession]);
+  useEffect(() => () => { rec.current?.cancel(); if (sid.current) void labsApi.pipelineEnd(sid.current).catch(() => undefined); }, []);
 
   const send = (input: { text?: string; file?: File }) => {
     if (!call || busy) return;
@@ -54,21 +65,50 @@ export function PipelineLab() {
 
   return (
     <div className="space-y-4">
-      <Card className="flex flex-wrap items-end gap-4 p-4">
-        <label className="block text-sm"><span className="mb-1 block font-medium">Script</span>
-          <select value={script} disabled={!call || turns.length > 0} onChange={(e) => begin(e.target.value)} className="h-9 min-w-[10rem] rounded-input border border-border bg-surface px-2 text-sm">
-            {(call?.scripts ?? [script]).map((s) => <option key={s} value={s}>{s}</option>)}
-          </select>
-        </label>
-        <label className="flex items-center gap-2 pb-2 text-sm"><input type="checkbox" checked={writer} onChange={(e) => setWriter(e.target.checked)} />Let Likho write the reply</label>
-        <Button variant="secondary" onClick={() => begin(script)} disabled={busy}>New call</Button>
-        <p className="pb-2 text-xs text-muted">One call, kept only in memory. Nothing is saved to a call record or the dataset.</p>
+      <Card className="space-y-4 p-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="text-sm font-medium">Mode</span>
+          <div role="group" aria-label="Mode" className="inline-flex rounded-input border border-border p-0.5 text-sm">
+            {(["script", "agent"] as const).map((m) => (
+              <button key={m} type="button" aria-pressed={mode === m} disabled={(m === "agent" && !lab.agent_available) || busy} onClick={() => setMode(m)}
+                className={cn("rounded-[6px] px-3 py-1 font-medium transition-colors disabled:opacity-50", mode === m ? "bg-accent-soft text-accent" : "text-muted hover:text-text")}>
+                {m === "script" ? "Script (today)" : "Instruction-led (no script)"}
+              </button>
+            ))}
+          </div>
+          {lab.agent_available === false && <span className="text-xs text-muted">Instruction-led needs Sarvam's language model: set SARVAM_API_KEY.</span>}
+        </div>
+        {mode === "script" ? (
+          <div className="flex flex-wrap items-end gap-4">
+            <label className="block text-sm"><span className="mb-1 block font-medium">Script</span>
+              <select value={script} disabled={!call || turns.length > 0} onChange={(e) => begin(e.target.value)} className="h-9 min-w-[10rem] rounded-input border border-border bg-surface px-2 text-sm">
+                {(call?.scripts ?? [script]).map((s) => <option key={s} value={s}>{s}</option>)}
+              </select>
+            </label>
+            <label className="flex items-center gap-2 pb-2 text-sm"><input type="checkbox" checked={writer} onChange={(e) => setWriter(e.target.checked)} />Let Likho write the reply</label>
+            <Button variant="secondary" onClick={() => begin(script)} disabled={busy}>New call</Button>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <label className="block text-sm"><span className="mb-1 block font-medium">Instruction: who the agent is and how the call goes</span>
+              <textarea value={instruction} onChange={(e) => setInstruction(e.target.value)} rows={9} maxLength={6000} disabled={!!call} aria-label="Instruction"
+                className="w-full rounded-input border border-border bg-surface px-3 py-2 text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-70" />
+            </label>
+            <div className="flex flex-wrap items-end gap-4">
+              <label className="block text-sm"><span className="mb-1 block font-medium">Customer's name (optional)</span><Input value={lead} onChange={(e) => setLead(e.target.value)} disabled={!!call} maxLength={60} lang="hi" placeholder="For example: पंकज" /></label>
+              <label className="flex items-center gap-2 pb-2 text-sm"><input type="checkbox" checked={paidOk} disabled={!!call} onChange={(e) => setPaidOk(e.target.checked)} />I understand each turn costs about Rs 0.03 (Sarvam's language model), capped at Rs {lab.agent_cap_inr ?? 1} a call</label>
+              {!call ? <Button onClick={startAgent} disabled={!paidOk || !instruction.trim() || busy} loading={busy}>Start call</Button> : <Button variant="secondary" onClick={endSession}>End call</Button>}
+            </div>
+            <p className="text-xs text-muted">No script: the agent follows your instruction and answers from the approved facts. The rules in code still apply: do-not-call, saying it is an AI, the recording notice, and the gates.</p>
+          </div>
+        )}
+        <p className="text-xs text-muted">One call, kept only in memory. Nothing is saved to a call record or the dataset.</p>
       </Card>
 
       {error && <ErrorState error={error} />}
-      {!call && !error && <Skeleton className="h-40 w-full" />}
+      {!call && !error && mode === "script" && <Skeleton className="h-40 w-full" />}
 
-      {call && (
+      {(call || mode === "agent") && (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
           <div>
             {shares.length > 0 && (
@@ -80,12 +120,12 @@ export function PipelineLab() {
               </div>
             )}
             <ol className="space-y-0">
-              {PIPELINE_STAGES.map((spec, i) => {
+              {stages.map((spec, i) => {
                 const r: StageResult | undefined = byId.get(spec.id);
                 const status = r?.status ?? (spec.id === "speak" ? "planned" : null);
                 return (
                   <li key={spec.id} className="relative flex gap-3 pb-3">
-                    {i < PIPELINE_STAGES.length - 1 && <span aria-hidden className="absolute left-[15px] top-8 h-[calc(100%-1.25rem)] w-px bg-border" />}
+                    {i < stages.length - 1 && <span aria-hidden className="absolute left-[15px] top-8 h-[calc(100%-1.25rem)] w-px bg-border" />}
                     <span aria-hidden className={cn("z-10 mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-sm font-semibold", r ? "border-accent bg-accent-soft text-accent" : "border-border bg-surface text-muted")}>{i + 1}</span>
                     <Card className={cn("min-w-0 flex-1 space-y-1.5 p-3", !r && "opacity-80")}>
                       <div className="flex flex-wrap items-center gap-2">
@@ -114,7 +154,7 @@ export function PipelineLab() {
             <Card className="space-y-3 p-4">
               <h3 className="font-semibold">The call</h3>
               <div className="max-h-72 space-y-2 overflow-y-auto text-sm" aria-live="polite">
-                {call.opening && <p><span className="text-xs text-muted">Agent · opening</span><br /><span lang="hi">{call.opening}</span></p>}
+                {call?.opening && <p><span className="text-xs text-muted">Agent · opening</span><br /><span lang="hi">{call.opening}</span></p>}
                 {turns.length === 0 && <p className="text-muted">Now say or type what the customer answers.</p>}
                 {turns.map((t, i) => (
                   <div key={i} className="space-y-1">
@@ -123,13 +163,14 @@ export function PipelineLab() {
                   </div>
                 ))}
               </div>
+              {last?.call.spent_inr != null && <p className="text-xs text-muted">Spent Rs {last.call.spent_inr.toFixed(3)} of the Rs {lab.agent_cap_inr ?? 1} cap.</p>}
               {last && <p className="text-xs text-muted">{ended ? `The call ended${last.call.outcome ? `: ${last.call.outcome}` : ""}.` : `Stage: ${last.call.stage_after ?? "unknown"}.`}</p>}
               <form onSubmit={(e) => { e.preventDefault(); if (text.trim()) send({ text: text.trim() }); }} className="space-y-2">
-                <Input value={text} onChange={(e) => setText(e.target.value)} disabled={busy || ended || recording} lang="hi" placeholder="Type what the customer says" maxLength={500} aria-label="Customer line" />
+                <Input value={text} onChange={(e) => setText(e.target.value)} disabled={!call || busy || ended || recording} lang="hi" placeholder={call ? "Type what the customer says" : "Start the call first"} maxLength={500} aria-label="Customer line" />
                 <div className="flex flex-wrap items-center gap-2">
-                  <Button type="submit" disabled={!text.trim() || busy || ended || recording} loading={busy}>Send</Button>
+                  <Button type="submit" disabled={!call || !text.trim() || busy || ended || recording} loading={busy}>Send</Button>
                   {micAvailable() && (!recording
-                    ? <Button type="button" variant="secondary" onClick={() => void talk()} disabled={busy || ended}>Speak</Button>
+                    ? <Button type="button" variant="secondary" onClick={() => void talk()} disabled={!call || busy || ended}>Speak</Button>
                     : <Button type="button" variant="danger" onClick={() => void stop()}>Stop · {fmtElapsed(elapsed)}</Button>)}
                   {recording && <span className="text-xs text-muted">stops at {fmtElapsed(MAX_RECORD_MS)}</span>}
                 </div>

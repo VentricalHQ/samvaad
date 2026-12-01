@@ -51,10 +51,10 @@ def test_a_question_about_being_an_ai_is_answered_truthfully_by_the_rule(line):
 
 
 def test_the_opening_always_carries_the_recording_notice():
-    s, _ = session(say("नमस्ते, क्या अभी दो मिनट बात हो सकती है?"))
+    s, _ = session(say("नमस्ते, मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है?"))
     t = s.opening()
     assert ag.RECORDING_NOTICE in t.reply and "recording_notice" in t.policy
-    s2, _ = session(say("नमस्ते। यह call record हो रही है। क्या बात हो सकती है?"))
+    s2, _ = session(say("नमस्ते, मैं Pari हूँ। यह call record हो रही है। क्या बात हो सकती है?"))
     assert "recording_notice" not in s2.opening().policy
 
 
@@ -186,3 +186,28 @@ def test_the_agent_remembers_the_call_and_adds_up_what_it_spends():
     roles = [m["role"] for m in chat.asked[1]]
     assert roles == ["system", "user", "assistant", "user"] and chat.asked[1][1]["content"] == "pehla" and chat.asked[1][2]["content"] == "एक"
     assert s.spent_inr == pytest.approx(2 * (1000 * 10 / 1e6 + 100 * 25 / 1e6))
+
+
+def test_the_opening_must_use_the_name_the_instruction_gives_the_agent():
+    s, chat = session(say("नमस्ते, मैं Harnaaz बोल रही हूँ।"), say("नमस्ते, मैं परी बोल रही हूँ।"))
+    t = s.opening()
+    assert t.reply.startswith("नमस्ते, मैं परी") and "retried" in t.policy and "wrong_name" in t.meta["attempt_log"][0]["problems"]
+    assert s.agent_name == "Pari"
+
+
+def test_an_instruction_with_no_name_does_not_force_one():
+    chat = FakeChat(say("नमस्ते, क्या अभी बात हो सकती है?"))
+    s = AgentSession(chat, "You are a polite caller.", FACTS, NEVER)
+    assert s.opening().meta["attempts"] == 1 and s.agent_name is None
+
+
+def test_when_the_openings_keep_breaking_the_rules_the_code_says_a_plain_greeting_with_the_agents_name():
+    s, _ = session(say("नमस्ते, मैं अलिशा बोल रही हूँ।"), say("मैं राज़िया हूँ।"), lead_name="पंकज")
+    t = s.opening()
+    assert t.source == "fallback" and t.reply.startswith("नमस्ते पंकज जी। मैं Pari बोल रही हूँ।") and ag.RECORDING_NOTICE in t.reply and ag.SAFE_REPLY not in t.reply
+
+
+def test_the_prompt_tells_the_model_its_name():
+    s, chat = session(say("नमस्ते, मैं Pari हूँ।"))
+    s.opening()
+    assert "YOUR NAME IS Pari" in chat.asked[0][0]["content"]

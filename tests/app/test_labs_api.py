@@ -89,7 +89,7 @@ def test_decode_refuses_what_it_cannot_read(data, channel, why):
 
 # ---- the router ----
 
-def make(engines=None, paid=("sarvam",), key="k", max_inr=5.0, up=None, session_factory=None, intent=None, choosers=None, writer=None):
+def make(engines=None, paid=("sarvam",), key="k", max_inr=5.0, up=None, session_factory=None, intent=None, choosers=None, writer=None, agent_chat=None):
     calls = []
 
     def engine(name, out=None, boom=None):
@@ -107,7 +107,7 @@ def make(engines=None, paid=("sarvam",), key="k", max_inr=5.0, up=None, session_
         return up if up is not None else True
 
     app = FastAPI()
-    app.include_router(labs.create_router(types.SimpleNamespace(sarvam_api_key=key), listeners=engines, paid=set(paid), urls=urls, max_inr=max_inr, reachable=reachable, session_factory=session_factory, intent=intent or FakeIntent(), choosers=choosers or FakeChoosers(None), writer=writer or FakeWriter()))
+    app.include_router(labs.create_router(types.SimpleNamespace(sarvam_api_key=key), listeners=engines, paid=set(paid), urls=urls, max_inr=max_inr, reachable=reachable, session_factory=session_factory, intent=intent or FakeIntent(), choosers=choosers or FakeChoosers(None), writer=writer or FakeWriter(), agent_chat=agent_chat))
     return TestClient(app), calls, engine
 
 
@@ -514,3 +514,102 @@ def test_expired_pipeline_calls_are_swept_away():
     p.sessions[old].last = _t.time() - flow.SESSION_TTL_S - 5
     p.start("live")
     assert old not in p.sessions
+
+
+# ---- Pipeline: the instruction-led mode (no script) ----
+
+class FakeLLM:
+    """A language model that answers from a queue of dicts and counts how often it was asked."""
+
+    model_name = "fake-llm"
+
+    def __init__(self, *answers):
+        self.answers = list(answers)
+        self.calls = 0
+        self.last_meta = {"prompt_tokens": 1000, "completion_tokens": 100, "ms": 5}
+
+    def __call__(self, messages):
+        self.calls += 1
+        import json as _json
+
+        return _json.dumps(self.answers.pop(0), ensure_ascii=False)
+
+
+def llm_say(reply, **extra):
+    return {"reply": reply, "intent": "answer", "fields": {}, "end_call": False, "facts_used": [], **extra}
+
+
+def agent_start(c, **body):
+    return c.post("/api/labs/pipeline", json={"mode": "agent", "allow_paid": True, **body})
+
+
+def test_the_pipeline_lab_offers_the_instruction_led_mode_with_its_default_instruction():
+    c, _, _ = make(agent_chat=lambda: FakeLLM())
+    lab = {x["id"]: x for x in c.get("/api/labs").json()["labs"]}["pipeline"]
+    assert lab["agent_available"] is True and "LEAD QUALIFICATION" in lab["default_instruction"] and lab["agent_cap_inr"] > 0
+    c2, _, _ = make(key="")
+    assert {x["id"]: x for x in c2.get("/api/labs").json()["labs"]}["pipeline"]["agent_available"] is False
+
+
+def test_the_instruction_led_mode_needs_confirmation_before_anything_is_asked_of_the_model():
+    llm = FakeLLM(llm_say("नमस्ते, मैं Pari बोल रही हूँ।"))
+    c, _, _ = make(agent_chat=lambda: llm)
+    r = c.post("/api/labs/pipeline", json={"mode": "agent"})
+    assert r.status_code == 409 and "Rs 0.03" in r.json()["detail"] and llm.calls == 0
+
+
+def test_the_instruction_led_mode_needs_a_language_model():
+    c, _, _ = make(key="")
+    r = c.post("/api/labs/pipeline", json={"mode": "agent", "allow_paid": True})
+    assert r.status_code == 503 and "Sarvam" in r.json()["detail"]
+
+
+def test_an_instruction_led_call_opens_with_the_agents_line_and_the_recording_notice():
+    llm = FakeLLM(llm_say("नमस्ते पंकज जी, क्या अभी दो मिनट बात हो सकती है?"))
+    c, _, _ = make(agent_chat=lambda: llm)
+    body = agent_start(c, lead_name="पंकज", instruction="You are a test caller.").json()
+    assert body["mode"] == "agent" and body["script"] == "instruction" and "record" in body["opening"] and body["spent_inr"] > 0 and "recording_notice" in body["policy"]
+
+
+def test_an_instruction_led_turn_reports_the_same_seven_stages():
+    llm = FakeLLM(llm_say("नमस्ते, मैं Pari बोल रही हूँ।"), llm_say("बताइए, आपका bill कितना आता है?", facts_used=["free_visit"]))
+    c, _, _ = make(agent_chat=lambda: llm)
+    sid = agent_start(c).json()["session_id"]
+    body = pipe_turn(c, sid, "haan boliye").json()
+    st = {x["id"]: x for x in body["stages"]}
+    assert [x["id"] for x in body["stages"]] == ["input", "listen", "understand", "decide", "choose", "write", "speak"]
+    assert st["decide"]["status"] == "ran" and st["decide"]["summary"].startswith("The rules held")
+    assert st["choose"]["status"] == "skipped" and "no script" in st["choose"]["summary"]
+    assert st["write"]["status"] == "ran" and st["write"]["summary"] == "बताइए, आपका bill कितना आता है?" and st["write"]["detail"]["facts used"] == "free_visit"
+    assert "Rs " in st["write"]["detail"]["cost of this turn"] and body["reply"] == st["write"]["summary"] and st["speak"]["status"] == "planned"
+    assert body["call"]["stage_after"] == "in_progress" and body["call"]["ended"] is False
+
+
+def test_a_do_not_call_request_is_answered_by_the_rule_and_ends_the_call():
+    llm = FakeLLM(llm_say("नमस्ते, मैं Pari बोल रही हूँ।"))
+    c, _, _ = make(agent_chat=lambda: llm)
+    sid = agent_start(c).json()["session_id"]
+    body = pipe_turn(c, sid, "call mat karo").json()
+    st = {x["id"]: x for x in body["stages"]}
+    assert st["decide"]["summary"].startswith("A fixed rule answered") and "do_not_call" in st["decide"]["summary"] and st["write"]["status"] == "skipped"
+    assert body["call"]["ended"] is True and llm.calls == 1   # only the opening reached the model
+
+
+def test_the_code_decides_qualification_and_closes_the_call_when_a_lead_does_not_qualify():
+    low = llm_say("meter किसके नाम पर है?", fields={"bill_amount": {"value": 900, "quote": "bill 900"}})
+    llm = FakeLLM(llm_say("नमस्ते, मैं Pari बोल रही हूँ।"), low, llm_say("ठीक है जी, धन्यवाद। हमारी team संपर्क करेगी।"))
+    c, _, _ = make(agent_chat=lambda: llm)
+    sid = agent_start(c).json()["session_id"]
+    body = pipe_turn(c, sid, "mera bill 900 hai").json()
+    st = {x["id"]: x for x in body["stages"]}
+    assert "not_qualified" in st["decide"]["detail"]["qualification"] and "bill_amount=900" in st["decide"]["detail"]["what the customer told us"]
+    assert body["call"]["ended"] is True and body["call"]["outcome"] == "not_qualified" and "धन्यवाद" in body["reply"]
+
+
+def test_a_labs_call_stops_at_its_spending_cap(monkeypatch):
+    monkeypatch.setenv("LABS_AGENT_MAX_INR", "0.01")
+    llm = FakeLLM(llm_say("नमस्ते, मैं Pari बोल रही हूँ।"), llm_say("जी"))
+    c, _, _ = make(agent_chat=lambda: llm)
+    sid = agent_start(c).json()["session_id"]   # the opening alone spends about Rs 0.0125
+    r = pipe_turn(c, sid, "haan boliye")
+    assert r.status_code == 429 and "cap" in r.json()["detail"] and llm.calls == 1

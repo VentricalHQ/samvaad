@@ -3,7 +3,7 @@ import { detailReason } from "./apiError";
 
 export type LabEngine = { id: string; label: string; available: boolean; paid: boolean; live?: boolean };
 export type SamjhoModel = { version: string; is_current: boolean; status: string; samjho?: string | null; chuno?: string | null; likho?: string | null };
-export type Lab = { id: string; title: string; component: string; status: "ready" | "planned"; engines?: LabEngine[]; models?: SamjhoModel[]; default_model?: string | null; stages?: string[]; scripts?: string[]; labels?: string[]; personas?: string[]; writer_url?: string; writer_available?: boolean };
+export type Lab = { id: string; title: string; component: string; status: "ready" | "planned"; engines?: LabEngine[]; models?: SamjhoModel[]; default_model?: string | null; stages?: string[]; agent_available?: boolean; default_instruction?: string; agent_cap_inr?: number; scripts?: string[]; labels?: string[]; personas?: string[]; writer_url?: string; writer_available?: boolean };
 export type LabsIndex = { max_inr: number; labs: Lab[] };
 
 export type ListenResult = {
@@ -21,8 +21,9 @@ export type UnderstandResult = {
 export type StageId = "input" | "listen" | "understand" | "decide" | "choose" | "write" | "speak";
 export type StageStatus = "ran" | "skipped" | "fallback" | "planned" | "error";
 export type StageResult = { id: StageId; status: StageStatus; ms: number | null; summary: string; detail: Record<string, string | number | boolean | null>; note?: string };
-export type PipelineTurn = { text: string; reply: string | null; spoken_line: string | null; stages: StageResult[]; total_ms: number; call: { stage_before: string | null; stage_after: string | null; ended: boolean; outcome: string | null } };
-export type PipelineStart = { session_id: string; scripts: string[]; script: string; persona: string | null; opening: string | null; stage: string | null };
+export type PipelineTurn = { text: string; reply: string | null; spoken_line: string | null; stages: StageResult[]; total_ms: number; call: { stage_before: string | null; stage_after: string | null; ended: boolean; outcome: string | null; spent_inr?: number } };
+export type PipelineStart = { session_id: string; scripts: string[]; script: string; persona: string | null; opening: string | null; stage: string | null; mode?: "script" | "agent"; spent_inr?: number };
+export type PipelineStartRequest = { script?: string; mode?: "script" | "agent"; instruction?: string; leadName?: string; allowPaid?: boolean };
 export type LineOption = { id: string; text: string };
 export type ChooseRequest = { label: string; candidates: string[]; prev_line?: string; summary?: string; version?: string; script: string };
 export type ChooseResult = { id: string | null; score: number; guess: boolean; reason: string | null; ranked: { id: string; score: number; raw: number }[]; chooser_version: string | null; label_support: number; table: number; controller_pick: string; chuno: string | null; texts: Record<string, string> };
@@ -33,7 +34,7 @@ export type ListenRequest = { file: File; engines: string[]; channel: number; st
 // Labs only read and run: nothing here saves to a call, the dataset or the models.
 export const labsApi = {
   index: () => req<LabsIndex>("/labs"),
-  pipelineStart: (script?: string) => req<PipelineStart>("/labs/pipeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: script || undefined }) }),
+  pipelineStart: (r: PipelineStartRequest = {}) => req<PipelineStart>("/labs/pipeline", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ script: r.script || undefined, mode: r.mode, instruction: r.instruction, lead_name: r.leadName, allow_paid: r.allowPaid }) }),
   pipelineEnd: (id: string) => req<void>(`/labs/pipeline/${encodeURIComponent(id)}`, { method: "DELETE" }),
   async pipelineTurn(id: string, input: { text?: string; file?: File; writer?: boolean }): Promise<PipelineTurn> {
     const form = new FormData();

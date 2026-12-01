@@ -58,6 +58,16 @@ export const PIPELINE_STAGES: StageSpec[] = [
   { id: "speak", title: "Speak", component: "Samvaad Bolo", role: "Turns the reply into a voice. Planned: for now the reply is shown as text.", takes: "The reply text", gives: "Audio" },
 ];
 
+// Instruction-led mode: no script, so the controller becomes the rules in code, the chooser has nothing to choose, and the writer is the one that talks.
+export const AGENT_STAGES: StageSpec[] = PIPELINE_STAGES.map((s): StageSpec => s.id === "decide"
+  ? { ...s, title: "Policy", component: "Rules in code", role: "The rules that are never up to a model: do-not-call, saying it is an AI, the recording notice, and the gates that decide whether a lead qualifies.", takes: "The customer's words, what they have told us", gives: "A rule's answer, or a pass to the model" }
+  : s.id === "choose"
+    ? { ...s, role: "Not used here: there is no script to choose lines from.", takes: "Nothing", gives: "Nothing" }
+    : s.id === "write"
+      ? { ...s, title: "Converse", component: "Language model (Sarvam, for now)", role: "Holds the conversation from the written instruction and the approved facts. Every reply is checked, retried once, then replaced by a safe line.", takes: "Instruction, facts, the call so far", gives: "The reply, what it learned, and the facts it used" }
+      : s);
+export const stagesFor = (mode: "script" | "agent"): StageSpec[] => (mode === "agent" ? AGENT_STAGES : PIPELINE_STAGES);
+
 export const STATUS_LABEL: Record<StageStatus, string> = { ran: "ran", skipped: "skipped", fallback: "fell back", planned: "planned", error: "error" };
 export const stageTone = (s: StageStatus): "success" | "neutral" | "warning" | "danger" => (s === "ran" ? "success" : s === "fallback" ? "warning" : s === "error" ? "danger" : "neutral");
 

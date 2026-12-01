@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ListenResult, StageId, UnderstandResult } from "@/lib/labs";
-import { allAgree, applyLive, confidenceNote, costFromMessage, emptyLive, fmtMs, liveText, paidPicked, pct, rulesAgreement, PIPELINE_STAGES, stageTone, timeShares } from "./model";
+import { allAgree, applyLive, confidenceNote, costFromMessage, emptyLive, fmtMs, liveText, paidPicked, pct, rulesAgreement, PIPELINE_STAGES, stageTone, stagesFor, timeShares } from "./model";
 
 const r = (engine: string, text: string, ok = true): ListenResult => ({ engine, label: engine, paid: false, ok, text });
 
@@ -89,5 +89,17 @@ describe("pipeline stages", () => {
     const st = (id: StageId, ms: number | null) => ({ id, status: "ran" as const, ms, summary: "", detail: {} });
     expect(timeShares([st("listen", 300), st("understand", 100), st("decide", null), st("write", 600)])).toEqual([{ id: "listen", ms: 300, pct: 30 }, { id: "understand", ms: 100, pct: 10 }, { id: "write", ms: 600, pct: 60 }]);
     expect(timeShares([st("listen", null)])).toEqual([]);
+  });
+});
+
+describe("stagesFor", () => {
+  it("keeps the same seven stages in both modes and renames the three that change", () => {
+    expect(stagesFor("script")).toBe(PIPELINE_STAGES);
+    const a = stagesFor("agent");
+    expect(a.map((x) => x.id)).toEqual(PIPELINE_STAGES.map((x) => x.id));
+    expect(a.find((x) => x.id === "decide")?.title).toBe("Policy");
+    expect(a.find((x) => x.id === "write")?.title).toBe("Converse");
+    expect(a.find((x) => x.id === "choose")?.role).toMatch(/no script/);
+    expect(a.find((x) => x.id === "listen")).toEqual(PIPELINE_STAGES.find((x) => x.id === "listen"));
   });
 });

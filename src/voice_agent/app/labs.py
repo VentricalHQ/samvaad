@@ -211,6 +211,12 @@ def read_intent(model, text: str, stage: str | None, context: dict) -> dict:
             "intent": intent, "detected": detected, "acts": acts, "min_conf": DEFAULT_MIN_CONF, "allowed_here": allowed_at(label, stage), "rules": rules}
 
 
+def _default_instruction() -> str:
+    from voice_agent.agent import DEFAULT_INSTRUCTION
+
+    return DEFAULT_INSTRUCTION
+
+
 def _labels() -> list[str]:
     from voice_agent.train.samvad import DECISIONS
 
@@ -245,9 +251,13 @@ class WriteBody(BaseModel):
 
 class PipelineStartBody(BaseModel):
     script: str | None = Field(default=None, max_length=40)
+    mode: str = Field(default="script", pattern=r"^(script|agent)$")
+    instruction: str | None = Field(default=None, max_length=6000)
+    allow_paid: bool = False
+    lead_name: str | None = Field(default=None, max_length=60)
 
 
-def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float | None = None, reachable=None, session_factory=None, intent=None, choosers=None, writer=None, pipelines=None) -> APIRouter:
+def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float | None = None, reachable=None, session_factory=None, intent=None, choosers=None, writer=None, pipelines=None, agent_chat=None) -> APIRouter:
     """`listeners` {id: (label, engine)}, `paid` the ids that cost money, `urls` {id: websocket url or None}; `reachable(url)` is an async check; `session_factory(engine_id)` makes the live session (default: a SunoSession on the engine's url); `intent` has .versions() and .get(version) for Samjho. All default from `settings` and the environment."""
     if listeners is None:
         listeners, paid_default, urls_default = default_listeners(settings)
@@ -267,7 +277,12 @@ def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float
     async def hear(pcm: bytes) -> dict:
         return await listeners["suno"][1](pcm)
 
-    pipelines = pipelines or flow.Pipelines(intent, choosers, writer, listen=hear if "suno" in listeners else None)
+    if agent_chat is None:
+        from voice_agent.nlu.interpreter import llm_enabled, sarvam_chat
+
+        if getattr(settings, "sarvam_api_key", "") and llm_enabled():
+            agent_chat = lambda: sarvam_chat(settings, temperature=0.3, max_tokens=400, json_mode=True)  # noqa: E731
+    pipelines = pipelines or flow.Pipelines(intent, choosers, writer, listen=hear if "suno" in listeners else None, agent_chat=agent_chat)
     router = APIRouter(prefix="/api/labs")
     live_engines = [i for i in listeners if i not in paid and urls.get(i)]  # engines that speak the streaming protocol and are free
 
@@ -293,7 +308,8 @@ def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float
         loop = asyncio.get_running_loop()
         writer_up = await loop.run_in_executor(None, writer.available)
         return {"max_inr": cap, "labs": [
-            {"id": "pipeline", "title": "Pipeline", "component": "Every stage", "status": "ready", "scripts": flow.script_names()},
+            {"id": "pipeline", "title": "Pipeline", "component": "Every stage", "status": "ready", "scripts": flow.script_names(),
+             "agent_available": pipelines.agent_chat is not None, "default_instruction": _default_instruction(), "agent_cap_inr": pipelines.agent_cap_inr},
             {"id": "listen", "title": "Listen", "component": "Samvaad Suno", "status": "ready", "engines": engines},
             {"id": "understand", "title": "Understand", "component": "Samvaad Samjho", "status": "ready", "models": models.get("models", []),
              "default_model": models.get("default_model"), "stages": list(STAGES)},
@@ -466,7 +482,7 @@ def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float
 
     @router.post("/pipeline")
     async def pipeline_start(body: PipelineStartBody):
-        return await asyncio.get_running_loop().run_in_executor(None, pipelines.start, body.script)
+        return await asyncio.get_running_loop().run_in_executor(None, pipelines.start, body.script, body.mode, body.instruction, body.allow_paid, body.lead_name)
 
     @router.post("/pipeline/{session_id}/turn")
     async def pipeline_turn(session_id: str, text: str | None = Form(None), file: UploadFile | None = File(None), writer_on: bool = Form(False, alias="writer")):

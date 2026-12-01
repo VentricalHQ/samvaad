@@ -164,6 +164,8 @@ class PipelineSession:
     created: float = field(default_factory=time.time)
     last: float = field(default_factory=time.time)
     lock: asyncio.Lock = field(default_factory=asyncio.Lock)
+    mode: str = "script"  # "script" (the controller and the approved script) or "agent" (the instruction-led agent, no script)
+    agent: object | None = None
 
 
 def _ms(t0: float) -> int:
@@ -177,8 +179,10 @@ def _top(items: list[dict], n: int = 3) -> str:
 class Pipelines:
     """Calls kept in memory for the Pipeline lab, each with its own controller. `listen(pcm)` turns audio into text (the free listener)."""
 
-    def __init__(self, intents, choosers: ChooserModels, writer: Writer, listen=None):
+    def __init__(self, intents, choosers: ChooserModels, writer: Writer, listen=None, agent_chat=None, agent_cap_inr: float | None = None):
         self.intents, self.choosers, self.writer, self.listen = intents, choosers, writer, listen
+        self.agent_chat = agent_chat  # () -> chat(messages) -> str, or None when the language model is not available
+        self.agent_cap_inr = agent_cap_inr if agent_cap_inr is not None else float(os.environ.get("LABS_AGENT_MAX_INR") or 1.0)
         self.sessions: dict[str, PipelineSession] = {}
 
     def _sweep(self) -> None:
@@ -191,7 +195,25 @@ class Pipelines:
         if s is not None:
             shutil.rmtree(s.tmp, ignore_errors=True)
 
-    def start(self, script: str | None) -> dict:
+    def start_agent(self, instruction: str | None, allow_paid: bool, lead_name: str | None) -> dict:
+        """An instruction-led call: no script. The language model costs money, so it is confirmed first and capped."""
+        from voice_agent.agent import AgentSession
+        from voice_agent.nlu.responder import load_fact_sheet
+
+        if self.agent_chat is None:
+            raise HTTPException(503, "Instruction-led mode needs Sarvam's language model: set SARVAM_API_KEY and leave SARVAM_LLM on")
+        if not allow_paid:
+            raise HTTPException(409, "Instruction-led mode uses Sarvam's language model: about Rs 0.03 a turn, so a ten-turn call is about Rs 0.30 (capped at Rs "
+                                     f"{self.agent_cap_inr:g}). Send allow_paid to confirm")
+        facts = load_fact_sheet()
+        session = AgentSession(self.agent_chat(), instruction, facts["facts"], facts["never"], lead_name=lead_name)
+        first = session.opening()
+        sid = uuid.uuid4().hex[:12]
+        self.sessions[sid] = PipelineSession(sid, "instruction", 0, None, Path(tempfile.gettempdir()) / f"labs-agent-{sid}", first.reply, mode="agent", agent=session)
+        return {"session_id": sid, "scripts": script_names(), "script": "instruction", "persona": "pari", "opening": first.reply, "stage": session.gate["status"], "mode": "agent",
+                "spent_inr": round(session.spent_inr, 4), "policy": first.policy}
+
+    def start(self, script: str | None, mode: str = "script", instruction: str | None = None, allow_paid: bool = False, lead_name: str | None = None) -> dict:
         from voice_agent.lines import LineLibrary
         from voice_agent.objections import ObjectionLibrary
         from voice_agent.textsim import TextCall, offline_interpret
@@ -199,6 +221,8 @@ class Pipelines:
         self._sweep()
         if len(self.sessions) >= MAX_SESSIONS:
             raise HTTPException(429, "too many Pipeline calls are open: end one first")
+        if mode == "agent":
+            return self.start_agent(instruction, allow_paid, lead_name)
         name = script or "live"
         data = load_script(name)
         tmp = Path(tempfile.mkdtemp(prefix="labs-pipeline-"))
@@ -277,6 +301,8 @@ class Pipelines:
                 stages.append({"id": "input", "status": "ran", "ms": None, "summary": "Typed", "detail": {}})
                 stages.append({"id": "listen", "status": "skipped", "ms": None, "summary": "Nothing to listen to: you typed it", "detail": {}})
 
+            if s.mode == "agent":
+                return await self._agent_turn(s, heard, stages, all_t0, loop)
             stage_before = call.record.stage
             ctx = self._context(call)
             summary = summary_tokens(call_summary(call.controller, call.record))
@@ -350,3 +376,43 @@ class Pipelines:
 
             return {"text": heard, "reply": reply_text, "spoken_line": ", ".join(ids) or None, "stages": stages, "total_ms": _ms(all_t0),
                     "call": {"stage_before": stage_before, "stage_after": call.record.stage, "ended": ended, "outcome": outcome}}
+
+    async def _agent_turn(self, s: PipelineSession, heard: str, stages: list, all_t0: float, loop) -> dict:
+        """One customer line through the instruction-led agent: the stages are the same seven, with Policy where the controller was and Converse where the writer was."""
+        from voice_agent.app.labs import read_intent
+
+        agent = s.agent
+        if agent.spent_inr >= self.agent_cap_inr:
+            raise HTTPException(429, f"this call has spent Rs {agent.spent_inr:.2f}, the Rs {self.agent_cap_inr:g} cap for a Labs call: start a new call")
+        before = agent.gate["status"]
+        last_agent = next((m["content"] for m in reversed(agent.history) if m["role"] == "assistant"), None)
+        model = self.intents.get(None)
+        if model is None:
+            stages.append({"id": "understand", "status": "skipped", "ms": None, "summary": "No Samjho model on this machine", "detail": {}})
+        else:
+            t0 = time.perf_counter()
+            r = await loop.run_in_executor(None, read_intent, model, heard, None, {"prev": last_agent})
+            stages.append({"id": "understand", "status": "ran", "ms": _ms(t0), "summary": f"{r['label']} ({round(r['confidence'] * 100)}%)",
+                           "detail": {"version": r.get("version"), "candidates": _top(r["top"]), "rules at any stage": r["rules"]["global"]},
+                           "note": "For your information: in this mode the agent reads the line itself."})
+        t0 = time.perf_counter()
+        t = await loop.run_in_executor(None, agent.turn, heard)
+        took = _ms(t0)
+        meta = t.meta or {}
+        fired = ", ".join(t.policy) or None
+        stages.append({"id": "decide", "status": "ran", "ms": None,
+                       "summary": ("A fixed rule answered: " + (fired or "")) if t.source == "policy" else ("The rules held" + (f": {fired}" if fired else "")),
+                       "detail": {"qualification": agent.gate["status"] + (f" ({agent.gate['reason']})" if agent.gate.get("reason") else ""),
+                                  "what the customer told us": ", ".join(f"{k}={v}" for k, v in agent.fields.items()) or None, "problems found": ", ".join(t.problems) or None}})
+        stages.append({"id": "choose", "status": "skipped", "ms": None, "summary": "Not used here: there is no script to choose from", "detail": {}})
+        if t.source == "policy":
+            stages.append({"id": "write", "status": "skipped", "ms": None, "summary": "A rule answered, so the model was not asked", "detail": {}})
+        else:
+            stages.append({"id": "write", "status": "fallback" if t.source == "fallback" else "ran", "ms": took, "summary": t.reply,
+                           "detail": {"model": meta.get("model"), "meant": t.intent, "facts used": ", ".join(t.facts_used) or None, "tries": meta.get("attempts"),
+                                      "tokens": f"{meta.get('tokens_in', 0)} in, {meta.get('tokens_out', 0)} out", "cost of this turn": f"Rs {meta.get('cost_inr', 0):.3f}",
+                                      "this call so far": f"Rs {agent.spent_inr:.3f}"},
+                           **({"note": "Both of the model's replies broke a rule, so a safe line is said instead."} if t.source == "fallback" else {})})
+        stages.append({"id": "speak", "status": "planned", "ms": None, "summary": t.reply, "detail": {}, "note": "Samvaad Bolo is planned. This is the text that would be spoken."})
+        return {"text": heard, "reply": t.reply, "spoken_line": None, "stages": stages, "total_ms": _ms(all_t0),
+                "call": {"stage_before": before, "stage_after": agent.gate["status"], "ended": agent.ended, "outcome": agent.gate["status"] if agent.ended else None, "spent_inr": round(agent.spent_inr, 4)}}
