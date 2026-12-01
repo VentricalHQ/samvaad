@@ -11,4 +11,4 @@ export function SamvaadMark({ className }: { className?: string }) {
   );
 }
 
-export const SamvaadLockup = ({ className }: { className?: string }) => <span className={cn("inline-flex items-center gap-2", className)}><SamvaadMark /><span className="text-sm font-semibold text-samvaad">Samvaad</span></span>;
+export const SamvaadLockup = ({ className }: { className?: string }) => <span className={cn("inline-flex items-center gap-2.5", className)}><SamvaadMark className="h-9 w-9" /><span className="text-xl font-semibold tracking-tight text-samvaad">Samvaad</span></span>;

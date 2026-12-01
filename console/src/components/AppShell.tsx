@@ -57,14 +57,14 @@ export function AppShell() {
   return (
     <div className="flex h-dvh bg-bg text-text">
       <aside className="hidden w-[216px] shrink-0 flex-col border-r border-border bg-surface lg:flex" aria-label="Navigation">
-        <div className="flex h-14 items-center px-5"><SamvaadLockup /></div>
+        <div className="flex h-16 items-center px-5"><SamvaadLockup /></div>
         <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-3" aria-label="Pages"><SideLinks groups={NAV_GROUPS} review={review.count} /></nav>
         <div className="flex items-center justify-between border-t border-border px-4 py-3"><span className="text-xs text-subtle">Voice agent console</span><ThemeToggle /></div>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="z-30 shrink-0 border-b border-border bg-bg/95 backdrop-blur">
           <div className="flex min-h-14 flex-wrap items-center gap-x-4 gap-y-1.5 px-4 py-2 md:px-6">
-            <SamvaadMark className="lg:hidden" />
+            <SamvaadMark className="h-8 w-8 lg:hidden" />
             {here && <p className="hidden items-baseline gap-2 lg:flex"><span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">{here.group.label}</span><span className="text-subtle" aria-hidden>/</span><span className="text-md font-semibold">{here.item.label}</span></p>}
             <div className="ml-auto hidden lg:block"><LiveStatus /></div>
             <div className="ml-auto flex items-center gap-1 lg:hidden"><LiveStatus compact />{burger}</div>
