@@ -8,6 +8,15 @@ from collections.abc import Callable
 from voice_agent.script_store import ScriptStore
 
 
+def agent_options(llm_ok: Callable[[], bool], suno_up: Callable[[], bool]):
+    """The instruction-led mode for CallOptions.add: whether this machine can run one (Sarvam's language model and Suno), and the default instruction."""
+    def provider() -> dict:
+        from voice_agent.agent import DEFAULT_INSTRUCTION
+
+        return {"agent": {"available": bool(llm_ok()), "suno_up": bool(suno_up()), "default_instruction": DEFAULT_INSTRUCTION}}
+    return provider
+
+
 def samvad_led_options(chooser_available: Callable[[], bool], threshold: Callable[[], float]):
     """The Samvaad-led switch for CallOptions.add: {"samvad_led": bool, "samvad_threshold": float} where samvad_led says whether this machine has a reply chooser to
     lead with; a call that asks for it without one is refused before it starts."""

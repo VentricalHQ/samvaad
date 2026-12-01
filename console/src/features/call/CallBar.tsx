@@ -15,6 +15,7 @@ import { setCallChoice } from "@/lib/callChoice";
 import { callStart, getSnap, subscribe } from "@/lib/callStart";
 import { mockVariantWanted } from "@/lib/objectionsApi";
 import { fetchPersonas, NO_SCRIPT, type PersonaList } from "@/lib/personas";
+import type { ConvMode } from "@/lib/types";
 import { SPEED_LABEL, bundleLabel, scriptFamilyName, scriptLabel, scriptsFor, fetchCallOptions, type CallOptions } from "@/lib/versions";
 import { AudioSetup } from "./AudioSetup";
 import { HearVoice } from "./HearVoice";
@@ -28,8 +29,9 @@ const roundBtn =
 // Ended (outcome + Next call). The audio chip on the right opens device setup.
 export function CallBar({ name, setName }: { name: string; setName: (n: string) => void }) {
   const { state, status, health, syncEnded, dispatch, stageOrder, optionalStages } = useCall();
-  // Calls always start in script mode. The server still supports natural (AI-worded) calls; there is just no switch for it here.
-  const mode = "script";
+  const [callMode, setCallMode] = useState<ConvMode>("script"); // "agent": an instruction-led call, no script (the agent's words appear as text; Suno listens)
+  const [instruction, setInstruction] = useState("");
+  const mode: ConvMode = callMode;
   const audio = useAudio();
   const [setupOpen, setSetupOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -79,7 +81,7 @@ export function CallBar({ name, setName }: { name: string; setName: (n: string) 
   useEffect(() => {
     if (live) return;
     let ok = true;
-    void fetchCallOptions().then((o) => { if (ok) { setOptions(o); setBundle((cur) => cur ?? o?.default_model ?? null); setScriptSel((cur) => cur ?? o?.default_script ?? null); } });
+    void fetchCallOptions().then((o) => { if (ok) { setOptions(o); setInstruction((cur) => cur || o?.agent?.default_instruction || ""); setBundle((cur) => cur ?? o?.default_model ?? null); setScriptSel((cur) => cur ?? o?.default_script ?? null); } });
     return () => { ok = false; };
   }, [live]);
 
@@ -134,7 +136,7 @@ export function CallBar({ name, setName }: { name: string; setName: (n: string) 
     callStart.begin(name.trim(), () => { void api.stopCall().catch(() => undefined).then(go); });
     void run(async () => {
       try {
-        await api.startCall(name.trim(), mode, options && bundle && bundle !== options.default_model ? bundle : undefined, options && scriptSel && scriptSel !== defaultScript ? scriptSel : undefined, ledAvailable && !led ? false : undefined, personaId ?? undefined, writer ?? undefined, listener ?? undefined, speed, writerVerShown && writerVerSel ? writerVerSel : undefined);
+        await api.startCall(name.trim(), mode, options && bundle && bundle !== options.default_model ? bundle : undefined, options && scriptSel && scriptSel !== defaultScript ? scriptSel : undefined, ledAvailable && !led ? false : undefined, personaId ?? undefined, writer ?? undefined, listener ?? undefined, speed, writerVerShown && writerVerSel ? writerVerSel : undefined, mode === "agent" ? instruction : undefined);
         if (callStart.wasCancelled()) await api.stopCall().catch(() => undefined); // the operator gave up while it was starting
         else callStart.mark("posted");
       } catch (e) { callStart.fail(e instanceof Error ? e.message : String(e)); throw e; }
@@ -202,7 +204,7 @@ export function CallBar({ name, setName }: { name: string; setName: (n: string) 
               />
               <button
                 type="submit"
-                disabled={!name.trim() || !audioOk || busy || starting || chosen?.has_live_script === false}
+                disabled={!name.trim() || !audioOk || busy || starting || (mode === "agent" ? !options?.agent?.available || options?.agent?.suno_up === false || !instruction.trim() : chosen?.has_live_script === false)}
                 title={chosen?.has_live_script === false ? `${chosen.name}: ${NO_SCRIPT}` : audioOk ? "Start the call" : "Connect audio first"}
                 className={cn(roundBtn, "h-12 rounded-input bg-sun px-7 text-sun-fg hover:brightness-95")}
               >
@@ -213,6 +215,23 @@ export function CallBar({ name, setName }: { name: string; setName: (n: string) 
               {error && <span role="alert" className="text-sm text-danger-fg">{error}</span>}
             </div>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              {options?.agent && (
+                <label className="inline-flex items-center gap-2 text-muted">
+                  <span>Mode</span>
+                  <select value={callMode} onChange={(e) => setCallMode(e.target.value as ConvMode)} aria-label="How the agent runs this call" className="h-8 rounded-input border border-border bg-surface px-2 text-sm text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <option value="script">Script (today)</option>
+                    <option value="agent" disabled={!options.agent.available}>Instruction-led (no script, text only){options.agent.available ? "" : " — needs Sarvam's language model"}</option>
+                  </select>
+                </label>
+              )}
+              {mode === "agent" && options?.agent && (
+                <div className="basis-full space-y-1">
+                  <label className="block text-muted"><span>Instruction: who the agent is and how the call goes</span>
+                    <textarea value={instruction} onChange={(e) => setInstruction(e.target.value)} rows={6} maxLength={6000} aria-label="Instruction for the agent" className="mt-1 w-full rounded-input border border-border bg-surface px-3 py-2 text-sm leading-relaxed text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+                  </label>
+                  <p className="text-xs text-muted">The agent listens with Suno only. There is no voice yet: what it says appears in the transcript as text. The language model is Sarvam's, so each turn costs about Rs 0.03. {options.agent.suno_up === false && <span className="text-warning-fg">Suno is not running.</span>}</p>
+                </div>
+              )}
               {personas && (
                 <label className="inline-flex items-center gap-2 text-muted">
                   <span>Persona</span>

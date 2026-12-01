@@ -1,6 +1,6 @@
 // Shapes mirror src/voice_agent/events.py (event payloads) and CallRecord.to_dict() (saved calls).
 export type Speaker = "bot" | "customer";
-export type ConvMode = "script" | "natural";
+export type ConvMode = "script" | "natural" | "agent"; // "agent": instruction-led, no script
 export type StageStatus = "pending" | "passed" | "failed" | "skipped";
 
 // The reply chooser's judgement after a customer turn: its top candidates against the line the controller picked.

@@ -93,7 +93,7 @@ export function voiceLabel(voice: string): string {
   return `Voice: ${first.charAt(0).toUpperCase()}${first.slice(1).toLowerCase()}`;
 }
 
-export const modeLabel = (m: "script" | "natural" | null | undefined) => (m === "natural" ? "Natural AI" : "Script");
+export const modeLabel = (m: "script" | "natural" | "agent" | null | undefined) => (m === "natural" ? "Natural AI" : m === "agent" ? "Instruction-led" : "Script");
 
 // "कल शाम पाँच बजे (Fri 27 Nov, 17:00)": the customer's own words plus the resolved time.
 export function formatCallback(label?: string | null, at?: string | null): string | null {

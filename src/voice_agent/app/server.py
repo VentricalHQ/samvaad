@@ -24,11 +24,12 @@ _ID_RE = re.compile(r"^[\w-]+$")
 
 class StartCall(BaseModel):
     lead_name: str
-    mode: Literal["script", "natural"] | None = None  # None = the configured default; anything else is a 422
+    mode: Literal["script", "natural", "agent"] | None = None  # None = the configured default; anything else is a 422
     script_version: str | None = None  # a saved script version for this call (None = the live one); see GET /api/call/options
     model_version: str | None = None  # the intent model for this call (Track B; None = the current one): passed to the session factory as given
 
     persona: str | None = None  # who speaks on this call (a persona id; None = pari): its name, voice and live script (GET /api/personas)
+    instruction: str | None = Field(default=None, max_length=6000)  # mode "agent": the written instruction the agent follows (None = the lead-qualification one)
     brain: Literal["sarvam", "samvad"] | None = None  # the same switch under its clearer name: "samvad" = Samvaad end to end (its own models; Sarvam's chat only as the writer's backup), "sarvam" = as before
     speed: list[Literal["cache", "first_sentence", "race"]] | None = None  # "experimental speed" for Likho: which switches are ON for this call (default none: all OFF)
     listener: Literal["sarvam", "suno"] | None = None  # who hears the customer on this call: Sarvam's STT (default) or Samvaad Suno (Whisper on this Mac); Sarvam if Suno is down at call start
@@ -173,6 +174,14 @@ def create_app(
             raise HTTPException(409, "Open the audio panel and connect devices first")
         if (body.mode or settings.conversation_mode) == "natural" and not getattr(settings, "natural_mode", False):
             raise HTTPException(422, {"code": "natural_mode_disabled", "reason": "natural mode is disabled"})
+        if (body.mode or settings.conversation_mode) == "agent":  # an instruction-led call: Sarvam's language model, Suno to listen, text to speak (no text-to-speech)
+            from voice_agent.nlu.interpreter import llm_enabled  # noqa: PLC0415
+            from voice_agent.speech import suno as _suno  # noqa: PLC0415
+
+            if not (llm_enabled() and getattr(settings, "sarvam_api_key", "")):
+                raise HTTPException(422, {"code": "agent_needs_llm", "reason": "an instruction-led call needs Sarvam's language model: set SARVAM_API_KEY and leave SARVAM_LLM on"})
+            if not _suno.available():
+                raise HTTPException(409, {"code": "suno_not_running", "reason": "an instruction-led call listens with Suno, and Suno is not running"})
         chosen = body.model_dump(exclude_none=True, exclude={"lead_name", "mode", "brain"})
         if body.brain and not body.writer_backend:
             chosen["writer_backend"] = body.brain  # "brain" is the clearer name for the same per-call switch (writer_backend still works)

@@ -357,6 +357,19 @@ def main() -> None:
             return _vseen["v"]
 
         call_options.add(*samvad_writes_options(lambda: writer_available(settings.data_dir), _samvad_up, lambda: (os.environ.get("WRITER_BACKEND") or "sarvam").strip().lower(), _versions))  # the per-call toggle "Samvaad writes replies": on by default when its data files are there
+
+        from voice_agent.call_options import agent_options  # noqa: PLC0415
+        from voice_agent.nlu.interpreter import llm_enabled as _llm_on  # noqa: PLC0415
+        from voice_agent.speech import suno as _suno  # noqa: PLC0415
+
+        _sunoseen: dict = {"at": 0.0, "up": False}
+
+        def _suno_up() -> bool:  # (the console polls the options: look at the Suno server at most every 10 s)
+            if _time.monotonic() - _sunoseen["at"] > 10:
+                _sunoseen.update(at=_time.monotonic(), up=_suno.available())
+            return _sunoseen["up"]
+
+        call_options.add(agent_options(lambda: bool(_llm_on() and settings.sarvam_api_key), _suno_up))  # the instruction-led mode: its availability and default instruction
         if writer_available(settings.data_dir):
             import threading  # noqa: PLC0415
 

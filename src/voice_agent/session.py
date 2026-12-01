@@ -210,13 +210,14 @@ class CallSession:
 
     def __init__(self, settings, bus, store, lines, interpreter, tts, mic_factory, player, stt_factory,
                  *, lead_name: str | None = None, controller_factory=None, score_fn=None, summarize_fn=None,
-                 mode: str = "script", responder=None, objections=None, learning_fn=None, review_chat=None, shadow=None, chooser=None, models_info=None, samvad_led: bool = False, persona_id: str | None = None, writer=None):
+                 mode: str = "script", responder=None, objections=None, learning_fn=None, review_chat=None, shadow=None, chooser=None, models_info=None, samvad_led: bool = False, persona_id: str | None = None, writer=None, voice=None):
         self.models_info = models_info  # {bundle, intent, chooser}: recorded on the call
         self.persona_id = persona_id
         if writer is not None:
             self.NATURAL_CAP_S = max(self.NATURAL_CAP_S, writer.timeout_s + 0.6)  # the writer's own time limit, plus the voice for its first words
         self.writer = writer  # Samvaad writes replies (TECH-91): per-call toggle, default off; the controller still decides the state and the move
         self._writer_meta: dict | None = None
+        self.voice = voice  # how an instruction-led call's words reach the customer (voice.py): text only now, Samvaad Bolo later; None for scripted calls
         self.samvad_led = bool(samvad_led and chooser is not None)  # Samvaad-led: the chooser's pick replaces the controller's question (guardrails stay in the controller)
         self.chooser = chooser  # the reply chooser (CHOOSER_MODEL): ranks the controller's candidates in shadow, never decides
         self.shadow = shadow  # the shadow intent classifier (SHADOW_MODEL), or None: records a prediction, never changes behaviour
@@ -326,7 +327,8 @@ class CallSession:
         mic = self.mic_factory()
         consume = None
         try:
-            self._apply(controller.start(), latency_from=None)
+            first = getattr(controller, "astart", None)  # an instruction-led controller opens with a blocking model call: awaited, so the loop is never frozen
+            self._apply(await first() if first else controller.start(), latency_from=None)
             events = self.stt_factory().run(self._tap(mic))
             consume = asyncio.create_task(self._consume(events))
             done = asyncio.create_task(self._done.wait())
@@ -704,7 +706,9 @@ class CallSession:
             # never a filler AND an ack in the same turn: the filler already played, so the ack goes
             reply.utterances = [u for u in reply.utterances if not u.line_id.startswith("ack_")] or reply.utterances
         previous = self._speak_task
-        if self._natural_eligible(reply):
+        if self.mode == "agent":
+            self._speak_task = asyncio.create_task(self._speak_agent(reply, latency_from, after=previous))
+        elif self._natural_eligible(reply):
             self._speak_task = asyncio.create_task(self._speak_natural(reply, latency_from, after=previous))
         else:
             self._speak_task = asyncio.create_task(self._speak(reply, latency_from, after=previous))
@@ -858,6 +862,34 @@ class CallSession:
             log.exception("resuming failed")
             self.bus.publish("error", {"message": f"speech failed: {exc}"})
         self._finish_speaking(st.reply, True)
+
+    async def _speak_agent(self, reply: Reply, latency_from: float | None, after: asyncio.Task | None = None) -> None:
+        """An instruction-led reply: its words go into the transcript, and are voiced only if the call's Voice speaks (Samvaad Bolo, later).
+        No scripted line and no text-to-speech here."""
+        if after is not None and not after.done():
+            try:
+                await after
+            except (asyncio.CancelledError, Exception):
+                pass
+        self._barged = False
+        first = True
+        for utt in reply.utterances:
+            if self._done.is_set():
+                break
+            turn = Turn("bot", utt.text, time.time(), line_id=utt.line_id)
+            turn.branch, turn.decided_by = "agent", "agent"
+            if first and latency_from is not None:
+                turn.latency_ms = int(1000 * (time.perf_counter() - latency_from))
+            first = False
+            self.record.turns.append(turn)
+            self._publish_turn(len(self.record.turns) - 1)
+            if self.voice is not None and self.voice.speaks:
+                pcm, rate = await self.voice.synth(utt.text, utt.tone)
+                if self._barged or self._done.is_set():
+                    turn.interrupted = self._barged
+                    break
+                await self.player.play(pcm, rate)
+        self._finish_speaking(reply, True)
 
     def _finish_speaking(self, reply: Reply, arm: bool) -> None:
         if reply.end_call or self.record.stage == "ended":
@@ -1288,6 +1320,7 @@ class CallSession:
         record.cost_inr = round(
             self._stt_bytes / 32000 * STT_PER_S + (self._live_tts_chars + self._speculative_chars) * TTS_PER_CHAR
             + llm_in / CHARS_PER_TOKEN * LLM_IN_PER_TOKEN + llm_out / CHARS_PER_TOKEN * LLM_OUT_PER_TOKEN, 4)
+        record.cost_inr = round(record.cost_inr + float(getattr(self.controller, "extra_cost_inr", lambda: 0.0)()), 4)  # an instruction-led call's language model
         wasted = max(0, self._guess_chars - self._guess_hit_chars)  # the guesses that were not the line said: Sarvam TTS paid for nothing
         record.speculative = {"chars": self._speculative_chars, "cost_inr": round(self._speculative_chars * TTS_PER_CHAR, 4),
                               "guess_chars": self._guess_chars, "guess_cost_inr": round(self._guess_chars * TTS_PER_CHAR, 4),
@@ -1361,12 +1394,48 @@ class CallSession:
             log.exception("learning analysis failed for call %s", getattr(record, "call_id", "?"))
 
 
+def build_agent_session(settings, bus, store, lead_name: str, *, mic_factory, player, instruction: str | None = None, stt_silence_ms: int | None = None) -> CallSession:
+    """An instruction-led call: the agent follows a written instruction and answers from approved facts, with no script. It LISTENS with Suno only (never Sarvam's listener)
+    and SPEAKS as text only (Samvaad Bolo does not exist yet): no text-to-speech client is built, so none can be used. The language model is Sarvam's for now."""
+    import dataclasses
+
+    from voice_agent.agent import AgentSession
+    from voice_agent.agent_controller import AgentController
+    from voice_agent.lines import LineLibrary, assets_dir, content_path
+    from voice_agent.nlu.interpreter import Interpreter, disabled_chat, llm_enabled, sarvam_chat
+    from voice_agent.nlu.responder import load_fact_sheet
+    from voice_agent.speech import suno
+    from voice_agent.turn_taking import call_settings
+    from voice_agent.voice import NoTts, TextVoice
+
+    if not (llm_enabled() and getattr(settings, "sarvam_api_key", "")):
+        raise ValueError("an instruction-led call needs Sarvam's language model (SARVAM_API_KEY, and SARVAM_LLM on)")
+    if not suno.available():
+        raise ValueError("an instruction-led call listens with Suno, and Suno is not running")
+    settings = call_settings(settings, stt_silence_ms)
+    # nobody hears the agent yet, so the customer reads the transcript: the "are you there?" silence must wait much longer than on a spoken call
+    settings = dataclasses.replace(settings, no_input_timeout_s=float(os.environ.get("AGENT_NO_INPUT_TIMEOUT_S") or 45))
+    facts = load_fact_sheet()
+    agent = AgentSession(sarvam_chat(settings, temperature=0.3, max_tokens=400, json_mode=True), instruction, facts["facts"], facts["never"], lead_name=lead_name)
+    lines = LineLibrary.load(content_path(), "text", assets_dir(), agent_name=settings.agent_name)  # (the session expects a library; nothing is spoken from it)
+    interpreter = Interpreter(disabled_chat(), lines.faq_index())  # (no Sarvam chat for the post-call summary either: the template summary is used)
+    session = CallSession(settings, bus, store, lines, interpreter, NoTts(), mic_factory, player, lambda: suno.SunoSession(settings), lead_name=lead_name, mode="agent",
+                          controller_factory=lambda record: AgentController(agent, record), voice=TextVoice())
+    session.listener_info = {"requested": "suno", "used": "suno", "reason": None, "version": suno.last_ready().get("version") or suno.SUNO_VERSION}
+    session._stt_billed = False  # Suno listens for ₹0
+    session._keep_audio = False  # and never hands a turn to Sarvam
+    session.learning = False  # the post-call review is a Sarvam chat call too
+    return session
+
+
 def build_session(settings, bus, store, lead_name: str, *, mic_factory, player, mode: str | None = None,
                   objections=None, script=None, script_version: str | None = None, model_version: str | None = None,
                   stt_silence_ms: int | None = None, samvad_led: bool = False, persona: str | None = None, samvad_writes: bool = False,
-                  writer_backend: str | None = None, writer_version: str | None = None, listener: str | None = None, speed: list[str] | None = None, experimental_speed: bool = False) -> CallSession:
+                  writer_backend: str | None = None, writer_version: str | None = None, listener: str | None = None, speed: list[str] | None = None, experimental_speed: bool = False, instruction: str | None = None) -> CallSession:
     """Wire the real components for one call. Audio comes from the caller (the console's AudioHub). `script` (script_store.LiveScript) gives
     the lines of the version that is live now; without it the packaged yaml is used."""
+    if (mode or getattr(settings, "conversation_mode", "script") or "script") == "agent":
+        return build_agent_session(settings, bus, store, lead_name, mic_factory=mic_factory, player=player, instruction=instruction, stt_silence_ms=stt_silence_ms)
     from voice_agent.lines import LineLibrary, assets_dir, content_path
     from voice_agent.nlu.interpreter import Interpreter, llm_enabled, sarvam_chat
     from voice_agent.speech.stt import SttSession
