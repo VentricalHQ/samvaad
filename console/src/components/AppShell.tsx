@@ -58,7 +58,6 @@ export function AppShell() {
     <div className="flex h-dvh bg-bg text-text">
       <aside className="hidden w-[216px] shrink-0 flex-col border-r border-border bg-surface lg:flex" aria-label="Navigation">
         <div className="flex h-14 items-center px-5"><SamvaadLockup /></div>
-        <div className="px-5 pb-2" title="The model family that runs the calls"><SamvaadLockup /></div>
         <nav className="min-h-0 flex-1 overflow-y-auto px-3 py-3" aria-label="Pages"><SideLinks groups={NAV_GROUPS} review={review.count} /></nav>
         <div className="flex items-center justify-between border-t border-border px-4 py-3"><span className="text-xs text-subtle">Voice agent console</span><ThemeToggle /></div>
       </aside>
