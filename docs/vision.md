@@ -120,7 +120,7 @@ Phases for ITT-112:
 
 ## Versioning
 
-Parts are versioned separately, and a release number is computed from them. Adding `agent` mode is a MINOR release of the engine. A new Likho with the same contract is a MINOR bump of the release (for example 2.5.0). A different kind of Likho would be a MAJOR one.
+Parts are versioned separately, and a release number is computed from them. The engine (the software) and the model bundle are versioned separately. Adding `agent` mode is a MINOR release of the engine. The bundle changes only when a model does: a new Likho with the same contract is a MINOR bump of the bundle. A different kind of Likho would be a MAJOR one.
 
 ## Open questions
 

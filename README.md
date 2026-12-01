@@ -10,7 +10,8 @@
 
 <br/>
 
-![Version](https://img.shields.io/badge/samvaad-2.4.0-0B6B66?style=flat-square)
+![Models](https://img.shields.io/badge/samvaad%20models-2.4.0-0B6B66?style=flat-square)
+![Engine](https://img.shields.io/badge/engine-2.5.0-1F8A84?style=flat-square)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=flat-square)
 ![Python](https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Node](https://img.shields.io/badge/node-18%2B-5FA04E?style=flat-square&logo=node.js&logoColor=white)
@@ -48,9 +49,9 @@ Most voice bots hand the whole conversation to a language model and hope. Samvaa
 
 ## 📦 Versions and components
 
-### Latest release: Samvaad `2.4.0`
+### Latest model release: Samvaad `2.4.0`
 
-Samvaad is released as one bundle with one version, even though it has three parts inside. The bundle version is computed from the previous bundle: MAJOR if a part's major changed, MINOR if a part's minor changed, otherwise PATCH.
+The models are released as one bundle with one version, even though it has three parts inside. The engine that runs them is versioned separately (below), so the two numbers can differ. The bundle version is computed from the previous bundle: MAJOR if a part's major changed, MINOR if a part's minor changed, otherwise PATCH.
 
 | Part of the 2.4.0 bundle | What it does | Version |
 |---|---|---|
@@ -67,12 +68,12 @@ Samvaad is released as one bundle with one version, even though it has three par
 
 ### Everything else in the repo
 
-The engine and the console carry the release version. Scripts are versioned on their own, because a script can change without the engine changing.
+The engine and the console carry their own version, separate from the models' bundle. Scripts are versioned on their own, because a script can change without the engine changing.
 
 | Component | What it is | Version | Where |
 |---|---|---|---|
-| **Agent engine** | Call controller, parsers, speech and NLU layers, FastAPI server | `2.4.0` | [`src/voice_agent/`](src/voice_agent) |
-| **Operator console** | React + Vite web app to run calls, edit scripts, review and correct | `2.4.0` | [`console/`](console) |
+| **Agent engine** | The whole application: call controller, the instruction-led agent, parsers, speech and NLU layers, FastAPI server | `2.5.0` | [`src/voice_agent/`](src/voice_agent) |
+| **Operator console** | React + Vite web app to run calls, edit scripts, review and correct, and the Labs | `2.5.0` | [`console/`](console) |
 | **Script: SOP family** | Approved lines, questions and objection answers that follow the sales SOP gate order | `12.2.1` | [`content/v9/`](content/v9) |
 | **Script: own family** | The shorter, conversation-first script from top-performing calls; still captures every SOP field | `10.6.1` | [`content/v10_own/`](content/v10_own) |
 | **Earlier scripts** | Kept so past calls can be replayed against the script they used | `1.0.1` to `8.0.0` | [`content/`](content) `v1/` to `v8/` |
