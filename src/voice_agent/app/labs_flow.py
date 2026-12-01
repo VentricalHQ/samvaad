@@ -316,8 +316,9 @@ class Pipelines:
             else:
                 t0 = time.perf_counter()
                 pick = await loop.run_in_executor(None, rank_candidates, chooser, list(reply.candidates), label, summary, prev_line, s.table)
+                kept = " (kept the controller's own pick)" if pick.get("guess") else ""  # (no backslash or nested quotes inside an f-string: Python 3.11 rejects both)
                 stages.append({"id": "choose", "status": "fallback" if pick.get("guess") else "ran", "ms": _ms(t0),
-                               "summary": f"{pick.get('id')}{' (kept the controller\'s own pick)' if pick.get('guess') else ''}",
+                               "summary": f"{pick.get('id')}{kept}",
                                "detail": {"ranking": _top(pick.get("ranked") or []), "why not Chuno's pick": pick.get("reason"), "label": label, "version": pick.get("chooser_version")},
                                "note": "Observed only: the controller's line is the one used here."})
 
