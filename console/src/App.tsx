@@ -7,6 +7,7 @@ import { CallProvider } from "@/features/call/CallProvider";
 import { DatasetPage } from "@/features/dataset/DatasetPage";
 import { GoldPage } from "@/features/gold/GoldPage";
 import { HistoryPage } from "@/features/history/HistoryPage";
+import { LabsPage } from "@/features/labs/LabsPage";
 import { ModelsPage } from "@/features/models/ModelsPage";
 import { ObjectionsRedirect } from "@/features/objections/ObjectionsRedirect";
 import { ReviewCountProvider } from "@/features/review/ReviewCount";
@@ -32,6 +33,7 @@ export function App() {
             <Route path="objections" element={<ObjectionsRedirect />} />
             <Route path="dataset" element={<DatasetPage />} />
             <Route path="gold" element={<GoldPage />} />
+            <Route path="labs" element={<LabsPage />} />
             <Route path="models" element={<ModelsPage />} />
             <Route path="voice-test" element={<VoiceTestPage />} />
             <Route path="script" element={<ScriptPage />} />

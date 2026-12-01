@@ -399,6 +399,7 @@ def main() -> None:
     from voice_agent.app.voice_test import create_router as create_voice_test_router  # noqa: PLC0415
     from voice_agent.app.prewarm import create_router as create_prewarm_router  # noqa: PLC0415
     from voice_agent.app.models import create_router as create_models_router  # noqa: PLC0415
+    from voice_agent.app.labs import create_router as create_labs_router  # noqa: PLC0415
 
     recording = build_recording(settings, script) if not args.replay else None
     app_settings = build_app_settings(settings, call_options)
@@ -410,7 +411,7 @@ def main() -> None:
     app = create_app(settings, bus, store, factory, replay=args.replay, hub=hub, objections=objections, human_calls=human_calls,
                      candidates=create_candidates_router(candidate_store, library), candidate_sink=candidate_store.add,
                      script=script_router, call_options=call_options, leads=build_leads(settings), models=create_models_router(settings.data_dir),
-                     gold=create_gold_router(settings.data_dir), dataset=build_dataset_router(),
+                     gold=create_gold_router(settings.data_dir), dataset=build_dataset_router(), labs=create_labs_router(settings),
                      voice_test=create_voice_test_router(settings.data_dir), recording=recording, corrections=build_corrections(settings, store), scorecards=build_scorecards(settings, store),
                      prewarm=create_prewarm_router(settings, script=script) if not args.replay else None, app_settings=app_settings, bots=bots)
     uvicorn.run(app, host=args.host, port=settings.port)

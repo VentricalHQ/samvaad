@@ -1,4 +1,4 @@
-import { Bot, Boxes, Database, FileText, History, Inbox, Phone, Settings as SettingsIcon, Tag, Volume2, type LucideIcon } from "lucide-react";
+import { Bot, Boxes, Database, FileText, FlaskConical, History, Inbox, Phone, Settings as SettingsIcon, Tag, Volume2, type LucideIcon } from "lucide-react";
 
 export type NavItem = { to: string; label: string; hint: string; icon: LucideIcon; end?: boolean };
 export type NavGroup = { id: string; label: string; items: NavItem[] };
@@ -13,6 +13,9 @@ export const NAV_GROUPS: NavGroup[] = [
     { to: "/review", label: "Review", hint: "Teach the bot from real calls", icon: Inbox },
     { to: "/gold", label: "Gold set", hint: "Label the lines models are scored on", icon: Tag },
     { to: "/voice-test", label: "Voice test", hint: "Rate how human each voice sounds", icon: Volume2 },
+  ] },
+  { id: "labs", label: "Labs", items: [
+    { to: "/labs", label: "Labs", hint: "Try each model alone or side by side", icon: FlaskConical },
   ] },
   { id: "build", label: "Build", items: [
     { to: "/script", label: "Script", hint: "What Pari says, by version", icon: FileText },

@@ -72,6 +72,7 @@ def create_app(
     call_options=None,
     leads=None,
     dataset=None,
+    labs=None,
     dist_dir: Path | None = None,
 ) -> FastAPI:
     """session_factory(lead_name, mode) -> object with async run(), stop(), take_over(); mode is
@@ -251,6 +252,8 @@ def create_app(
         app.include_router(objections)
     if leads is not None:  # /api/leads: leads the bot made itself (the owners tenants gave us)
         app.include_router(leads)
+    if labs is not None:  # /api/labs: try one model, or several side by side, without touching a call (ITT-109)
+        app.include_router(labs)
     if script is not None:  # /api/script: script versions (Track A)
         app.include_router(script)
     if human_calls is not None:  # /api/human-calls: upload a human call and learn from it
