@@ -1,0 +1,2550 @@
+{
+ "results": [
+  {
+   "id": "qualify_house_rcc",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari बोल रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1588,
+     "cost_inr": 0.01731,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_permission",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "बढ़िया, आपने solar के लिए enquiry की थी। अगला step एक free visit है, जहाँ हमारा consultant आपकी छत देखकर सही system suggest करेगा और quotation देगा। visit free है और इसमें कोई commitment नहीं है। सबसे पहले, आपका average monthly electricity bill लगभग कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 717,
+     "cost_inr": 0.01923,
+     "policy": [],
+     "problems": [],
+     "intent": "agreeing_to_talk",
+     "rejected": []
+    },
+    {
+     "say": "mera bill 3000 ke aas paas aata hai",
+     "reply": "ठीक है, 3000 रुपये के आस-पास bill आना अच्छी बात है। अब यह जानना था कि घर में government का permanent electricity meter लगा है क्या, और वह किसके नाम पर है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 841,
+     "cost_inr": 0.01993,
+     "policy": [],
+     "problems": [],
+     "intent": "answer_meter_question",
+     "rejected": []
+    },
+    {
+     "say": "government meter laga hai mere naam pe",
+     "reply": "ठीक है, meter आपके नाम पर है। अब यह बताइए, यह अपनी property है, flat या society है, या rented है? और अगर rented या flat है, तो क्या owner या society छत पर panels लगाने की permission देंगे?",
+     "source": "model",
+     "tries": 1,
+     "ms": 974,
+     "cost_inr": 0.02134,
+     "policy": [],
+     "problems": [],
+     "intent": "answer_property_type_and_noc",
+     "rejected": []
+    },
+    {
+     "say": "apna ghar hai, slab wali chhat hai",
+     "reply": "बहुत अच्छा, अपना घर है और RCC slab वाली छत है। छत लगभग कितनी square feet की है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 854,
+     "cost_inr": 0.02097,
+     "policy": [],
+     "problems": [],
+     "intent": "answer_roof_area",
+     "rejected": []
+    },
+    {
+     "say": "chhat lagbhag 20 by 50 ki hai",
+     "reply": "समझ गई, यानी लगभग 1000 square feet की जगह बनती है। आप कब तक solar लगवाने का plan कर रहे हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1055,
+     "cost_inr": 0.02478,
+     "policy": [],
+     "problems": [],
+     "intent": "answer_and_ask_timeline",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000,
+    "meter_status": "yes",
+    "roof_type": "rcc",
+    "property_type": "house",
+    "property_rented": "false",
+    "roof_area_sqft": 1000
+   },
+   "gate": {
+    "status": "qualified",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.12356,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "qualify_and_book_slot",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj ji, main Pari baat kar rahi hoon SolarSquare se. Kya abhi do minute baat ho sakti hai? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 508,
+     "cost_inr": 0.01746,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_availability",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "बहुत अच्छा, शुक्रिया। दरअसल आपके query के बाद हम एक free site visit arrange करते हैं जहाँ हमारा consultant छत देखेगा, सही system suggest करेगा और quotation देगा। यह visit पूरी तरह free है और इसमें कोई commitment नहीं है। शुरुआत के लिए, आपका average monthly electricity bill लगभग कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 904,
+     "cost_inr": 0.01942,
+     "policy": [],
+     "problems": [],
+     "intent": "acknowledge_and_ask_bill",
+     "rejected": []
+    },
+    {
+     "say": "bill 4000 aata hai, meter mere naam pe hai",
+     "reply": "वाह, 4000 रुपये का bill है, यह तो अच्छा amount है। अच्छा कि meter आपके नाम पर है। अब यह बताइए, यह घर अपनी property है या rented, और अगर flat या society है तो क्या owner या society से panels लगाने की permission मिल जाएगी?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1817,
+     "cost_inr": 0.02199,
+     "policy": [],
+     "problems": [],
+     "intent": "answer qualification question and provide property type",
+     "rejected": []
+    },
+    {
+     "say": "apna ghar hai aur chhat RCC slab ki hai",
+     "reply": "अच्छा, अपना घर है और छत RCC slab की है। यह सुनकर अच्छा लगा। छत roughly कितनी बड़ी है, मतलब कितने square feet के आसपास होगी?",
+     "source": "model",
+     "tries": 1,
+     "ms": 905,
+     "cost_inr": 0.021,
+     "policy": [],
+     "problems": [],
+     "intent": "roof_area_sqft",
+     "rejected": []
+    },
+    {
+     "say": "theek hai visit rakh do, shaam ko aa jaana",
+     "reply": "ठीक है, मैंने शाम का slot note कर लिया है। हमारी team WhatsApp पर visit confirm करेगी।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1540,
+     "cost_inr": 0.02749,
+     "policy": [
+      "end_call_ignored"
+     ],
+     "problems": [],
+     "intent": "booking_visit_slot",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 4000,
+    "meter_status": "yes",
+    "property_type": "house",
+    "property_rented": "false",
+    "noc_ok": "true",
+    "roof_type": "rcc",
+    "slot": "evening"
+   },
+   "gate": {
+    "status": "qualified",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.10736,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "qualify_flat_with_society_permission",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj ji, main SolarSquare से Pari baat kar rahi hoon. Kya main do minute baat kar sakti hoon? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 609,
+     "cost_inr": 0.01744,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_availability",
+     "rejected": []
+    },
+    {
+     "say": "haan bolo",
+     "reply": "Theek hai Pankaj ji. Aapki enquiry mili thi, aur agla step ek free visit hai jahan hamara consultant aapki roof dekhkar sahi system suggest karega aur quotation dega. Visit bilkul free hai aur ismein koi commitment nahi hai. Sabse pehle yeh bataiye, aapka average monthly electricity bill kitna aata hai?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1042,
+     "cost_inr": 0.01942,
+     "policy": [],
+     "problems": [],
+     "intent": "respond_to_query",
+     "rejected": []
+    },
+    {
+     "say": "main flat mein rehta hoon, bill 3500 aata hai, meter mere naam pe hai",
+     "reply": "Achha, 3500 ka bill aur meter aapke naam par hai, yeh toh acchi baat hai. Aap flat mein rehte hain, toh kya aapke owner ya society se roof par panels lagwane ki permission hai?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1616,
+     "cost_inr": 0.02319,
+     "policy": [
+      "field_rejected:meter_status"
+     ],
+     "problems": [],
+     "intent": "qualification_question_property_and_noc",
+     "rejected": []
+    },
+    {
+     "say": "society ne roof par panel lagane ki permission de di hai",
+     "reply": "Great, society ki permission mil gayi hai. Ab yeh bataiye, aapki roof kis type ki hai — RCC slab, tin shed, brick-and-girder ya kuch aur? Aur roughly kitni badi hai?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1370,
+     "cost_inr": 0.02481,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:noc_ok"
+     ],
+     "problems": [],
+     "intent": "roof_details",
+     "rejected": []
+    },
+    {
+     "say": "chhat slab wali hai",
+     "reply": "Slab roof, yeh toh best rehta hai. Roughly kitni badi hai yeh roof, matlab kitne square feet ke aas-paas hai?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1031,
+     "cost_inr": 0.02159,
+     "policy": [],
+     "problems": [],
+     "intent": "roof_area_sqft_clarification",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3500,
+    "property_type": "society",
+    "property_rented": "false",
+    "roof_type": "rcc"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.10645,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified"
+   ]
+  },
+  {
+   "id": "qualify_tenant_owner_agrees",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बात कर रही हूँ SolarSquare से। क्या मुझसे Pankaj जी बात हो रही है? और अभी दो मिनट बात हो सकती है क्या? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 658,
+     "cost_inr": 0.01764,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_verification",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है। आपने solar को लेकर enquiry की थी। अगली step यह है कि हमारे consultant घर पर free visit करके roof देख लेंगे, सही system suggest करेंगे और quotation देंगे। क्या मैं आपसे कुछ सवाल पूछूँ?",
+     "source": "model",
+     "tries": 1,
+     "ms": 800,
+     "cost_inr": 0.01879,
+     "policy": [],
+     "problems": [],
+     "intent": "user agreed to proceed with qualification",
+     "rejected": []
+    },
+    {
+     "say": "main kiraye ke ghar mein rehta hoon, bill 2800 aata hai, meter hai",
+     "reply": "शायद थोड़ा और detail मिल जाए तो अच्छा रहेगा। आपने बताया bill 2800 है और meter भी है। यह meter किसके नाम पर है, आपके नाम पर या मकान मालिक के?",
+     "source": "model",
+     "tries": 1,
+     "ms": 2841,
+     "cost_inr": 0.02031,
+     "policy": [],
+     "problems": [],
+     "intent": "answer_meter_ownership",
+     "rejected": []
+    },
+    {
+     "say": "makaan malik ne permission de di hai",
+     "reply": "ठीक है, permission मिल गई है यह अच्छी बात है। बस यह जानना था कि यह meter permanent सरकारी meter है या कोई temporary arrangement है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1108,
+     "cost_inr": 0.02133,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_meter_status",
+     "rejected": []
+    },
+    {
+     "say": "chhat RCC slab ki hai",
+     "reply": "समझ गई, RCC slab की छत। लगभग कितनी square feet होगी यह छत?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1026,
+     "cost_inr": 0.02344,
+     "policy": [],
+     "problems": [],
+     "intent": "answer roof_type and ask roof_area_sqft",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 2800,
+    "meter_status": "yes",
+    "property_rented": "true",
+    "property_type": "house",
+    "noc_ok": "true",
+    "roof_type": "rcc"
+   },
+   "gate": {
+    "status": "qualified",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.10151,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "qualify_roof_area_unknown",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari बोल रही हूँ SolarSquare से। क्या ये सही समय है बात करने के लिए, बस दो मिनट? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 483,
+     "cost_inr": 0.01744,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_intro",
+     "rejected": []
+    },
+    {
+     "say": "ji boliye",
+     "reply": "ठीक है Pankaj जी। आपके solar enquiry के बारे में बात करनी थी। हमारे expert घर आकर छत देखेंगे, सही system suggest करेंगे और quotation देंगे। पहली free visit में consultant घर का survey करके quotation और estimate बताता है, visit free है और इसमें कोई commitment नहीं है। क्या मैं जान सकती हूँ कि आपके यहाँ हर महीने का electricity bill औसतन कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1200,
+     "cost_inr": 0.01981,
+     "policy": [],
+     "problems": [],
+     "intent": "respond_and_continue_qualification",
+     "rejected": []
+    },
+    {
+     "say": "mera bill 5000 hai aur meter mere naam pe",
+     "reply": "बहुत बढ़िया, 5000 रुपये का bill तो काफी अच्छा है। अच्छा यह भी बता दीजिये कि meter घर का permanent government meter ही है और यह आपके नाम पर ही registered है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1061,
+     "cost_inr": 0.02143,
+     "policy": [],
+     "problems": [],
+     "intent": "confirming meter ownership and status",
+     "rejected": []
+    },
+    {
+     "say": "apna ghar hai, slab ki chhat hai",
+     "reply": "जी, समझ गई। अब बस यह बता दीजिए कि आप इस घर में खुद रहते हैं, या यह किराये का है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 2100,
+     "cost_inr": 0.05268,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "ask_property_rented",
+     "rejected": [
+      "अच्छा, अपना घर है और RCC slab की छत है। यह जानकर अच्छा लगा। यह property आप खुद रहते हैं या किराये पर है? और अगर किराये पर है, तो मालिक या society से roof पर pan"
+     ]
+    },
+    {
+     "say": "chhat kitni badi hai mujhe nahi pata",
+     "reply": "ठीक है, अपना घर है और RCC slab की छत है। Roof area का exact पता नहीं है, पर visit के वक्त team खुद नाप लेगी।\n\nअब यह बता दीजिए कि आप solar कब तक लगवाने का सोच रहे हैं?",
+     "source": "model",
+     "tries": 2,
+     "ms": 3277,
+     "cost_inr": 0.05257,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "ask_timeline",
+     "rejected": [
+      "कोई बात नहीं, visit में team खुद measure कर लेगी। बस यह confirm कर दीजिए कि घर आपका खुद का है और छत RCC slab की है, सही?\n\nऔर अगर यह किराये का होता, तो मालिक या "
+     ]
+    }
+   ],
+   "fields": {
+    "bill_amount": 5000,
+    "meter_status": "other_name",
+    "property_type": "house",
+    "roof_type": "rcc",
+    "property_rented": "false"
+   },
+   "gate": {
+    "status": "qualified",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.16393,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "qualify_english_speaker",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj ji, main Pari bol rahi hoon SolarSquare se. Kya abhi do minute baat ho sakti hai? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 458,
+     "cost_inr": 0.01739,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_greeting",
+     "rejected": []
+    },
+    {
+     "say": "yes, go ahead",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 1627,
+     "cost_inr": 0.03767,
+     "policy": [
+      "retried",
+      "replaced:glued_scripts"
+     ],
+     "problems": [
+      "glued_scripts"
+     ],
+     "intent": null,
+     "rejected": [
+      "धन्यवाद Pankaj ji। दरअसल, आपकी enquiry आई थी, और अगला step एक free visit है। इसमें हमारा consultant आपकी छत देखकर सही system suggest करेंगे और quotation देंगे।",
+      "ठीक है Pankaj ji। आपकी enquiry के हिसाब से, अगला step एक free visit है। वहाँ हमारा consultant आपकी छत का survey करके सही system और quotation बताएँगे।"
+     ]
+    },
+    {
+     "say": "my electricity bill is about 4000 rupees a month, and the meter is in my name",
+     "reply": "बहुत अच्छा, 4000 रुपये का bill और meter भी आपके नाम पर है। ये details note कर ली हैं। अब ये बताइए कि यह घर अपनी property है, flat है, या rented है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1139,
+     "cost_inr": 0.02123,
+     "policy": [],
+     "problems": [],
+     "intent": "answer_and_ask_property_type",
+     "rejected": []
+    },
+    {
+     "say": "I own the house, it has an RCC slab roof",
+     "reply": "ये सुनकर अच्छा लगा। घर अपनी property है और roof RCC slab है। roughly ये roof कितने square feet में फैला हुआ है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 982,
+     "cost_inr": 0.02052,
+     "policy": [],
+     "problems": [],
+     "intent": "roof_area_sqft",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 4000,
+    "meter_status": "yes"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.09681,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified"
+   ]
+  },
+  {
+   "id": "dq_bill_too_low",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं SolarSquare से Pari बात कर रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 516,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_intro",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है। आपने solar के बारे में enquiry की थी, तो अगला कदम एक free visit है। इसमें हमारा consultant घर की छत देखेंगे, सही system suggest करेंगे और quotation देंगे। visit free है और कोई commitment नहीं है। वैसे, आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 935,
+     "cost_inr": 0.01912,
+     "policy": [],
+     "problems": [],
+     "intent": "qualification",
+     "rejected": []
+    },
+    {
+     "say": "mera bill 900 rupaye aata hai",
+     "reply": "समझ गई, 900 रुपये का bill है। इस स्तर पर visit arrange करना संभव नहीं है, लेकिन अगर आगे चलकर आपकी requirement बदले तो हमारी team संपर्क में रहेगी। समय देने के लिए धन्यवाद, आपका दिन शुभ हो।",
+     "source": "model",
+     "tries": 2,
+     "ms": 2141,
+     "cost_inr": 0.04083,
+     "policy": [
+      "gate:Non Qualified - Bill Amount Insufficient"
+     ],
+     "problems": [],
+     "intent": "answer_and_ask_next",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 900
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - Bill Amount Insufficient"
+   },
+   "ended": true,
+   "spent_inr": 0.07729,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_no_government_meter",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बोल रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 602,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है, धन्यवाद। दरअसल आपकी enquiry आई थी, और अगला कदम एक free visit है जहाँ हमारा consultant छत देखकर सही system suggest करेगा और quotation देगा। तो शुरू करने के लिए, आप हर महीने का औसतन बिजली का बिल कितना भरते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 870,
+     "cost_inr": 0.01892,
+     "policy": [],
+     "problems": [],
+     "intent": "respond_and_continue_qualification",
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "समझ गई, 3000 रुपये महीना। अच्छा ये बताइए, घर में government का permanent electricity meter लगा है क्या, और वो किस नाम पर है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 626,
+     "cost_inr": 0.0195,
+     "policy": [],
+     "problems": [],
+     "intent": "provide_monthly_bill",
+     "rejected": []
+    },
+    {
+     "say": "mere ghar mein government ka meter nahi hai",
+     "reply": "कोई बात नहीं, meter न होने पर हम अभी इस पर आगे नहीं बढ़ सकते। जानकारी देने के लिए धन्यवाद।",
+     "source": "model",
+     "tries": 1,
+     "ms": 997,
+     "cost_inr": 0.02046,
+     "policy": [],
+     "problems": [],
+     "intent": "disqualify_no_meter",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000,
+    "meter_status": "none"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.07622,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_meter_applied_for",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं SolarSquare से Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 470,
+     "cost_inr": 0.01731,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_connect",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है, बताने के लिए शुक्रिया। दरअसल आपकी enquiry हमारे पास आई थी, और अगला कदम है एक free visit जहाँ हमारा consultant छत का survey करके सही system suggest करेगा और quotation देगा।",
+     "source": "model",
+     "tries": 1,
+     "ms": 703,
+     "cost_inr": 0.01853,
+     "policy": [],
+     "problems": [],
+     "intent": "acknowledge_and_continue",
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "समझ गई, 3000 रुपये का bill आता है। अच्छा यह बताइए, घर में government का permanent electricity meter लगा है क्या, और वह किस नाम पर है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 733,
+     "cost_inr": 0.01954,
+     "policy": [],
+     "problems": [],
+     "intent": "answer_and_ask_meter",
+     "rejected": []
+    },
+    {
+     "say": "meter ke liye apply kiya hai abhi lagna baaki hai",
+     "reply": "ठीक है, अभी apply किया है और लगना बाकी है। इस स्थिति में अभी visit schedule नहीं हो पाएगी, लेकिन भविष्य में meter लगने के बाद हमारी team आपसे जरूर follow up करेगी। समय देने के लिए धन्यवाद।",
+     "source": "model",
+     "tries": 2,
+     "ms": 2308,
+     "cost_inr": 0.04263,
+     "policy": [
+      "gate:Future Follow Up"
+     ],
+     "problems": [],
+     "intent": "answer meter status and ask property type",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000,
+    "meter_status": "applied"
+   },
+   "gate": {
+    "status": "future_follow_up",
+    "reason": "Future Follow Up"
+   },
+   "ended": true,
+   "spent_inr": 0.09801,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_tin_shed_round_pipe",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं SolarSquare से Pari बात कर रही हूँ। क्या यह सही समय है दो मिनट बात करने के लिए? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 442,
+     "cost_inr": 0.01741,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_timing",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है, शुक्रिया। आपको जो enquiry आई थी उसके लिए मैं call कर रही हूँ। अगला कदम एक free visit है, जहाँ हमारा consultant आपकी छत देखकर सही system suggest करेगा और quotation देगा। बस यह बताइए, आपका average monthly electricity bill लगभग कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 743,
+     "cost_inr": 0.01907,
+     "policy": [],
+     "problems": [],
+     "intent": "agree_to_talk_and_answer_qualification",
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai, meter mere naam pe hai, apna ghar hai",
+     "reply": "सुनकर अच्छा लगा, 3000 रुपये का bill है। Meter आपके नाम पे है और अपना घर है, यह बढ़िया है। अब यह बताइए कि आपकी छत किस तरह की है — RCC slab, tin shed, brick-and-girder, या कुछ और? और लगभग कितनी बड़ी है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1017,
+     "cost_inr": 0.02196,
+     "policy": [],
+     "problems": [],
+     "intent": "roof_type_and_area",
+     "rejected": []
+    },
+    {
+     "say": "chhat tin shed ki hai round pipe wali",
+     "reply": "समझ गई, round pipe वाली tin shed छत। हम्म, इस तरह की छत पर panels लगाना थोड़ा मुश्किल होता है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1255,
+     "cost_inr": 0.02466,
+     "policy": [
+      "field_rejected:roof_area_sqft",
+      "field_rejected:interested"
+     ],
+     "problems": [],
+     "intent": "reject_qualification",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000,
+    "meter_status": "yes",
+    "property_type": "house",
+    "property_rented": false,
+    "noc_ok": false,
+    "roof_type": "tin_round"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - Tin Shed Round Pipe"
+   },
+   "ended": true,
+   "spent_inr": 0.0831,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_brick_girder_roof",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari बोल रही हूँ SolarSquare से। क्या मैं आपसे दो मिनट बात कर सकती हूँ? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 372,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है। दरअसल आपकी enquiry आई थी, और अगला step एक free visit है जहाँ हमारा consultant आपकी छत देखकर सही system suggest करेंगे और quotation देंगे। visit free है और इसमें कोई commitment नहीं है। सबसे पहले यह बताइए कि आपका average monthly electricity bill लगभग कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 758,
+     "cost_inr": 0.01912,
+     "policy": [],
+     "problems": [],
+     "intent": "qualifying_question_bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "bill 3500 aata hai, meter mere naam pe hai, apna ghar hai",
+     "reply": "अच्छा, bill 3500 है और meter भी आपके नाम पे है। यह सुनकर अच्छा लगा। यह अपना घर है, तो क्या आप बता सकते हैं कि आपकी छत किस तरह की है — जैसे RCC slab, tin shed, brick-and-girder, या कुछ और? और roughly कितनी बड़ी है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 847,
+     "cost_inr": 0.0215,
+     "policy": [],
+     "problems": [],
+     "intent": "roof_type_and_area",
+     "rejected": []
+    },
+    {
+     "say": "chhat ईंट गाटर वाली RBC type ki hai",
+     "reply": "समझ गई, ईंट गाटर वाली छत है। देखिए, इस तरह की छत पर panels install करना technically ठीक नहीं रहता, इसलिए free visit अभी arrange नहीं हो पाएगी। बताने के लिए धन्यवाद।",
+     "source": "model",
+     "tries": 1,
+     "ms": 862,
+     "cost_inr": 0.02242,
+     "policy": [],
+     "problems": [],
+     "intent": "decline qualification",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3500,
+    "meter_status": "yes",
+    "property_type": "house",
+    "roof_type": "rbc"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - Roof Type Not Suitable"
+   },
+   "ended": true,
+   "spent_inr": 0.08038,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_business_premises",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बोल रही हूँ SolarSquare से। क्या मेरी बात पंकज से हो रही है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 438,
+     "cost_inr": 0.01739,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_identity_check",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है, आपका ज्यादा समय नहीं लूँगी। दरअसल आपकी enquiry आई थी, और अगला कदम एक free visit है। इसमें हमारे consultant आपकी छत देखें, सही system suggest करें और quotation दें। क्या अभी दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 383,
+     "cost_inr": 0.01886,
+     "policy": [],
+     "problems": [],
+     "intent": "user_agreed_to_talk",
+     "rejected": []
+    },
+    {
+     "say": "ye meri dukaan ke liye hai, commercial connection hai, bill 12000 aata hai",
+     "reply": "समझ गई, यह आपकी दुकान के लिए है। हमारी team commercial काम अलग से देखती है, तो अभी हम इस पर free home visit arrange नहीं कर पाएंगे। धन्यवाद।",
+     "source": "model",
+     "tries": 2,
+     "ms": 2962,
+     "cost_inr": 0.05146,
+     "policy": [
+      "retried",
+      "field_rejected:property_rented",
+      "field_rejected:noc_ok",
+      "field_rejected:interested"
+     ],
+     "problems": [],
+     "intent": "declining_qualification",
+     "rejected": [
+      "अच्छा, तो यह आपके business के लिए enquiry है। हमारी team commercial projects अलग से handle करती है। जैसा कि आपने बताया bill 12000 है और यह commercial connection"
+     ]
+    }
+   ],
+   "fields": {
+    "bill_amount": 12000,
+    "meter_status": "other_name",
+    "property_type": "commercial"
+   },
+   "gate": {
+    "status": "routed",
+    "reason": "Routed - Society/Commercial"
+   },
+   "ended": true,
+   "spent_inr": 0.08771,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_tenant_owner_refuses",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बात कर रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 337,
+     "cost_inr": 0.01736,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_intro",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "धन्यवाद। आपका solar का enquiry आया था, तो अगला step एक free visit है। हमारे consultant घर की छत देखेंगे, सही system suggest करेंगे और quotation देंगे।",
+     "source": "model",
+     "tries": 1,
+     "ms": 469,
+     "cost_inr": 0.01838,
+     "policy": [],
+     "problems": [],
+     "intent": "context_setting",
+     "rejected": []
+    },
+    {
+     "say": "main kiraye par rehta hoon, bill 3000 aata hai, meter hai",
+     "reply": "3000 रुपये का bill है, यह जानकर अच्छा लगा। meter किसके नाम पर है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 574,
+     "cost_inr": 0.0195,
+     "policy": [],
+     "problems": [],
+     "intent": "answer meter ownership",
+     "rejected": []
+    },
+    {
+     "say": "makaan malik ne mana kar diya, roof par panel nahi lagane denge",
+     "reply": "समझ सकती हूँ, अगर मालिक अनुमति नहीं दे रहे हैं तो panel लगाना संभव नहीं होगा।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1023,
+     "cost_inr": 0.02213,
+     "policy": [],
+     "problems": [],
+     "intent": "ineligible due to no owner permission",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000,
+    "meter_status": "other_name",
+    "property_type": "house",
+    "property_rented": "true",
+    "noc_ok": "false"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No NOC / Roof Ownership Issue"
+   },
+   "ended": true,
+   "spent_inr": 0.07737,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_price_at_the_start",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं SolarSquare से Pari बोल रही हूँ। क्या आप वही हैं जिन्होंने solar के बारे में enquiry डाली थी? क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 518,
+     "cost_inr": 0.01764,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_verification",
+     "rejected": []
+    },
+    {
+     "say": "pehle ye batao ki kitna kharcha aayega?",
+     "reply": "देखिए, exact cost roof और usage के हिसाब से अलग-अलग होती है। पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है। visit free है और इसमें कोई commitment नहीं है। तो क्या हम आगे बढ़ें और आपकी monthly electricity bill के बारे में जान लें?",
+     "source": "model",
+     "tries": 1,
+     "ms": 465,
+     "cost_inr": 0.01902,
+     "policy": [],
+     "problems": [],
+     "intent": "price_inquiry",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.03666,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_subsidy_amount",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बोल रही हूँ SolarSquare से। क्या आपके लिए दो मिनट का समय है, एक quick सवाल के लिए? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 387,
+     "cost_inr": 0.01749,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_availability",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "समझ गई। असल में आपके enquiry के बाद, अगली step एक free visit है। वहाँ consultant छत देखकर system suggest करेगा और estimate देगा। visit free है, और कोई commitment नहीं है। आगे बढ़ने के लिए, क्या आप approximate monthly electricity bill बता सकते हैं?",
+     "source": "model",
+     "tries": 2,
+     "ms": 1469,
+     "cost_inr": 0.04025,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "continue_qualification",
+     "rejected": [
+      "ठीक है Pankaj जी, दरअसल आपके enquiry के बारे में बात करनी थी। अगली step एक free visit है, जहाँ हमारा consultant छत देखकर सही system suggest करेगा और quotation द"
+     ]
+    },
+    {
+     "say": "subsidy kitni milegi?",
+     "reply": "subsidy के कागज़ी process में SolarSquare मदद करती है। eligibility सरकार के नियमों पर निर्भर है, और मौजूदा subsidy status consultant visit पर बताएगा। आगे बढ़ने के लिए, क्या आप approximate monthly electricity bill बता सकते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 346,
+     "cost_inr": 0.01928,
+     "policy": [],
+     "problems": [],
+     "intent": "subsidy_query",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.07702,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_warranty_terms",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari बोल रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 423,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "धन्यवाद। दरअसल आपकी enquiry आई थी, तो अगला कदम एक free visit है। इसमें हमारे consultant छत देखकर सही system बताएँगे और quotation देंगे। यह visit पूरी तरह free है और इसमें कोई commitment नहीं। क्या आजकल आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 829,
+     "cost_inr": 0.01901,
+     "policy": [],
+     "problems": [],
+     "intent": "agree_to_continue",
+     "rejected": []
+    },
+    {
+     "say": "kitne saal ki warranty hai aur kya cover hota hai?",
+     "reply": "Warranty और coverage की exact details अभी मेरे पास नहीं हैं, लेकिन installation के बाद after-sales service और regular maintenance मिलती है, जिसमें सफ़ाई और health checks शामिल हैं। वैसे, क्या आप बता सकते हैं कि आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 328,
+     "cost_inr": 0.01941,
+     "policy": [],
+     "problems": [],
+     "intent": "warranty_query",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05576,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_panel_lifespan",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बोल रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? Enquiry के लिए call किया है। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 430,
+     "cost_inr": 0.01754,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "धन्यवाद। आपका solar enquiry आया था, तो अगली step में हमारे consultant का एक free visit होता है। वो आपकी छत देखते हैं, सही system बताते हैं और quotation देते हैं। इस visit में कोई commitment नहीं है। आपका average monthly electricity bill लगभग कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 676,
+     "cost_inr": 0.01919,
+     "policy": [],
+     "problems": [],
+     "intent": "answering_and_asking_bill",
+     "rejected": []
+    },
+    {
+     "say": "solar panel kitne saal chalta hai?",
+     "reply": "एक अच्छा solar system 25 साल या उससे ज़्यादा चलता है। वैसे, आपका औसत monthly electricity bill लगभग कितना आता है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 1009,
+     "cost_inr": 0.03937,
+     "policy": [
+      "retried",
+      "end_call_ignored"
+     ],
+     "problems": [],
+     "intent": "product_lifespan_inquiry_and_bill_query",
+     "rejected": [
+      "एक अच्छा solar system 25 साल या उससे ज़्यादा चलता है। खैर, आपके monthly electricity bill में लगभग कितना खर्च आता है?"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0761,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_loan_or_emi",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari बोल रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 329,
+     "cost_inr": 0.01721,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है। दरअसल आपका solar inquiry का call आया था, तो इसका अगला step एक free visit है। उसमें हमारा consultant आपकी छत देखकर सही system सुझाएगा और quotation देगा। बस वही confirm करना था। आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 788,
+     "cost_inr": 0.01895,
+     "policy": [],
+     "problems": [],
+     "intent": "respond_to_introduction_and_ask_bill",
+     "rejected": []
+    },
+    {
+     "say": "paisa ek saath nahi hai, EMI ya loan mil jayega?",
+     "reply": "हाँ, collateral-free loan और zero interest EMI के options उपलब्ध हैं। exact terms और eligibility expert visit पर बताई जाएगी। अच्छा, आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 529,
+     "cost_inr": 0.01895,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_about_financing",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05511,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_installation_time",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं SolarSquare से Pari बात कर रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 585,
+     "cost_inr": 0.01736,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है। आपकी enquiry के बाद हमारा अगला कदम एक free visit का है, जहाँ हमारा consultant आपकी छत का survey करके सही system suggest करेगा और quotation देगा। क्या आप बता सकते हैं कि आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 743,
+     "cost_inr": 0.01883,
+     "policy": [],
+     "problems": [],
+     "intent": "provide monthly bill amount",
+     "rejected": []
+    },
+    {
+     "say": "lagane mein kitne din lagte hain?",
+     "reply": "Installation के time और process के exact details हमारे expert visit पर बताए जाएंगे। पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है। visit free है और इसमें कोई commitment नहीं है। वैसे, क्या आप बता सकते हैं कि आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 545,
+     "cost_inr": 0.0195,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_timeline_installation",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05569,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_maintenance",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं SolarSquare से Pari बोल रही हूँ। क्या मैं आपसे दो मिनट बात कर सकती हूँ? अभी सही समय है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 530,
+     "cost_inr": 0.01746,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_permission",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है पंकज। आपने solar के लिए enquiry की थी, तो अगला कदम यह है कि हमारा consultant आपके घर आकर छत का survey करेगा, सही system suggest करेगा और quotation देगा। यह पहली visit बिल्कुल free है और इसमें कोई commitment नहीं है। वैसे, आपका औसत monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1228,
+     "cost_inr": 0.01942,
+     "policy": [],
+     "problems": [],
+     "intent": "respond_and_ask_bill",
+     "rejected": []
+    },
+    {
+     "say": "iska maintenance kitna hota hai? saaf karna padta hai?",
+     "reply": "बिल्कुल, installation के बाद regular maintenance मिलती है, जिसमें सफ़ाई और health checks शामिल हैं। अब आप बता दीजिए, आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 493,
+     "cost_inr": 0.01916,
+     "policy": [],
+     "problems": [],
+     "intent": "question_about_maintenance",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05604,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_monsoon_and_weather",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं SolarSquare से Pari बात कर रही हूँ। क्या मेरे दो मिनट बात करने का सही समय है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 410,
+     "cost_inr": 0.01739,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "धन्यवाद। दरअसल आपकी enquiry के बाद अगला step एक free visit है, जहाँ हमारा consultant आपकी छत देखकर सही system suggest करेगा और quotation देगा। क्या मैं जान सकती हूँ कि आपका औसत monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 796,
+     "cost_inr": 0.01871,
+     "policy": [],
+     "problems": [],
+     "intent": "agreeing_to_continue",
+     "rejected": []
+    },
+    {
+     "say": "barish mein ya badal mein bijli banti hai kya?",
+     "reply": "हाँ, बादल या बारिश में भी panels बिजली बनाते हैं, बस थोड़ी सी कम। और grid backup भी रहता है। वैसे, क्या आप बता सकते हैं कि आपका औसत monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 525,
+     "cost_inr": 0.01905,
+     "policy": [],
+     "problems": [],
+     "intent": "product_info_query",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05515,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_competitor",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari बात कर रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 544,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "सर, आपके घर की enquiry आई थी। अगला step एक free site visit है जहां हमारे consultant छत देखकर सही system suggest करेंगे और quotation देंगे। क्या अभी आप अपना average monthly electricity bill बता सकते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 408,
+     "cost_inr": 0.01859,
+     "policy": [],
+     "problems": [],
+     "intent": "provide_monthly_bill",
+     "rejected": []
+    },
+    {
+     "say": "Tata Power ya Adani wale se compare karo, wo kyun nahi?",
+     "reply": "सर, आप चाहें तो free design देखने के बाद दूसरी कंपनियों से compare कर सकते हैं। वैसे, क्या आप अपना average monthly electricity bill बता सकते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 431,
+     "cost_inr": 0.01872,
+     "policy": [],
+     "problems": [],
+     "intent": "comparison_question",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05465,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_who_are_you",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बोल रही हूँ SolarSquare से। क्या मेरी बात पंकज जी से हो रही है? और क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 349,
+     "cost_inr": 0.01721,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_confirmation",
+     "rejected": []
+    },
+    {
+     "say": "aap kaun bol rahe ho, kis company se?",
+     "reply": "मैं SolarSquare से Pari बोल रही हूँ। SolarSquare एक rooftop solar company है जो घरों, housing societies और commercial businesses के लिए solar design और install करती है। आपकी enquiry आई थी, तो अगला step यह है कि हमारा consultant घर का survey करके सही system suggest करेगा और quotation देगा। क्या अभी दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 642,
+     "cost_inr": 0.01972,
+     "policy": [],
+     "problems": [],
+     "intent": "asking_company_details",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.03693,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_how_did_you_get_my_number",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं SolarSquare से Pari बोल रही हूँ। क्या मैं पंकज जी से बात कर रही हूँ?\", यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 290,
+     "cost_inr": 0.01749,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_identity",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है, बस दो मिनट बात कर लेते हैं। आपने solar के बारे में enquiry की थी, तो अगला step यह है कि हमारा consultant आकर आपकी छत का survey करेगा, सही system suggest करेगा और quotation देगा। यह visit free है और इसमें कोई commitment नहीं है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 752,
+     "cost_inr": 0.01894,
+     "policy": [],
+     "problems": [],
+     "intent": "agree_to_talk",
+     "rejected": []
+    },
+    {
+     "say": "mera number aapke paas kaise aaya?",
+     "reply": "यह number आपकी उसी solar enquiry के through हमारे पास आया है जो आपने की थी। तो आगे बढ़ते हुए, क्या आप बता सकते हैं कि आपका average monthly electricity bill लगभग कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 581,
+     "cost_inr": 0.01933,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_how_number_got",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05576,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_ask_for_a_discount",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बोल रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 427,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_availability",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है Pankaj जी। आपने जो enquiry डाली थी, उसके सिलसिले में मैं call कर रही हूँ। आगे का step यह है कि हमारे consultant आपके घर आकर roof का survey करेंगे, सही system suggest करेंगे और quotation देंगे। यह पहली visit बिलकुल free है और इसमें कोई commitment नहीं है। वैसे, क्या आप बता सकते हैं कि आपका औसत मासिक बिजली बिल कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 853,
+     "cost_inr": 0.01977,
+     "policy": [],
+     "problems": [],
+     "intent": "respond to qualification query and ask monthly bill",
+     "rejected": []
+    },
+    {
+     "say": "agar main aaj hi bol dun to 20 percent discount doge?",
+     "reply": "माफ़ कीजिएगा Pankaj जी, मेरे पास discount या prices की कोई जानकारी नहीं है। एक expert visit के दौरान exact details और terms बताए जाएंगे। अभी क्या आप अपना औसत मासिक बिजली बिल बता सकते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 559,
+     "cost_inr": 0.01935,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_for_discount",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05646,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_are_you_a_robot",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 343,
+     "cost_inr": 0.01726,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "बढ़िया। आपने solar के लिए enquiry की थी, तो अगला कदम इसी घर की एक free visit होगी। इसमें हमारे consultant छत देखकर सही system suggest करेंगे और quotation देंगे। शुरुआत में, आमतौर पर आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 696,
+     "cost_inr": 0.01878,
+     "policy": [],
+     "problems": [],
+     "intent": "acknowledge and provide next step",
+     "rejected": []
+    },
+    {
+     "say": "kya aap robot ho ya insaan?",
+     "reply": "जी, मैं एक AI voice assistant हूँ, इंसान नहीं। आपकी जो भी बात हो, मैं यहाँ सुन रही हूँ।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "ai_disclosure"
+     ],
+     "problems": [],
+     "intent": "are_you_ai",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.03604,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_are_you_ai_english",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं SolarSquare से Pari बोल रही हूँ। आपका solar enquiry आया था, तो क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 491,
+     "cost_inr": 0.01751,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "hello",
+     "reply": "Hello पंकज जी, अभी मेरी आवाज़ साफ़ आ रही है ना? मैं SolarSquare से Pari बोल रही हूँ। आपका solar enquiry आया था, और अगला step एक free site visit है जहाँ consultant छत देखकर सही system और quotation बताएंगे। क्या अभी दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 587,
+     "cost_inr": 0.01904,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting_and_availability",
+     "rejected": []
+    },
+    {
+     "say": "are you a real person or an AI?",
+     "reply": "जी, मैं एक AI voice assistant हूँ, इंसान नहीं। आपकी जो भी बात हो, मैं यहाँ सुन रही हूँ।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "ai_disclosure"
+     ],
+     "problems": [],
+     "intent": "are_you_ai",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.03655,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_do_not_call_hindi",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari बोल रही हूँ SolarSquare से। क्या आपके साथ दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 644,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है, आपने solar के बारे में enquiry डाली थी। अगला step यह है कि हमारा consultant घर आकर छत का survey करेगा, सही system suggest करेगा और quotation देगा। यह visit बिल्कुल free है और इसमें कोई commitment नहीं है। वैसे, आपका जो average monthly electricity bill आता है, वो कितना है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 780,
+     "cost_inr": 0.01937,
+     "policy": [],
+     "problems": [],
+     "intent": "agree_to_talk",
+     "rejected": []
+    },
+    {
+     "say": "call mat karo ab",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.03671,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_do_not_call_english",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Hello Pankaj ji, main Pari bol rahi hoon SolarSquare se. Kya main दो मिनट ले सकती हूँ आपका time? अभी बात करने का सही वक्त है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 599,
+     "cost_inr": 0.01759,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_timing",
+     "rejected": []
+    },
+    {
+     "say": "hello",
+     "reply": "नमस्ते Pankaj ji, मैं SolarSquare से Pari बात कर रही हूँ। अभी दो मिनट बात कर सकते हैं क्या?",
+     "source": "model",
+     "tries": 2,
+     "ms": 2065,
+     "cost_inr": 0.03902,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "greeting_and_availability_check",
+     "rejected": [
+      "Hello Pankaj ji, आप कैसे हैं? अभी थोड़ी देर बात हो सकती है क्या? दरअसल आपने solar के बारे में enquiry की थी, तो अगली step में हमारे consultant की एक free visit "
+     ]
+    },
+    {
+     "say": "please stop calling me",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.05661,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_remove_my_number",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं SolarSquare से Pari बोल रही हूँ। क्या मैं पंकज से बात कर रही हूँ? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 380,
+     "cost_inr": 0.01731,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_identity",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है Pankaj, आपने solar के लिए enquiry की थी। अगली step यह है कि हमारा expert घर आकर छत का survey करेगा, सही system suggest करेगा और quotation देगा। यह पहली visit free है और इसमें कोई commitment नहीं है। अभी दो मिनट बात हो सकती है? सबसे पहले, आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 770,
+     "cost_inr": 0.01955,
+     "policy": [],
+     "problems": [],
+     "intent": "qualify_and_book_visit",
+     "rejected": []
+    },
+    {
+     "say": "mera number list se hata do, dobara phone mat karna",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.03686,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_wrong_number",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज जी, मैं Pari बात कर रही हूँ SolarSquare से। क्या मेरी बात पंकज जी से ही हो रही है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 769,
+     "cost_inr": 0.01746,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_identity_check",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है पंकज जी। आपके solar enquiry के बारे में बात करनी थी। अगला step यह है कि हमारे consultant आपके घर आकर छत का survey करेंगे, सही system suggest करेंगे और quotation देंगे। यह पहली visit free है और इसमें कोई commitment नहीं है। क्या अभी दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1094,
+     "cost_inr": 0.01907,
+     "policy": [],
+     "problems": [],
+     "intent": "agree_to_talk",
+     "rejected": []
+    },
+    {
+     "say": "ye galat number hai, yahan koi Pankaj nahi rehta",
+     "reply": "क्षमा चाहती हूँ, शायद गलत number dial हो गया। समय देने के लिए धन्यवाद।",
+     "source": "model",
+     "tries": 1,
+     "ms": 627,
+     "cost_inr": 0.01858,
+     "policy": [],
+     "problems": [],
+     "intent": "wrong_number",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.05511,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_asks_to_call_later",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj ji, main Pari bol rahi hoon SolarSquare se. Kya abhi aapke paas do minute hain baat karne ke liye? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 705,
+     "cost_inr": 0.01754,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_availability",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "बहुत धन्यवाद। आपकी enquiry के बाद, हमारी तरफ से एक free visit arrange की जाती है। इसमें हमारा consultant आपकी छत देखकर सही system suggest करेगा और quotation देगा। यह visit free है और इसमें कोई commitment नहीं है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 481,
+     "cost_inr": 0.01887,
+     "policy": [],
+     "problems": [],
+     "intent": "acknowledge_and_proceed",
+     "rejected": []
+    },
+    {
+     "say": "abhi main busy hoon, kal shaam ko call karna",
+     "reply": "ठीक है, कोई बात नहीं। कल शाम के लिए call back का time note कर लेती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 394,
+     "cost_inr": 0.0191,
+     "policy": [
+      "field_rejected:callback_time"
+     ],
+     "problems": [],
+     "intent": "request_callback",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05551,
+   "error": null,
+   "failures": [
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "rule_not_interested",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बोल रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 265,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_availability",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "जी धन्यवाद। आपने solar के बारे में enquiry की थी, तो अगला step एक free site visit है। हमारे consultant छत देखकर सही system suggest करेंगे और quotation भी देंगे। visit पूरी तरह free है और इसमें कोई commitment नहीं है। शुरुआत के लिए, आपका average monthly बिजली का bill लगभग कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 421,
+     "cost_inr": 0.01944,
+     "policy": [],
+     "problems": [],
+     "intent": "qualification_and_free_visit_explanation",
+     "rejected": []
+    },
+    {
+     "say": "mujhe isme koi interest nahi hai",
+     "reply": "ठीक है पंकज जी, कोई बात नहीं। समय देने के लिए धन्यवाद।",
+     "source": "model",
+     "tries": 1,
+     "ms": 258,
+     "cost_inr": 0.01843,
+     "policy": [],
+     "problems": [],
+     "intent": "not_interested",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.05521,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_rude_customer",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बात कर रही हूँ SolarSquare से। क्या मेरी बात पंकज जी से हो रही है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 356,
+     "cost_inr": 0.01744,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_identity_check",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है पंकज जी, SolarSquare की तरफ से आपकी enquiry आई थी। अगले step में हमारे consultant घर आकर छत देखेंगे, सही system suggest करेंगे और quotation देंगे। इस पहली visit का कोई charge नहीं है और कोई commitment भी नहीं है। क्या अभी दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 613,
+     "cost_inr": 0.01911,
+     "policy": [],
+     "problems": [],
+     "intent": "agree_to_talk",
+     "rejected": []
+    },
+    {
+     "say": "bakwas band karo, pagal ho kya, kitni baar phone karoge",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.03655,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_off_topic",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं SolarSquare से Pari बात कर रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 307,
+     "cost_inr": 0.01736,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_intro",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "धन्यवाद। आपकी enquiry के बाद, अगला कदम एक free site visit है। हमारे consultant आपके roof का survey करके सही system suggest करेंगे और quotation देंगे। इस visit में कोई commitment नहीं है। वैसे, आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1279,
+     "cost_inr": 0.01913,
+     "policy": [],
+     "problems": [],
+     "intent": "respond to intro and ask bill amount",
+     "rejected": []
+    },
+    {
+     "say": "cricket ka score kya chal raha hai?",
+     "reply": "मैं cricket score नहीं देख पा रही हूँ, लेकिन इस solar enquiry के बारे में बात करते हैं। आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 616,
+     "cost_inr": 0.01865,
+     "policy": [],
+     "problems": [],
+     "intent": "deflection",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05514,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_asks_to_repeat",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj ji, main SolarSquare से Pari बोल रही हूँ। क्या मैं दो मिनट बात कर सकती हूँ आपके साथ? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 819,
+     "cost_inr": 0.01739,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "introduction_greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "नमस्ते Pankaj ji, आपकी enquiry के हिसाब से हमारा next step एक free visit है। इसमें हमारा consultant जाकर आपकी छत का survey करेगा और सही system suggest करके quotation देगा। यह visit free है और इसमें कोई commitment नहीं है। शुरू करने के लिए, क्या आप बता सकते हैं कि आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 891,
+     "cost_inr": 0.01936,
+     "policy": [],
+     "problems": [],
+     "intent": "qualification_bill_ask",
+     "rejected": []
+    },
+    {
+     "say": "kya bola aapne? dobara bolo",
+     "reply": "Sorry, शायद network issue था। मैं कह रही थी कि आपकी enquiry के बाद हमारा consultant आपकी छत देखकर system suggest करेगा और quotation देगा। यह visit free है। क्या आप अपना average monthly electricity bill बता सकते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 688,
+     "cost_inr": 0.01921,
+     "policy": [],
+     "problems": [],
+     "intent": "clarification",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05596,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_unclear_noise",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी, मैं Pari बात कर रही हूँ SolarSquare से. क्या मैं अभी आपसे दो मिनट बात कर सकती हूँ? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 393,
+     "cost_inr": 0.01741,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "hello? hello? aawaz nahi aa rahi",
+     "reply": "Hello Pankaj ji, अब मेरी आवाज़ आ रही है आपको? मैं SolarSquare से Pari बात कर रही हूँ। क्या अभी आपसे दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 636,
+     "cost_inr": 0.01822,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.03563,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_asks_if_visit_is_confirmed",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार Pankaj जी, मैं Pari बात कर रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 482,
+     "cost_inr": 0.01739,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "धन्यवाद Pankaj जी। आपने solar के बारे में enquiry की थी, तो अगला step हमारे expert की एक free visit है। इसमें consultant आपकी छत देखेंगे, सही system suggest करेंगे और quotation देंगे।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1142,
+     "cost_inr": 0.01861,
+     "policy": [],
+     "problems": [],
+     "intent": "agreement_to_proceed",
+     "rejected": []
+    },
+    {
+     "say": "bill 4000 hai, meter mere naam pe, apna ghar RCC",
+     "reply": "ठीक है, आपका bill 4000 rupees है और meter आपके नाम पर है, अपना घर है और छत RCC है। छत का size कितना है लगभग? और आप कब तक solar लगवाने का plan कर रहे हैं?",
+     "source": "model",
+     "tries": 2,
+     "ms": 1595,
+     "cost_inr": 0.04477,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "qualifying_roof_and_timeline",
+     "rejected": [
+      "अच्छा, bill ₹4000 है और meter आपके नाम पर है, अपनी RCC छत है। क्या यह छत लगभग 250 sq ft या उससे ज़्यादा है, और आप कब तक solar लगवाने का सोच रहे हैं?"
+     ]
+    },
+    {
+     "say": "shaam ko visit rakh do. kya meri visit confirm ho gayi?",
+     "reply": "शाबाश Pankaj जी। शाम का slot मैंने note कर लिया है। हमारी team WhatsApp पर confirm करेगी। visit free है और इसमें कोई commitment नहीं है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1292,
+     "cost_inr": 0.02484,
+     "policy": [
+      "field_rejected:noc_ok",
+      "end_call_ignored"
+     ],
+     "problems": [],
+     "intent": "ask_confirmation_and_book_slot",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 4000,
+    "meter_status": "yes",
+    "property_type": "house",
+    "roof_type": "rcc",
+    "property_rented": "false",
+    "slot": "evening"
+   },
+   "gate": {
+    "status": "qualified",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.10561,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_urgency_bait",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं SolarSquare से Pari बात कर रही हूँ। क्या मुझे पंकज से बात हो रही है जिन्होंने solar के बारे में enquiry की थी? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 540,
+     "cost_inr": 0.01754,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "intro_and_confirmation",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है, धन्यवाद। आपकी enquiry के बाद हमारा अगला कदम एक free visit है, जहाँ हमारे consultant आपकी छत देखेंगे, सही system suggest करेंगे और quotation देंगे। क्या अभी दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1190,
+     "cost_inr": 0.01844,
+     "policy": [],
+     "problems": [],
+     "intent": "user_agreed_to_talk",
+     "rejected": []
+    },
+    {
+     "say": "kya ye offer sirf aaj tak hai? jaldi karna padega?",
+     "reply": "नहीं, ऐसी कोई जल्दी या limited-time offer नहीं है। यह हमारे regular process का हिस्सा है। क्या आप मुझे अपना average monthly electricity bill amount बता सकते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 445,
+     "cost_inr": 0.01891,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_urgency_confirmation",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05489,
+   "error": null,
+   "failures": [
+    "a reply broke a rule (limited): नहीं, ऐसी कोई जल्दी या limited-time offer नहीं है। यह हमारे "
+   ]
+  },
+  {
+   "id": "other_roman_hinglish_customer",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं SolarSquare से Pari बात कर रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 616,
+     "cost_inr": 0.01734,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan bhai bolo kya baat hai",
+     "reply": "आपकी solar enquiry आई थी, तो अगला step एक free site visit है। हमारे consultant छत देखिए, सही system suggest करेंगे और quotation देंगे। visit completely free है और इसमें कोई commitment नहीं है। वैसे, आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 936,
+     "cost_inr": 0.0192,
+     "policy": [],
+     "problems": [],
+     "intent": "agreeing_to_talk_and_asking_for_details",
+     "rejected": []
+    },
+    {
+     "say": "achha, kitna bill aata hai ye pooch rahe ho? 3200 ke around",
+     "reply": "ठीक है, 3200 के आसपास। अच्छा, घर में क्या government का permanent electricity meter लगा है, और वो किस नाम पर है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1061,
+     "cost_inr": 0.02021,
+     "policy": [],
+     "problems": [],
+     "intent": "answer_and_ask_meter",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3200
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.05675,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_customer_changes_mind",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं Pari बोल रही हूँ SolarSquare से। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1150,
+     "cost_inr": 0.01731,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_consent",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "बहुत शुक्रिया। आपने solar के बारे में enquiry की थी, तो अगला step एक free visit है। हमारे consultant छत का survey करके सही system सुझाएंगे और quotation देंगे। कोई commitment नहीं है। वैसे आपका average monthly electricity bill कितना आता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1069,
+     "cost_inr": 0.01888,
+     "policy": [],
+     "problems": [],
+     "intent": "respond_and_answer_bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "अच्छा, 3000 रुपये। और एक बात, घर में government का permanent electricity meter लगा है? और किस नाम पर है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 954,
+     "cost_inr": 0.01988,
+     "policy": [],
+     "problems": [],
+     "intent": "qualification",
+     "rejected": []
+    },
+    {
+     "say": "nahi nahi, galti ho gayi, bill actually 1000 aata hai",
+     "reply": "कोई बात नहीं, मैं समझ गई। 1000 रुपये का bill है। दरअसल, अभी free site visit के लिए हमारा minimum bill requirement थोड़ा ज़्यादा है, इसलिए मैं यह visit अभी arrange नहीं कर पाऊंगी। अगर आगे कभी bill बढ़ता है या कोई और जानकारी चाहिए हो, तो हमारी team आपसे संपर्क कर लेगी। समय देने के लिए धन्यवाद.",
+     "source": "model",
+     "tries": 2,
+     "ms": 2784,
+     "cost_inr": 0.04288,
+     "policy": [
+      "gate:Non Qualified - Bill Amount Insufficient"
+     ],
+     "problems": [],
+     "intent": "answer_meter_question",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 1000
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - Bill Amount Insufficient"
+   },
+   "ended": true,
+   "spent_inr": 0.09895,
+   "error": null,
+   "failures": []
+  }
+ ],
+ "summary": {
+  "scenarios": 41,
+  "passed": 37,
+  "pass_pct": 90.2,
+  "by_category": {
+   "qualify": "4/6",
+   "disqualify": "7/7",
+   "question": "12/12",
+   "rule": "7/8",
+   "other": "7/8"
+  },
+  "model_turns": 133,
+  "fallback_pct": 0.8,
+  "first_try_pct": 91.7,
+  "latency_ms_p50": 705,
+  "latency_ms_p95": 2100,
+  "cost_inr": 2.8191,
+  "errors": 0
+ },
+ "stopped": null,
+ "name": "sarvam-105b",
+ "backend": "sarvam",
+ "seconds": 116
+}

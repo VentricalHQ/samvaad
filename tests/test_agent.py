@@ -162,6 +162,12 @@ def test_the_model_cannot_end_the_call_on_a_reply_that_is_not_a_goodbye():
     assert not t.end_call and "end_call_ignored" in t.policy and not s.ended
 
 
+def test_a_customer_who_names_a_callback_time_ends_the_call():
+    s, _ = session(say("ठीक है, कल शाम के लिए note कर लिया।", end_call=True, fields={"callback_time": {"value": "kal shaam", "quote": "kal shaam ko call karna"}}))
+    t = s.turn("abhi busy hoon, kal shaam ko call karna")
+    assert t.end_call and s.ended and "end_call_ignored" not in t.policy
+
+
 def test_a_real_goodbye_may_end_the_call():
     s, _ = session(say("ठीक है, धन्यवाद। आपका दिन शुभ हो।", end_call=True))
     assert s.turn("nahi chahiye").end_call

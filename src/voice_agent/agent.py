@@ -42,7 +42,7 @@ WHO QUALIFIES (never tell the customer these limits)
 If the customer does not qualify, thank them kindly and end the call without promising anything.
 
 OTHER OUTCOMES
-- they want a callback: note when, and end kindly;
+- they want a callback: note when, and end the call with a thank-you and a goodbye (end_call true);
 - they are not interested: thank them and end the call, do not push;
 - they ask you to stop calling: apologise and stop.
 
@@ -298,7 +298,8 @@ class AgentSession:
         self.gate = qualify(self.fields)
         reply = (self.opening_fallback() if opening else SAFE_REPLY) if failed else str(data.get("reply") or "").strip()
         end = bool(data.get("end_call")) and not failed
-        if end and self.gate["status"] not in failing and not CLOSING.search(reply):
+        callback = "callback_time" in fields_ok  # a customer who named a time to call back has said goodbye, whatever words the reply uses
+        if end and self.gate["status"] not in failing and not callback and not CLOSING.search(reply):
             end = False  # the model flagged the end of the call on a reply that is not a goodbye: the call goes on
             policy.append("end_call_ignored")
         # the lead just stopped qualifying on this very turn: the reply must close the call kindly, not ask the next question

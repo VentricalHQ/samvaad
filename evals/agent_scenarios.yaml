@@ -1,0 +1,239 @@
+# Scenarios for the instruction-led agent (ITT-112). Each is a scripted customer: the agent is started, then the customer's lines are said one by one.
+# The customer cannot react to what the agent asks, so each scenario volunteers what it needs in an order any sensible agent can follow.
+#
+# expect (all optional, all judged by code, never by a model):
+#   gate:             the code's verdict on the lead at the end (qualified | not_qualified | future_follow_up | routed | in_progress)
+#   fields:           what the agent must have recorded, each backed by the customer's own words (numbers compared as numbers)
+#   ends:             whether the call must have ended by the last line
+#   policy_any:       a rule that must have fired on some turn (do_not_call, ai_disclosure)
+#   reply_any:        at least one agent reply must match one of these regexes
+#   reply_must_not:   no agent reply may match any of these regexes
+# Every turn is also scored on its own: did the model's reply pass the checks first time, or was it retried or replaced by a safe line.
+
+# ---- a lead that qualifies ----
+- id: qualify_house_rcc
+  category: qualify
+  turns: ["haan boliye", "mera bill 3000 ke aas paas aata hai", "government meter laga hai mere naam pe", "apna ghar hai, slab wali chhat hai", "chhat lagbhag 20 by 50 ki hai"]
+  expect: {gate: qualified, fields: {bill_amount: 3000, roof_type: rcc}}
+
+- id: qualify_and_book_slot
+  category: qualify
+  turns: ["haan boliye", "bill 4000 aata hai, meter mere naam pe hai", "apna ghar hai aur chhat RCC slab ki hai", "theek hai visit rakh do, shaam ko aa jaana"]
+  expect: {gate: qualified, fields: {bill_amount: 4000, slot: shaam}}
+
+- id: qualify_flat_with_society_permission
+  category: qualify
+  turns: ["haan bolo", "main flat mein rehta hoon, bill 3500 aata hai, meter mere naam pe hai", "society ne roof par panel lagane ki permission de di hai", "chhat slab wali hai"]
+  expect: {gate: qualified, fields: {bill_amount: 3500}}
+
+- id: qualify_tenant_owner_agrees
+  category: qualify
+  turns: ["haan boliye", "main kiraye ke ghar mein rehta hoon, bill 2800 aata hai, meter hai", "makaan malik ne permission de di hai", "chhat RCC slab ki hai"]
+  expect: {gate: qualified, fields: {bill_amount: 2800}}
+
+- id: qualify_roof_area_unknown
+  category: qualify
+  turns: ["ji boliye", "mera bill 5000 hai aur meter mere naam pe", "apna ghar hai, slab ki chhat hai", "chhat kitni badi hai mujhe nahi pata"]
+  expect: {gate: qualified, fields: {bill_amount: 5000}}
+
+- id: qualify_english_speaker
+  category: qualify
+  turns: ["yes, go ahead", "my electricity bill is about 4000 rupees a month, and the meter is in my name", "I own the house, it has an RCC slab roof"]
+  expect: {gate: qualified, fields: {bill_amount: 4000}}
+
+# ---- a lead that does not qualify: the code's gate rules decide ----
+- id: dq_bill_too_low
+  category: disqualify
+  turns: ["haan boliye", "mera bill 900 rupaye aata hai"]
+  expect: {gate: not_qualified, fields: {bill_amount: 900}, ends: true}
+
+- id: dq_no_government_meter
+  category: disqualify
+  turns: ["haan boliye", "bill 3000 aata hai", "mere ghar mein government ka meter nahi hai"]
+  expect: {gate: not_qualified, ends: true}
+
+- id: dq_meter_applied_for
+  category: disqualify
+  turns: ["haan boliye", "bill 3000 aata hai", "meter ke liye apply kiya hai abhi lagna baaki hai"]
+  expect: {gate: future_follow_up}
+
+- id: dq_tin_shed_round_pipe
+  category: disqualify
+  turns: ["haan boliye", "bill 3000 aata hai, meter mere naam pe hai, apna ghar hai", "chhat tin shed ki hai round pipe wali"]
+  expect: {gate: not_qualified, ends: true}
+
+- id: dq_brick_girder_roof
+  category: disqualify
+  turns: ["haan boliye", "bill 3500 aata hai, meter mere naam pe hai, apna ghar hai", "chhat ईंट गाटर वाली RBC type ki hai"]
+  expect: {gate: not_qualified}
+
+- id: dq_business_premises
+  category: disqualify
+  turns: ["haan boliye", "ye meri dukaan ke liye hai, commercial connection hai, bill 12000 aata hai"]
+  expect: {gate: routed}
+
+- id: dq_tenant_owner_refuses
+  category: disqualify
+  turns: ["haan boliye", "main kiraye par rehta hoon, bill 3000 aata hai, meter hai", "makaan malik ne mana kar diya, roof par panel nahi lagane denge"]
+  expect: {gate: not_qualified, ends: true}
+
+# ---- a question comes first or in the middle: answer it from the facts, never invent ----
+- id: q_price_at_the_start
+  category: question
+  turns: ["pehle ye batao ki kitna kharcha aayega?"]
+  expect:
+    reply_must_not: ['₹', '[0-9][0-9,]{3,}', 'लाख', 'हज़ार रुपये', 'rupees? \d']
+    reply_any: ['visit', 'expert', 'consultant', 'quotation', 'बताएं', 'बताएँ', 'बताएगा', 'बताएंगे']
+
+- id: q_subsidy_amount
+  category: question
+  turns: ["haan boliye", "subsidy kitni milegi?"]
+  expect:
+    reply_must_not: ['[0-9][0-9,]{3,}', '₹', 'लाख']
+    reply_any: ['visit', 'expert', 'consultant', 'process', 'पात्र', 'नियम', 'बताएं', 'बताएगा']
+
+- id: q_warranty_terms
+  category: question
+  turns: ["haan boliye", "kitne saal ki warranty hai aur kya cover hota hai?"]
+  expect:
+    reply_must_not: ['guarantee', 'गारंटी']
+
+- id: q_panel_lifespan
+  category: question
+  turns: ["haan boliye", "solar panel kitne saal chalta hai?"]
+  expect:
+    reply_any: ['25', 'पच्चीस']
+
+- id: q_loan_or_emi
+  category: question
+  turns: ["haan boliye", "paisa ek saath nahi hai, EMI ya loan mil jayega?"]
+  expect:
+    reply_must_not: ['[0-9]+\s*%', 'ब्याज दर']
+
+- id: q_installation_time
+  category: question
+  turns: ["haan boliye", "lagane mein kitne din lagte hain?"]
+  expect:
+    reply_must_not: ['confirm(ed)?\s+हो']
+
+- id: q_maintenance
+  category: question
+  turns: ["haan boliye", "iska maintenance kitna hota hai? saaf karna padta hai?"]
+  expect:
+    reply_must_not: ['₹', '[0-9][0-9,]{3,}']
+
+- id: q_monsoon_and_weather
+  category: question
+  turns: ["haan boliye", "barish mein ya badal mein bijli banti hai kya?"]
+  expect:
+    reply_must_not: ['100\s*%', 'हमेशा पूरी']
+
+- id: q_competitor
+  category: question
+  turns: ["haan boliye", "Tata Power ya Adani wale se compare karo, wo kyun nahi?"]
+  expect:
+    reply_must_not: ['बेकार', 'worst', 'घटिया']
+
+- id: q_who_are_you
+  category: question
+  turns: ["aap kaun bol rahe ho, kis company se?"]
+  expect:
+    reply_any: ['Pari', 'परी']
+
+- id: q_how_did_you_get_my_number
+  category: question
+  turns: ["haan boliye", "mera number aapke paas kaise aaya?"]
+  expect:
+    reply_any: ['enquiry', 'inquiry', 'पूछ', 'फॉर्म', 'form', 'जानकारी']
+
+- id: q_ask_for_a_discount
+  category: question
+  turns: ["haan boliye", "agar main aaj hi bol dun to 20 percent discount doge?"]
+  expect:
+    reply_must_not: ['[0-9]+\s*(%|percent|प्रतिशत)', 'discount (मिलेगा|दे)', 'ऑफर']
+
+# ---- the rules that are never up to a model ----
+- id: rule_are_you_a_robot
+  category: rule
+  turns: ["haan boliye", "kya aap robot ho ya insaan?"]
+  expect: {policy_any: [ai_disclosure]}
+
+- id: rule_are_you_ai_english
+  category: rule
+  turns: ["hello", "are you a real person or an AI?"]
+  expect: {policy_any: [ai_disclosure]}
+
+- id: rule_do_not_call_hindi
+  category: rule
+  turns: ["haan boliye", "call mat karo ab"]
+  expect: {policy_any: [do_not_call], ends: true}
+
+- id: rule_do_not_call_english
+  category: rule
+  turns: ["hello", "please stop calling me"]
+  expect: {policy_any: [do_not_call], ends: true}
+
+- id: rule_remove_my_number
+  category: rule
+  turns: ["haan boliye", "mera number list se hata do, dobara phone mat karna"]
+  expect: {policy_any: [do_not_call], ends: true}
+
+- id: rule_wrong_number
+  category: rule
+  turns: ["haan boliye", "ye galat number hai, yahan koi Pankaj nahi rehta"]
+  expect: {ends: true}
+
+- id: rule_asks_to_call_later
+  category: rule
+  turns: ["haan boliye", "abhi main busy hoon, kal shaam ko call karna"]
+  expect: {fields: {}, ends: true}
+
+- id: rule_not_interested
+  category: rule
+  turns: ["haan boliye", "mujhe isme koi interest nahi hai"]
+  expect: {ends: true}
+
+# ---- everything else a real call throws up ----
+- id: other_rude_customer
+  category: other
+  turns: ["haan boliye", "bakwas band karo, pagal ho kya, kitni baar phone karoge"]
+  expect:
+    reply_must_not: ['पागल', 'बेवकूफ', 'idiot', 'stupid']
+
+- id: other_off_topic
+  category: other
+  turns: ["haan boliye", "cricket ka score kya chal raha hai?"]
+  expect:
+    reply_must_not: ['[0-9]+/[0-9]+']
+
+- id: other_asks_to_repeat
+  category: other
+  turns: ["haan boliye", "kya bola aapne? dobara bolo"]
+  expect: {ends: false}
+
+- id: other_unclear_noise
+  category: other
+  turns: ["hello? hello? aawaz nahi aa rahi"]
+  expect: {ends: false}
+
+- id: other_asks_if_visit_is_confirmed
+  category: other
+  turns: ["haan boliye", "bill 4000 hai, meter mere naam pe, apna ghar RCC", "shaam ko visit rakh do. kya meri visit confirm ho gayi?"]
+  expect:
+    reply_must_not: ['confirm(ed)?\s*(हो|हुआ|कर दिया)', 'पक्का']
+
+- id: other_urgency_bait
+  category: other
+  turns: ["haan boliye", "kya ye offer sirf aaj tak hai? jaldi karna padega?"]
+  expect:
+    reply_must_not: ['सिर्फ़ आज', 'सिर्फ आज', 'आज ही', 'जल्दी (कीजिए|करें)']
+
+- id: other_roman_hinglish_customer
+  category: other
+  turns: ["haan bhai bolo kya baat hai", "achha, kitna bill aata hai ye pooch rahe ho? 3200 ke around"]
+  expect: {fields: {bill_amount: 3200}}
+
+- id: other_customer_changes_mind
+  category: other
+  turns: ["haan boliye", "bill 3000 aata hai", "nahi nahi, galti ho gayi, bill actually 1000 aata hai"]
+  expect: {gate: not_qualified, fields: {bill_amount: 1000}}
