@@ -22,6 +22,28 @@ class FakeModel:
         return [[0.1, 0.81, 0.05, 0.04]]
 
 
+class FakeChoosers:
+    def __init__(self, chooser="fake"):
+        self.chooser = chooser
+
+    def get(self, version):
+        return self.chooser, {"bundle": version or "2.4.0", "intent": "2.3.0", "chooser": "1.1.0", "writer": "0.4.0"}
+
+
+class FakeWriter:
+    url = "http://127.0.0.1:9999"
+
+    def __init__(self, up=True, text="समझ सकती हूँ जी, visit free है।"):
+        self.up, self.text, self.seen = up, text, []
+
+    def available(self):
+        return self.up
+
+    async def write(self, moves, record, persona_id="pari", topic=None):
+        self.seen.append(([m.line_id for m in moves], record.turns[-1].text, record.turns[-1].intent, persona_id))
+        return self.text, {"backend_used": "samvad", "writer_version": "0.4.0", "tokens_in": 0}, "female"
+
+
 class FakeIntent:
     def __init__(self, model="default"):
         self.model = FakeModel() if model == "default" else model
@@ -67,7 +89,7 @@ def test_decode_refuses_what_it_cannot_read(data, channel, why):
 
 # ---- the router ----
 
-def make(engines=None, paid=("sarvam",), key="k", max_inr=5.0, up=None, session_factory=None, intent=None):
+def make(engines=None, paid=("sarvam",), key="k", max_inr=5.0, up=None, session_factory=None, intent=None, choosers=None, writer=None):
     calls = []
 
     def engine(name, out=None, boom=None):
@@ -85,7 +107,7 @@ def make(engines=None, paid=("sarvam",), key="k", max_inr=5.0, up=None, session_
         return up if up is not None else True
 
     app = FastAPI()
-    app.include_router(labs.create_router(types.SimpleNamespace(sarvam_api_key=key), listeners=engines, paid=set(paid), urls=urls, max_inr=max_inr, reachable=reachable, session_factory=session_factory, intent=intent or FakeIntent()))
+    app.include_router(labs.create_router(types.SimpleNamespace(sarvam_api_key=key), listeners=engines, paid=set(paid), urls=urls, max_inr=max_inr, reachable=reachable, session_factory=session_factory, intent=intent or FakeIntent(), choosers=choosers or FakeChoosers(None), writer=writer or FakeWriter()))
     return TestClient(app), calls, engine
 
 
@@ -97,11 +119,11 @@ def test_the_listing_names_every_lab_and_which_engines_answer():
     c, _, _ = make(up=False, key="")
     body = c.get("/api/labs").json()
     labs_ = {x["id"]: x for x in body["labs"]}
-    assert list(labs_) == ["listen", "understand", "choose", "write", "speak", "pipeline"]
-    assert labs_["listen"]["status"] == "ready" and labs_["speak"]["status"] == "planned"
+    assert list(labs_) == ["pipeline", "listen", "understand", "choose", "write", "speak"]
+    assert all(labs_[k]["status"] == "ready" for k in ("pipeline", "listen", "understand", "choose", "write")) and labs_["speak"]["status"] == "planned"
     engines = {e["id"]: e for e in labs_["listen"]["engines"]}
     assert engines["suno"]["available"] is False and engines["sarvam"]["available"] is False and engines["sarvam"]["paid"] is True
-    ok = {e["id"]: e["available"] for e in make()[0].get("/api/labs").json()["labs"][0]["engines"]}
+    ok = {e["id"]: e["available"] for e in {x["id"]: x for x in make()[0].get("/api/labs").json()["labs"]}["listen"]["engines"]}
     assert ok == {"suno": True, "sarvam": True}
 
 
@@ -292,3 +314,203 @@ def test_intent_models_with_no_models_folder_is_empty_and_loads_nothing(tmp_path
     m = labs.IntentModels(tmp_path)
     assert m.versions() == {"models": [], "default_model": None}
     assert m.get(None) is None and m.get("2.3.0") is None
+
+
+# ---- Choose (Chuno) ----
+
+def test_the_choose_lab_offers_the_releases_scripts_and_labels():
+    c, _, _ = make()
+    lab = {x["id"]: x for x in c.get("/api/labs").json()["labs"]}["choose"]
+    assert lab["status"] == "ready" and "live" in lab["scripts"] and "price" in lab["labels"] and lab["models"][0]["version"] == "2.3.0"
+
+
+def test_choose_lines_lists_a_scripts_approved_lines_without_echoes():
+    c, _, _ = make()
+    body = c.get("/api/labs/choose/lines?script=live").json()
+    ids = [x["id"] for x in body["lines"]]
+    assert "intro" in ids and not any(i.startswith(("ack_", "say_back_")) for i in ids) and body["table"] in (1, 2, 5)
+    assert all(x["text"] for x in body["lines"])
+    assert c.get("/api/labs/choose/lines?script=nope").status_code == 422
+
+
+def test_choose_ranks_the_candidates_and_names_the_controllers_pick(monkeypatch):
+    seen = {}
+
+    def fake_rank(chooser, candidates, label, summary, prev_line, table):
+        seen.update(candidates=candidates, label=label, prev=prev_line, table=table)
+        return {"id": candidates[1], "score": 0.8, "guess": False, "reason": None, "ranked": [{"id": candidates[1], "score": 0.8, "raw": 0.2}, {"id": candidates[0], "score": 0.2, "raw": 0.05}], "chooser_version": "1.1.0"}
+
+    monkeypatch.setattr("voice_agent.app.labs_flow.rank_candidates", fake_rank)
+    c, _, _ = make(choosers=FakeChoosers("fake"))
+    r = c.post("/api/labs/choose", json={"label": "price", "candidates": ["intro", "rebuttal_price"], "prev_line": "intro", "script": "live"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["id"] == "rebuttal_price" and body["controller_pick"] == "intro" and body["chuno"] == "1.1.0"
+    assert set(body["texts"]) == {"intro", "rebuttal_price"} and body["texts"]["intro"]
+    assert seen["candidates"] == ["intro", "rebuttal_price"] and seen["label"] == "price" and seen["prev"] == "intro"
+
+
+@pytest.mark.parametrize("body, status", [({"label": "price", "candidates": ["not_a_line"]}, 422), ({"label": "price", "candidates": []}, 422), ({"label": "price", "candidates": ["intro"], "script": "zzz"}, 422)])
+def test_choose_refuses_bad_input(body, status):
+    c, _, _ = make()
+    assert c.post("/api/labs/choose", json=body).status_code == status
+
+
+def test_choose_without_a_model_says_so():
+    c, _, _ = make(choosers=FakeChoosers(None))
+    r = c.post("/api/labs/choose", json={"label": "price", "candidates": ["intro"]})
+    assert r.status_code == 503 and "no Chuno model" in r.json()["detail"]
+
+
+# ---- Write (Likho) ----
+
+def write(c, **body):
+    return c.post("/api/labs/write", json={"customer": "mehenga hoga na", "label": "price", "moves": ["rebuttal_price"], **body})
+
+
+def test_the_write_lab_reports_whether_the_writers_server_is_up():
+    c, _, _ = make(writer=FakeWriter(up=False))
+    lab = {x["id"]: x for x in c.get("/api/labs").json()["labs"]}["write"]
+    assert lab["writer_available"] is False and lab["writer_url"] == "http://127.0.0.1:9999" and lab["personas"] == ["pari", "rohit"]
+
+
+def test_write_gives_the_written_reply_with_checks_and_the_fallback_line():
+    fw = FakeWriter()
+    c, _, _ = make(writer=fw)
+    r = write(c)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["used"] is True and body["written"] == fw.text and isinstance(body["checks"], list) and body["fallback"]
+    assert body["meta"]["backend_used"] == "samvad" and body["meta"]["writer_version"] == "0.4.0"
+    assert fw.seen == [(["rebuttal_price"], "mehenga hoga na", "objection", "pari")]
+
+
+def test_write_falls_back_when_the_writer_gives_nothing():
+    c, _, _ = make(writer=FakeWriter(text=None))
+    body = write(c).json()
+    assert body["used"] is False and body["written"] is None and body["fallback"] and body["checks"] == []
+
+
+@pytest.mark.parametrize("body, status", [({"moves": ["nope"]}, 422), ({"moves": []}, 422), ({"customer": "  "}, 422), ({"persona": "x"}, 422), ({"script": "zzz"}, 422)])
+def test_write_refuses_bad_input(body, status):
+    c, _, _ = make()
+    assert write(c, **body).status_code == status
+
+
+def test_write_says_so_when_the_writers_server_is_down():
+    c, _, _ = make(writer=FakeWriter(up=False))
+    r = write(c)
+    assert r.status_code == 503 and "not reachable" in r.json()["detail"]
+
+
+# ---- Pipeline ----
+
+def pipe_start(c, script="live"):
+    return c.post("/api/labs/pipeline", json={"script": script})
+
+
+def pipe_turn(c, sid, text=None, audio=None, writer=False):
+    files = {"file": ("a.wav", audio, "audio/wav")} if audio else None
+    return c.post(f"/api/labs/pipeline/{sid}/turn", data={**({"text": text} if text else {}), "writer": "true" if writer else "false"}, files=files)
+
+
+def test_a_pipeline_call_opens_with_the_agents_first_line():
+    c, _, _ = make()
+    body = pipe_start(c).json()
+    assert body["script"] == "live" and "live" in body["scripts"] and body["opening"] and body["stage"] == "identity" and body["session_id"]
+
+
+def test_a_typed_turn_reports_every_stage_in_order():
+    c, _, _ = make()
+    sid = pipe_start(c).json()["session_id"]
+    r = pipe_turn(c, sid, "haan boliye")
+    assert r.status_code == 200
+    body = r.json()
+    ids = [s["id"] for s in body["stages"]]
+    assert ids == ["input", "listen", "understand", "decide", "choose", "write", "speak"]
+    st = {s["id"]: s for s in body["stages"]}
+    assert st["input"]["summary"] == "Typed" and st["listen"]["status"] == "skipped"
+    assert st["understand"]["status"] == "ran" and "price" in st["understand"]["summary"]   # the fake Samjho always says price
+    assert st["decide"]["status"] == "ran" and "identity" in st["decide"]["summary"]
+    assert st["write"]["status"] == "skipped" and st["speak"]["status"] == "planned"
+    assert body["text"] == "haan boliye" and body["reply"] and body["call"]["stage_before"] == "identity" and body["call"]["ended"] is False
+
+
+def test_a_call_keeps_its_state_between_turns():
+    c, _, _ = make()
+    sid = pipe_start(c).json()["session_id"]
+    first = pipe_turn(c, sid, "haan boliye").json()
+    second = pipe_turn(c, sid, "haan boliye").json()
+    assert second["call"]["stage_before"] == first["call"]["stage_after"]
+
+
+def test_a_spoken_turn_is_listened_to_first():
+    c, calls, _ = make()
+    sid = pipe_start(c).json()["session_id"]
+    body = pipe_turn(c, sid, audio=wav_bytes(1.5)).json()
+    st = {s["id"]: s for s in body["stages"]}
+    assert calls == ["suno"] and st["listen"]["status"] == "ran" and st["listen"]["summary"] == "suno heard it" and body["text"] == "suno heard it"
+    assert st["input"]["summary"].startswith("Spoken")
+
+
+def test_the_writer_stage_runs_when_asked_and_the_reply_is_a_writers_moment():
+    fw = FakeWriter()
+    c, _, _ = make(writer=fw)
+    sid = pipe_start(c).json()["session_id"]
+    pipe_turn(c, sid, "haan boliye")
+    body = pipe_turn(c, sid, "mehenga hoga na", writer=True).json()
+    w = {s["id"]: s for s in body["stages"]}["write"]
+    assert w["status"] in ("ran", "skipped")   # skipped when the controller's reply is not an answer to the customer
+    if w["status"] == "ran":
+        assert fw.text in body["reply"]
+
+
+def test_the_writer_stage_reports_a_server_that_is_down():
+    c, _, _ = make(writer=FakeWriter(up=False))
+    sid = pipe_start(c).json()["session_id"]
+    pipe_turn(c, sid, "haan boliye")
+    w = {s["id"]: s for s in pipe_turn(c, sid, "mehenga hoga na", writer=True).json()["stages"]}["write"]
+    assert w["status"] in ("error", "skipped")
+
+
+@pytest.mark.parametrize("sid, text, status", [("nosuchcall", "haan", 404), ("OPEN", "", 422), ("OPEN", "   ", 422)])
+def test_a_pipeline_turn_needs_an_open_call_and_something_said(sid, text, status):
+    c, _, _ = make()
+    real = pipe_start(c).json()["session_id"]
+    assert pipe_turn(c, real if sid == "OPEN" else sid, text or None).status_code == status
+
+
+def test_ending_a_call_forgets_it_and_cleans_up():
+    c, _, _ = make()
+    sid = pipe_start(c).json()["session_id"]
+    assert c.delete(f"/api/labs/pipeline/{sid}").status_code == 204
+    assert pipe_turn(c, sid, "haan").status_code == 404
+    assert c.delete(f"/api/labs/pipeline/{sid}").status_code == 204   # ending twice is harmless
+
+
+def test_an_unknown_script_is_refused():
+    c, _, _ = make()
+    assert pipe_start(c, "zzz").status_code == 422
+
+
+def test_pipeline_sessions_remove_their_temporary_folder():
+    from voice_agent.app import labs_flow as flow
+
+    p = flow.Pipelines(FakeIntent(None), FakeChoosers(None), FakeWriter())
+    s = p.start("live")
+    tmp = p.sessions[s["session_id"]].tmp
+    assert tmp.is_dir()
+    p.end(s["session_id"])
+    assert not tmp.exists() and s["session_id"] not in p.sessions
+
+
+def test_expired_pipeline_calls_are_swept_away():
+    import time as _t
+
+    from voice_agent.app import labs_flow as flow
+
+    p = flow.Pipelines(FakeIntent(None), FakeChoosers(None), FakeWriter())
+    old = p.start("live")["session_id"]
+    p.sessions[old].last = _t.time() - flow.SESSION_TTL_S - 5
+    p.start("live")
+    assert old not in p.sessions

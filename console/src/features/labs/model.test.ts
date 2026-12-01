@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ListenResult, UnderstandResult } from "@/lib/labs";
-import { allAgree, applyLive, confidenceNote, costFromMessage, emptyLive, fmtMs, liveText, paidPicked, pct, rulesAgreement } from "./model";
+import type { ListenResult, StageId, UnderstandResult } from "@/lib/labs";
+import { allAgree, applyLive, confidenceNote, costFromMessage, emptyLive, fmtMs, liveText, paidPicked, pct, rulesAgreement, PIPELINE_STAGES, stageTone, timeShares } from "./model";
 
 const r = (engine: string, text: string, ok = true): ListenResult => ({ engine, label: engine, paid: false, ok, text });
 
@@ -71,5 +71,23 @@ describe("rulesAgreement", () => {
   it("is silent when the rules had nothing specific to say", () => {
     expect(rulesAgreement(u("answer", null, "answer"))).toBe("silent");
     expect(rulesAgreement(u("price", null, null))).toBe("silent");
+  });
+});
+
+describe("pipeline stages", () => {
+  it("lists every stage once, in call order, ending at Speak", () => {
+    expect(PIPELINE_STAGES.map((s) => s.id)).toEqual(["input", "listen", "understand", "decide", "choose", "write", "speak"]);
+    expect(PIPELINE_STAGES.every((s) => s.role && s.takes && s.gives && s.component)).toBe(true);
+  });
+  it("colours a stage by what happened to it", () => {
+    expect(stageTone("ran")).toBe("success");
+    expect(stageTone("fallback")).toBe("warning");
+    expect(stageTone("error")).toBe("danger");
+    expect(stageTone("skipped")).toBe("neutral");
+  });
+  it("shares the total time between the stages that were timed", () => {
+    const st = (id: StageId, ms: number | null) => ({ id, status: "ran" as const, ms, summary: "", detail: {} });
+    expect(timeShares([st("listen", 300), st("understand", 100), st("decide", null), st("write", 600)])).toEqual([{ id: "listen", ms: 300, pct: 30 }, { id: "understand", ms: 100, pct: 10 }, { id: "write", ms: 600, pct: 60 }]);
+    expect(timeShares([st("listen", null)])).toEqual([]);
   });
 });
