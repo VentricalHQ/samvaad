@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { ListenResult } from "@/lib/labs";
-import { allAgree, confidenceNote, costFromMessage, fmtMs, paidPicked } from "./model";
+import type { ListenResult, UnderstandResult } from "@/lib/labs";
+import { allAgree, applyLive, confidenceNote, costFromMessage, emptyLive, fmtMs, liveText, paidPicked, pct, rulesAgreement } from "./model";
 
 const r = (engine: string, text: string, ok = true): ListenResult => ({ engine, label: engine, paid: false, ok, text });
 
@@ -29,5 +29,47 @@ describe("labs model", () => {
   it("describes confidence", () => {
     expect(confidenceNote({ mean: 0.87, min: 0.4 })).toBe("confidence 87% (weakest word 40%)");
     expect(confidenceNote(undefined)).toBeNull();
+  });
+});
+
+describe("live transcript", () => {
+  it("keeps finished sentences and shows the one still being heard", () => {
+    let s = applyLive(emptyLive, { event: "speech_start" });
+    expect(s.speaking).toBe(true);
+    s = applyLive(s, { event: "partial", text: "मेरा" });
+    s = applyLive(s, { event: "partial", text: "मेरा बिल" });
+    expect(liveText(s)).toBe("मेरा बिल");
+    s = applyLive(s, { event: "final", text: "मेरा बिल तीन हज़ार" });
+    expect(s.partial).toBe("");
+    s = applyLive(s, { event: "speech_end" });
+    s = applyLive(s, { event: "partial", text: "ठीक" });
+    expect(liveText(s)).toBe("मेरा बिल तीन हज़ार ठीक");
+    expect(s.speaking).toBe(false);
+  });
+  it("ignores an empty final, records errors and ends on done", () => {
+    let s = applyLive(emptyLive, { event: "final", text: "  " });
+    expect(s.finals).toEqual([]);
+    s = applyLive(s, { event: "error", message: "suno connection dropped" });
+    expect(s.error).toBe("suno connection dropped");
+    expect(applyLive(s, { event: "done" }).done).toBe(true);
+  });
+  it("formats a probability as a percentage", () => {
+    expect(pct(0.941)).toBe("94%");
+    expect(pct(1)).toBe("100%");
+  });
+});
+
+describe("rulesAgreement", () => {
+  const u = (intent: string | null, g: string | null, st: string | null): UnderstandResult => ({ label: "x", confidence: 0.9, ms: 1, version: "2.3.0", top: [], intent, detected: null, acts: true, min_conf: 0.6, allowed_here: true, rules: { global: g, stage: st ? { intent: st, fields: {} } : null } });
+  it("agrees when a rule reached the same intent", () => {
+    expect(rulesAgreement(u("dnc", "dnc", null))).toBe("agree");
+    expect(rulesAgreement(u("objection", null, "objection"))).toBe("agree");
+  });
+  it("differs when the rules read it another way", () => {
+    expect(rulesAgreement(u("price", "dnc", null))).toBe("differ");
+  });
+  it("is silent when the rules had nothing specific to say", () => {
+    expect(rulesAgreement(u("answer", null, "answer"))).toBe("silent");
+    expect(rulesAgreement(u("price", null, null))).toBe("silent");
   });
 });

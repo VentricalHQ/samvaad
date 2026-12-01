@@ -5,6 +5,7 @@ import { Card, ErrorState, Skeleton, StatusPill } from "@/design-system";
 import { cn } from "@/lib/cn";
 import { type LabsIndex, labsApi } from "@/lib/labs";
 import { ListenLab } from "./ListenLab";
+import { UnderstandLab } from "./UnderstandLab";
 
 // Labs: try one model at a time, or several side by side, without touching a call. Each lab reads and runs; none of them saves anything.
 export function LabsPage() {
@@ -33,7 +34,7 @@ export function LabsPage() {
           {current && (
             <section aria-label={current.title} className="space-y-3">
               <div className="flex items-center gap-2"><h3 className="text-base font-semibold">{current.title}</h3><span className="text-sm text-muted">{current.component}</span>{current.status === "planned" && <StatusPill tone="neutral">planned</StatusPill>}</div>
-              {current.id === "listen" && current.engines ? <ListenLab engines={current.engines} maxInr={index.max_inr} /> : (
+              {current.id === "listen" && current.engines ? <ListenLab engines={current.engines} maxInr={index.max_inr} /> : current.id === "understand" && current.status === "ready" ? <UnderstandLab lab={current} /> : (
                 <Card className="p-4 text-sm text-muted">This lab is planned. It will let you try {current.component} on its own, and in a chain with the others.</Card>
               )}
             </section>

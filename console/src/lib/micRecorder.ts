@@ -1,3 +1,4 @@
+import { Downsampler, Pcm16Chunker } from "@/audio/pcm";
 import { encodeWav } from "./wav";
 
 export const MAX_RECORD_MS = 60_000; // the backend takes at most 60 s of audio per run
@@ -18,7 +19,8 @@ export const micAvailable = () => typeof navigator !== "undefined" && !!navigato
 
 // Records the microphone until `stop()` (or `maxMs`), then returns it as a 16 kHz mono WAV, the way a phone line sounds to the listeners.
 // Browser noise suppression and echo cancellation are off, so a lab tests the model and not the browser's filter.
-export async function startRecording(onTick: (ms: number) => void, onLimit: () => void, maxMs = MAX_RECORD_MS): Promise<MicRecording> {
+// `onPcm` (optional) also gets the microphone as 100 ms chunks of 16 kHz PCM16, for live listening.
+export async function startRecording(onTick: (ms: number) => void, onLimit: () => void, maxMs = MAX_RECORD_MS, onPcm?: (pcm: ArrayBuffer) => void): Promise<MicRecording> {
   if (!micAvailable()) throw new Error("The microphone needs a secure page: open the console on localhost or over https.");
   const stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
   const rec = new MediaRecorder(stream);
@@ -31,7 +33,20 @@ export async function startRecording(onTick: (ms: number) => void, onLimit: () =
     onTick(ms);
     if (ms >= maxMs && !limited) { limited = true; onLimit(); }
   }, 200);
-  const release = () => { clearInterval(timer); stream.getTracks().forEach((t) => t.stop()); };
+  let tap: AudioContext | null = null;
+  if (onPcm) {
+    tap = new AudioContext();
+    await tap.resume(); // a context made outside a click starts suspended, and a suspended one hears nothing
+    await tap.audioWorklet.addModule("/capture-worklet.js");
+    const down = new Downsampler(tap.sampleRate), chunker = new Pcm16Chunker();
+    const node = new AudioWorkletNode(tap, "capture");
+    node.port.onmessage = (e: MessageEvent<Float32Array>) => { for (const c of chunker.push(down.push(e.data))) onPcm(c); };
+    const mute = tap.createGain();
+    mute.gain.value = 0;
+    tap.createMediaStreamSource(stream).connect(node);
+    node.connect(mute).connect(tap.destination);
+  }
+  const release = () => { clearInterval(timer); stream.getTracks().forEach((t) => t.stop()); void tap?.close(); };
   rec.start(250);
 
   return {
