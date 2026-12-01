@@ -1,7 +1,9 @@
 """Labs (ITT-109): try one model at a time, or several side by side, without touching a call.
 
-    GET  /api/labs          the labs, and which engines of each can answer right now
-    POST /api/labs/listen   multipart: file (a PCM16 WAV), engines (comma list), channel, start, end, allow_paid
+    GET  /api/labs               the labs, and which engines and models of each can answer right now
+    POST /api/labs/listen        multipart: file (a PCM16 WAV), engines (comma list), channel, start, end, allow_paid
+    WS   /api/labs/listen/live   ?engine=suno: send 16 kHz PCM16 chunks, get partial / final text back as it is heard (free listeners only)
+    POST /api/labs/understand    {text, stage, prev, prev_customer, summary, version}: Samjho's reading of a line, next to what the rules make of it
 
 Nothing here writes to a call record, the training corpus, the model registry or the script: a lab only reads and runs. A listener that costs money (Sarvam) is
 refused unless the request says allow_paid, and refused outright above the rupee cap, before any audio is sent.
@@ -15,7 +17,8 @@ import wave
 from collections.abc import Awaitable, Callable
 
 import numpy as np
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile, WebSocket, WebSocketDisconnect
+from pydantic import BaseModel, Field, field_validator
 
 from voice_agent.evals.sarvam_runner import INR_PER_MIN
 
@@ -124,8 +127,87 @@ def default_listeners(settings) -> tuple[dict[str, tuple[str, Engine]], set[str]
     return listeners, {"sarvam"}, urls
 
 
-def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float | None = None, reachable=None) -> APIRouter:
-    """`listeners` {id: (label, engine)}, `paid` the ids that cost money, `urls` {id: websocket url or None}; `reachable(url)` is an async check. All default from `settings` and the environment."""
+LIVE_MAX_BYTES = int(MAX_AUDIO_S * RATE * 2)  # one live run is at most MAX_AUDIO_S of audio
+STAGES = ("identity", "opening", "interest", "bill", "meter", "roof_type", "roof_pipe", "roof_area", "property", "noc", "location", "name_match", "discom", "timeline", "finance")
+
+
+class IntentModels:
+    """Samjho's model files in DATA_DIR/models, loaded once per version. Read-only."""
+
+    def __init__(self, data_dir):
+        from voice_agent.train import registry
+
+        self.directory = registry.models_dir(data_dir)
+        self._cache: dict = {}
+
+    def versions(self) -> dict:
+        """The Samvaad releases on this machine, each with the Samjho version inside it."""
+        from voice_agent.train.shadow import available_models, resolve_call_models
+
+        try:
+            found = available_models(self.directory)
+            models = [{**m, "samjho": resolve_call_models(m["version"], self.directory).get("intent")} for m in found.get("models", [])]
+            return {"models": models, "default_model": found.get("default_model")}
+        except Exception:  # noqa: BLE001 (no models folder on this machine)
+            return {"models": [], "default_model": None}
+
+    def get(self, version: str | None):
+        """Samjho for a Samvaad release (or a plain Samjho version); the current one when none is asked for."""
+        from voice_agent.train.shadow import load_shadow, resolve_call_models
+
+        key = version or "current"
+        if key not in self._cache:
+            samjho = resolve_call_models(version, self.directory).get("intent")
+            paths = ([self.directory / f"intent-{samjho}.joblib"] if samjho else []) + ([] if version else [self.directory / "intent-current.joblib"])
+            self._cache[key] = next((m for p in paths if p.exists() and (m := load_shadow(p)) is not None), None)
+        return self._cache[key]
+
+
+class UnderstandBody(BaseModel):
+    text: str = Field(max_length=500)
+    stage: str | None = Field(default=None, max_length=30)
+    prev: str | None = Field(default=None, max_length=300)  # the bot's previous line
+    prev_customer: str | None = Field(default=None, max_length=300)
+    summary: str | None = Field(default=None, max_length=300)
+    version: str | None = Field(default=None, pattern=r"^[0-9][0-9A-Za-z._-]{0,20}$")
+
+    @field_validator("text")
+    @classmethod
+    def _text(cls, v: str) -> str:
+        v = v.strip()
+        if not v:
+            raise ValueError("type or paste a line to read")
+        return v
+
+
+def read_intent(model, text: str, stage: str | None, context: dict) -> dict:
+    """Samjho's reading of one line, the top candidates, whether the call flow would act on it, and what the deterministic rules make of the same line."""
+    from voice_agent.nlu.parsers import parse_for_stage, parse_global
+    from voice_agent.train.samvad import DECISIONS, DEFAULT_MIN_CONF, allowed_at, assist
+
+    ctx = {k: v for k, v in {**context, "stage": stage}.items() if v}
+    reading = model.timed_predict(text, ctx)
+    probs = model.predict_proba([text], [ctx])[0]
+    order = sorted(range(len(probs)), key=lambda i: -probs[i])[:5]
+    top = [{"label": str(model.classes[i]), "confidence": round(float(probs[i]), 4)} for i in order]
+    label = str(reading["label"])
+    intent, detected = DECISIONS.get(label, (None, None))
+    acts = assist(model, text, context, stage, DEFAULT_MIN_CONF) is not None
+    rules: dict = {"global": None, "stage": None}
+    try:
+        g = parse_global(text)
+        rules["global"] = g.value if g is not None else None
+        st = parse_for_stage(stage, text) if stage else None
+        if st is not None:
+            rules["stage"] = {"intent": st.intent.value, "fields": {k: str(v) for k, v in st.fields.items()}}
+    except Exception:  # noqa: BLE001 (a rule failing must not hide the model's reading)
+        pass
+    return {"label": label, "confidence": round(float(reading["confidence"]), 4), "ms": reading.get("ms"), "version": reading.get("model_version"), "top": top,
+            "intent": intent, "detected": detected, "acts": acts, "min_conf": DEFAULT_MIN_CONF, "allowed_here": allowed_at(label, stage), "rules": rules}
+
+
+def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float | None = None, reachable=None, session_factory=None, intent=None) -> APIRouter:
+    """`listeners` {id: (label, engine)}, `paid` the ids that cost money, `urls` {id: websocket url or None}; `reachable(url)` is an async check; `session_factory(engine_id)` makes the live session (default: a SunoSession on the engine's url); `intent` has .versions() and .get(version) for Samjho. All default from `settings` and the environment."""
     if listeners is None:
         listeners, paid_default, urls_default = default_listeners(settings)
         paid = paid_default if paid is None else paid
@@ -133,7 +215,10 @@ def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float
     paid = set(paid or ())
     urls = urls or {}
     cap = max_inr if max_inr is not None else float(os.environ.get("LABS_MAX_INR") or DEFAULT_MAX_INR)
+    if intent is None:
+        intent = IntentModels(getattr(settings, "data_dir", "data"))
     router = APIRouter(prefix="/api/labs")
+    live_engines = [i for i in listeners if i not in paid and urls.get(i)]  # engines that speak the streaming protocol and are free
 
     async def is_up(engine_id: str) -> bool:
         url = urls.get(engine_id)
@@ -152,10 +237,12 @@ def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float
     @router.get("")
     async def listing():
         up = await asyncio.gather(*(is_up(i) for i in listeners))
-        engines = [{"id": i, "label": listeners[i][0], "available": ok, "paid": i in paid} for i, ok in zip(listeners, up)]
+        engines = [{"id": i, "label": listeners[i][0], "available": ok, "paid": i in paid, "live": i in live_engines} for i, ok in zip(listeners, up)]
+        models = await asyncio.get_running_loop().run_in_executor(None, intent.versions)
         return {"max_inr": cap, "labs": [
             {"id": "listen", "title": "Listen", "component": "Samvaad Suno", "status": "ready", "engines": engines},
-            {"id": "understand", "title": "Understand", "component": "Samvaad Samjho", "status": "planned"},
+            {"id": "understand", "title": "Understand", "component": "Samvaad Samjho", "status": "ready", "models": models.get("models", []),
+             "default_model": models.get("default_model"), "stages": list(STAGES)},
             {"id": "choose", "title": "Choose", "component": "Samvaad Chuno", "status": "planned"},
             {"id": "write", "title": "Write", "component": "Samvaad Likho", "status": "planned"},
             {"id": "speak", "title": "Speak", "component": "Samvaad Bolo", "status": "planned"},
@@ -200,5 +287,77 @@ def create_router(settings, listeners=None, paid=None, urls=None, max_inr: float
 
         results = await asyncio.gather(*(one(i) for i in ids))
         return {"audio_s": round(audio_s, 2), "cost_inr": cost, "results": results}
+
+    @router.websocket("/listen/live")
+    async def live(ws: WebSocket, engine: str = "suno"):
+        """Words as they are heard: the browser sends 16 kHz PCM16 chunks, the server answers with {"event": speech_start | speech_end | partial | final | error | done}. Nothing is stored."""
+        await ws.accept()
+        if engine not in live_engines:
+            await ws.send_json({"event": "error", "message": f"{engine} cannot listen live"})
+            await ws.close()
+            return
+
+        async def audio():
+            got = 0
+            while got < LIVE_MAX_BYTES:
+                try:
+                    msg = await ws.receive()
+                except WebSocketDisconnect:
+                    return
+                if msg.get("type") == "websocket.disconnect" or msg.get("text") == "end":
+                    return
+                chunk = msg.get("bytes")
+                if chunk:
+                    got += len(chunk)
+                    yield chunk
+
+        if session_factory is not None:
+            session = session_factory(engine)
+        else:
+            from voice_agent.speech.suno import SunoSession  # noqa: PLC0415
+
+            session = SunoSession(settings, url=urls[engine])
+        try:
+            from voice_agent.speech.stt import Final, Partial, SpeechEnded, SpeechStarted, SttError  # noqa: PLC0415
+
+            async for ev in session.run(audio()):
+                if isinstance(ev, SpeechStarted):
+                    out = {"event": "speech_start"}
+                elif isinstance(ev, SpeechEnded):
+                    out = {"event": "speech_end"}
+                elif isinstance(ev, Partial):
+                    out = {"event": "partial", "text": ev.text}
+                elif isinstance(ev, Final):
+                    out = {"event": "final", "text": ev.text, "confidence": ev.confidence}
+                elif isinstance(ev, SttError):
+                    out = {"event": "error", "message": ev.message}
+                else:
+                    continue
+                await ws.send_json(out)
+            await ws.send_json({"event": "done"})
+        except (WebSocketDisconnect, RuntimeError):
+            return
+        except Exception as exc:  # noqa: BLE001
+            try:
+                await ws.send_json({"event": "error", "message": str(exc) or type(exc).__name__})
+            except Exception:  # noqa: BLE001
+                pass
+        finally:
+            try:
+                await ws.close()
+            except Exception:  # noqa: BLE001
+                pass
+
+    @router.post("/understand")
+    async def understand(body: UnderstandBody):
+        loop = asyncio.get_running_loop()
+        model = await loop.run_in_executor(None, intent.get, body.version)
+        if model is None:
+            raise HTTPException(503, "no Samjho model is on this machine" if not body.version else f"Samjho {body.version} is not on this machine")
+        context = {"prev": body.prev, "prev_customer": body.prev_customer, "summary": body.summary}
+        try:
+            return await loop.run_in_executor(None, read_intent, model, body.text, body.stage, context)
+        except Exception as exc:  # noqa: BLE001
+            raise HTTPException(500, f"Samjho could not read that line: {exc}")
 
     return router
