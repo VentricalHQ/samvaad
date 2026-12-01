@@ -61,7 +61,7 @@ export function ListenLab({ engines, maxInr }: { engines: LabEngine[]; maxInr: n
               {(["record", "upload"] as const).map((k) => (
                 <button key={k} type="button" aria-pressed={source === k} onClick={() => pickSource(k)}
                   className={cn("rounded-[6px] px-3 py-1 font-medium transition-colors", source === k ? "bg-accent-soft text-accent" : "text-muted hover:text-text")}>
-                  {k === "record" ? "Speak" : "Upload a WAV"}
+                  {k === "record" ? "Record" : "Upload a WAV"}
                 </button>
               ))}
             </div>
