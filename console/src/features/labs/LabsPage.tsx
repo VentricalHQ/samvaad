@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { PageContainer } from "@/components/PageContainer";
 import { PageHeader } from "@/components/PageHeader";
 import { Card, ErrorState, Skeleton, StatusPill } from "@/design-system";
 import { cn } from "@/lib/cn";
@@ -15,7 +16,7 @@ export function LabsPage() {
 
   const current = index?.labs.find((l) => l.id === open);
   return (
-    <div className="mx-auto w-full max-w-[1100px] px-4 py-4 md:px-6">
+    <PageContainer className="w-full">
       <PageHeader title="Labs" description="Try a model on its own, or several side by side. Nothing here changes a call, the dataset or the models." />
       {error && <ErrorState error={error} onRetry={load} />}
       {!index && !error && <Skeleton className="h-40 w-full" />}
@@ -39,6 +40,6 @@ export function LabsPage() {
           )}
         </>
       )}
-    </div>
+    </PageContainer>
   );
 }
