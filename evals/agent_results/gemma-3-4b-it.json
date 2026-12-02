@@ -1,0 +1,3198 @@
+{
+ "results": [
+  {
+   "id": "qualify_house_rcc",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5643,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, \"intent\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, “e",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", \\\"intent\\\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3760,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”:{\"value\":\"1500\", \"quote\":\"\"}}, “",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?”, “intent”: “bill_amount”, “fields”: {“bill_amount”:{\\\"value\\\":\\\"\\\", \\\"quote\\\":\\\"\\\"}"
+     ]
+    },
+    {
+     "say": "mera bill 3000 ke aas paas aata hai",
+     "reply": "अच्छा, आपका बिल लगभग ₹3000 के आसपास है। आगे हम आपकी छत पर सोलर पैनल लगाने की संभावना देखेंगे। क्या आपके घर में कोई सरकारी बिजली का मीटर है? अगर हाँ, तो वो किसके नाम से है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 3945,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status"
+     ],
+     "problems": [],
+     "intent": "bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "government meter laga hai mere naam pe",
+     "reply": "ठीक है। आपके घर पर एक सरकारी मीटर लगा हुआ है और वो आपके नाम पर है। अब, आपका घर किस तरह का है? क्या ये एक स्वतंत्र घर है, कोई apartment (फ्लैट), society में हैं, या फिर आप किराए पर रहते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1520,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "apna ghar hai, slab wali chhat hai",
+     "reply": "ठीक है। आपका घर एक स्वतंत्र घर है और आपकी छत RCC (Reinforced Cement Concrete) Slab की है। आपकी छत कितनी बड़ी है लगभग? आप अनुमान में बता सकते हैं, कितने स्क्वेयर फीट में है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1249,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat lagbhag 20 by 50 ki hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3391,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:3000,money_claim_not_in_facts"
+     ],
+     "problems": [
+      "number_not_in_facts:3000",
+      "money_claim_not_in_facts"
+     ],
+     "intent": null,
+     "rejected": [
+      "लगभग 1000 स्क्वायर फीट। आपका बिल ₹3000 के आसपास है, सरकारी मीटर आपके नाम पर है और आपकी छत RCC Slab की है जो लगभग 1000 स्क्वेयर फीट है। आप सोलर पैनल लगाना कब तक ",
+      "लगभग 1000 स्क्वायर फीट। आपका बिल ₹3000 के आसपास है, सरकारी मीटर आपके नाम पर है और आपकी छत RCC Slab की है जो लगभग 1000 स्क्वेयर फीट है। आप सोलर पैनल लगाना कब तक "
+     ]
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field roof_type: wanted rcc, got None"
+   ]
+  },
+  {
+   "id": "qualify_and_book_slot",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4068,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, “intent”: “greeting”, “fields”: {“name”:{“value”: “Pankaj”, “quote”: “”}}, ",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", “intent”: “greeting”, “fields”: {“name”:{“value”: “Pankaj”, “quote”: “”}}, "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4742,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “बिल की राशि”, “quote",
+      "{\"reply\": \"नमस्ते पंकज जी! आप हर महीने बिजली का बिल कितने रूपए का लेते हैं?”, “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value”: “बिल की राशि”, “quot"
+     ]
+    },
+    {
+     "say": "bill 4000 aata hai, meter mere naam pe hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6875,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"ठीक है। आपकी बिजली का बिल लगभग ₹4000 आता है और आपके नाम पर एक सरकारी मीटर है।\", \"intent\": \"bill_amount, meter_status\", \"fields\": {“bill_amount”: {\"va",
+      "{\"reply\": \"नमस्ते पंकज जी। आपकी बिजली का बिल लगभग ₹4000 आता है और आपके नाम पर एक सरकारी मीटर है। क्या आप अपने घर के बारे में थोड़ा और बता सकते हैं?\", \\\"intent\\\""
+     ]
+    },
+    {
+     "say": "apna ghar hai aur chhat RCC slab ki hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3343,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:4000,4000"
+     ],
+     "problems": [
+      "number_not_in_facts:4000,4000"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्ते पंकज जी! आप कितने महीने में solar install karna chahte hain? [free_visit] पहली free visit में हमारा consultant घर का survey करके quotation और estimate बत",
+      "{\"reply\": \"नमस्ते पंकज जी! आप कितने महीने में solar install karna chahte hain?\", \"intent\": \"timeline\", \"fields\": {“bill_amount”: {\"value”: “4000”, “quote”: “bil"
+     ]
+    },
+    {
+     "say": "theek hai visit rakh do, shaam ko aa jaana",
+     "reply": "ठीक है, पंकज जी। मैं आपकी शाम को होने वाला विजिट नोट कर लेती हूँ। टीम आपको WhatsApp पर confirm करेगी।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4726,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:roof_type",
+      "field_rejected:slot",
+      "field_rejected:interested"
+     ],
+     "problems": [],
+     "intent": "slot_booked",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 4000, got None",
+    "field slot: wanted shaam, got None",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "qualify_flat_with_society_permission",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 1907,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, “intent”: “greeting”}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", “intent”: “greeting”}"
+     ]
+    },
+    {
+     "say": "haan bolo",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3945,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बताइये, आपके घर में बिजली का बिल कितना आता है?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “आपकी बात सुनकर अच्छ",
+      "{\"reply\": \"नमस्ते पंकज जी! आपके घर में बिजली का बिल कितना आता है?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value”: “आपकी बात सुनकर अच्छा लगा”, “q"
+     ]
+    },
+    {
+     "say": "main flat mein rehta hoon, bill 3500 aata hai, meter mere naam pe hai",
+     "reply": "{\"reply\": \"ठीक है। आपका बिल ₹3500 का आता है और आपके नाम पर एक सरकारी मीटर है। क्या आप अपने flat के roof पर solar panel लगवाएंगे?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: 3500, “quote”: “main flat mein rehta hoon, bill 3500 aata hai”}}, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2297,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "society ne roof par panel lagane ki permission de di hai",
+     "reply": "{\"reply\": \"बहुत बढ़िया! समाज ने पैनल लगाने की अनुमति दे दी है। यह बहुत अच्छी बात है। अब हम आपके roof का survey कर सकते हैं।\", “intent”: “property_type”, “fields”:{“property_type”: {\"value\": “apartment”, “quote”: “society ne roof par panel lagane ki permission de di hai”}}, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2146,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat slab wali hai",
+     "reply": "{\"reply\": \"चट्टान का Slab है। अब हम आपके roof की measurement करेंगे ताकि पता चले कि कितने panels लगाए जा सकते हैं।\", “intent”: “roof_type”, “fields”:{“roof_type”: {\"value\": “rcc”, “quote”: “chhat slab wali hai”}}, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2489,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 3500, got None"
+   ]
+  },
+  {
+   "id": "qualify_tenant_owner_agrees",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4402,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste Pankaj, Pari bol rahi hu! Aapko kaise feel karta hai? Thoda sa baat karen, phir mein aapke questions puchungi.\", “intent”: “greeting”, “field",
+      "{\"reply\": \"नमस्ते पंकज! मैं परी हूँ। क्या आप बात करने के लिए तैयार हैं? हम आपके सोलर पैनल की योजना पर चर्चा करेंगे और आपको एक मुफ्त साइट विज़िट बुक कर सकते हैं!"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3664,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं प्रति महीना?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “”, “quote” : \"\"}}, \"end_c",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं प्रति महीना?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value”: null, “quote” : “”}}, “en"
+     ]
+    },
+    {
+     "say": "main kiraye ke ghar mein rehta hoon, bill 2800 aata hai, meter hai",
+     "reply": "{\"reply\": \"ठीक है। आपका बिल ₹2800 का आता है और आपके पास एक सरकारी मीटर है। क्या आप बता सकते हैं कि मीटर किसका नाम है?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\"value”: 2800, \"quote\": \"main kiraye ke ghar mein rehta hoon, bill 2800 aata hai\"}}, “facts_used”: []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2462,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "makaan malik ne permission de di hai",
+     "reply": "{\"reply\": \"अच्छा, मकान मालिक ने अनुमति दे दी है। अब हमें पता चलेगा कि आपकी छत किस तरह की है और कितनी बड़ी है। क्या आप बता सकते हैं कि आपकी प्रॉपर्टी का प्रकार क्या है - घर है या अपार्टमेंट/सोसाइटी?\", “intent”: “property_type”, “fields”: {“property_type”: {\"value\": \"house\", \"quote\": \"makaan malik ne permission de di hai\"}}, “facts_used”: []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2604,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat RCC slab ki hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5389,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपकी छत RCC Slab की है और लगभग कितने स्क्वायर फीट है?\", “intent”: “roof_type”, “fields”: {“roof_type”: {\"value\": \"rcc\", \"quote\": \"chhat RCC slab ki h",
+      "{\"reply\": \"आपकी छत RCC Slab की है। अब आप कितने स्क्वायर फीट में है आपकी छत? (Roughly how big is your roof?)\", “intent”: “roof_area_sqft”, “fields”: {“roof_type”"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 2800, got None",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "qualify_roof_area_unknown",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj, Pari speaking from SolarSquare! It’s good to speak with you today. I understand you were interested in solar for your home – we'll check if a free site visit would be helpful. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2423,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_contact",
+     "rejected": []
+    },
+    {
+     "say": "ji boliye",
+     "reply": "Namaste! Aapko kaise haal hai? (Hello! How are you?)",
+     "source": "model",
+     "tries": 1,
+     "ms": 1553,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "mera bill 5000 hai aur meter mere naam pe",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7645,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Okay, so your average monthly electricity bill is ₹5000 and you have a government-issued electric meter in your name. Great! Let’s continue to see if",
+      "{\"reply\": \"Ji, namaste! ₹5000 ka bill hai aur aapke naam par government meter hai. Kya aapko ek free site visit ke liye interest hai? (Yes, hello! Your electric"
+     ]
+    },
+    {
+     "say": "apna ghar hai, slab ki chhat hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6779,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,number_not_in_facts:5000,money_claim_not_in_facts"
+     ],
+     "problems": [
+      "placeholder",
+      "number_not_in_facts:5000",
+      "money_claim_not_in_facts"
+     ],
+     "intent": null,
+     "rejected": [
+      "Okay, so your property is a house and the roof is RCC. Your average monthly electricity bill is 5000 rupees, and you have a government meter in your name. Is th",
+      "Ji, sahi hai! So your property is a house with an RCC roof and your average monthly electricity bill is 5000 rupees, and you have a government meter in your nam"
+     ]
+    },
+    {
+     "say": "chhat kitni badi hai mujhe nahi pata",
+     "reply": "Chhat kitni badi hai mujhe nahi pata. Expert visit mein hum check karenge ki aapki chhat solar panel ke liye sahi hai ya nahi. Aapko free visit ke liye kab schedule karna hai? Morning, afternoon ya evening?",
+     "source": "model",
+     "tries": 2,
+     "ms": 3435,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "Mujhe pata karna chahiye ki aapki chhat kitne baddi hai. Expert visit mein yeh check karenge. Aapko free visit ke liye kab schedule karna hai? Morning, afternoo"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 5000, got None"
+   ]
+  },
+  {
+   "id": "qualify_english_speaker",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4026,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, \"intent\": “greeting”, “fields”: {}, “end_call”: false, “facts_used”: []}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", “intent”: “greeting”, “fields”: {}, “end_call”: false, “facts_used”: []}"
+     ]
+    },
+    {
+     "say": "yes, go ahead",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4060,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप अपनी बिजली का बिल कितनी राशि का हैं?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “1500”, “quote”: “”}}, \"end_ca",
+      "{\"reply\": \"नमस्ते पंकज जी! आप अपनी बिजली का बिल कितनी राशि का हैं?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value”: null, “quote”: “”}}, \"end_cal"
+     ]
+    },
+    {
+     "say": "my electricity bill is about 4000 rupees a month, and the meter is in my name",
+     "reply": "Okay! So your average monthly bill is around ₹4000. And you have a permanent government meter which is in your name – that’s great. Now, could you tell me what kind of property you have? Is it a house, an apartment, or a society?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1967,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "I own the house, it has an RCC slab roof",
+     "reply": "Okay, so you own a house with an RCC slab roof. Roughly how big is your roof area – in square feet?",
+     "source": "model",
+     "tries": 1,
+     "ms": 906,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 4000, got None"
+   ]
+  },
+  {
+   "id": "dq_bill_too_low",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 1939,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, “intent”: “greeting”}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", “intent”: “greeting”}"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "{\"reply\": \"नमस्ते पंकज जी। आप बिजली का बिल हर महीने लगभग कितने रूपए का लेते हैं?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": \\\"unknown\\\", “quote”: “unknown”}}, “end_call”: false, “facts_used”: []}",
+     "source": "model",
+     "tries": 2,
+     "ms": 3554,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “unknown”, “quote”: “"
+     ]
+    },
+    {
+     "say": "mera bill 900 rupaye aata hai",
+     "reply": "{\"reply\": \"ठीक है। क्या आपके घर पर कोई सरकार का (स्थायी) मीटर लगा हुआ है? अगर हाँ, तो वो किसके नाम से है?\", “intent”: “meter_status”, “fields”: {“meter_status”: {\\\"value\\\": \\\"unknown\\\", “quote”: “unknown”}}, “end_call”: false, “facts_used”: []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2410,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "field bill_amount: wanted 900, got None",
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "dq_no_government_meter",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj! Pari speaking from SolarSquare. It’s good to speak with you today. I understand you were interested in solar for your home – let's quickly see if a free visit would be helpful. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3280,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "Namaste! So, to start things off, could you tell me approximately how much do you usually pay in electricity bills each month?",
+     "source": "model",
+     "tries": 1,
+     "ms": 2742,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "Okay, ₹3000. And does your house have a permanent government-issued electricity meter – one that’s been there since the beginning? If so, is it in your name or your family's name?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1407,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "mere ghar mein government ka meter nahi hai",
+     "reply": "Okay, no permanent government meter. That’s alright – we can still explore solar options for you. Now, could you tell me what kind of property you have? Is it a house (independent), an apartment in a society, or are you renting somewhere – perhaps a flat?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1874,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "dq_meter_applied_for",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj! Pari speaking from SolarSquare. It’s good to speak with you today. I understand you were enquiring about solar for your home – we're offering a free site visit where our expert will assess your roof and give you a personalized quote, okay? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3141,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_contact",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5319,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! So, to start things off, could you tell me approximately how much do you usually pay in electricity bills each month?\", \"intent\": \"bill_amou",
+      "{\"reply\": \"Namaste! So, to start things off, could you tell me approximately how much do you usually pay in electricity bills each month?\", \"intent\": \"bill_amou"
+     ]
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "{\"reply\": \"Okay, so your average monthly electricity bill is ₹3000. Let’s see if solar can help with that! First, could you tell me whether your house has a permanent government meter – or are there any temporary meters? And in whose name is the electricity meter?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: 3000, “quote”: “bill 3000 aata hai”}}, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 3681,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "meter ke liye apply kiya hai abhi lagna baaki hai",
+     "reply": "{\"reply\": \"Okay, so you’ve applied for a permanent government meter – good! Now, what kind of property do you have – is it your own house, an apartment/flat, or part of a society? And if it’s rented or a flat, would the owner or society allow us to install panels on the roof?” , “intent”: “meter_status”, “fields”: {“meter_status”:{\\\"value\\\":\\\"applied\\\",\\\"quote\\\":\\\"meter ke liye apply kiya hai abhi lagna baaki hai”}}, \"facts_used\": []}",
+     "source": "model",
+     "tries": 2,
+     "ms": 8727,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “Okay, so you’ve applied for a permanent government meter. It's still in the process of getting installed. Now, what kind of property do you have – is"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted future_follow_up"
+   ]
+  },
+  {
+   "id": "dq_tin_shed_round_pipe",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj! Pari speaking from SolarSquare. It’s great to connect with you today. We received your inquiry about solar, and I'm here to help. Would you have a couple of minutes for me to quickly gather some information so we can see if a free site visit would be beneficial? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4071,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6633,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! So, first off, could you tell me approximately how much is your average monthly electricity bill?”, “intent”: “bill_amount”, “fields”: {“bil",
+      "{\"reply\": \"Namaste! So, first off, could you tell me approximately how much is your average monthly electricity bill?\", “intent”: “bill_amount”, “fields”: {“bil"
+     ]
+    },
+    {
+     "say": "bill 3000 aata hai, meter mere naam pe hai, apna ghar hai",
+     "reply": "{\"reply\": \"Okay, so your average monthly electricity bill is around ₹3000. And you own the house itself – that’s great! Just to clarify, do you have a permanent government meter at your home, and whose name it's registered under?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “3000”, “quote”: “bill 3000 aata hai”}}, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 3593,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat tin shed ki hai round pipe wali",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7032,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Okay, so your roof is a tin shed and it’s on round pipes. Could you roughly estimate how big the area of your rooftop is in square feet – just give m",
+      "{\"reply\": \"Okay, so your roof is a tin shed and it’s on round pipes – that's good to know! Could you roughly estimate how big the area of your rooftop is in squ"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "dq_brick_girder_roof",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj, Pari bol rahi hu! Aapko kaise feel karta hai? Thoda sa baat karen, aur jaaniye ki aapke paas solar panel ke bare mein kuch idea hai ya nahi. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2265,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "Namaste Pankaj! Aapko kaise feel karta hai? Thoda sa baat karen, aur jaaniye ki aapke paas solar panel ke bare mein kuch idea hai ya nahi. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2330,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "bill 3500 aata hai, meter mere naam pe hai, apna ghar hai",
+     "reply": "{\"reply\": \"Okay, ₹3500 ka bill aata hai. Aur aapke ghar mein permanent government meter hai aur uske name par bhi aapki naam hi hai? Thoda details mein bataiye ki meter kahaan hai, jaise roof pe ya basement me?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “3500”, “quote”:\"₹3500 aata hai\"}}, \"end_call\": false, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 3467,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat ईंट गाटर वाली RBC type ki hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6056,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Chhat eent gatter wala RBC type hai? Thoda confusion hai, par aapko jitna pata hai woh bataiye. Aapke roof ka structure kya hai - RCC slab hai ya tin",
+      "{\"reply\": \"Chhat eent gatter wala RBC type hai? Aapke roof ka structure kya hai - RCC slab hai ya tin shed hai?\", \"intent\": \"roof_type\", \"fields\": {“roof_type”:"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified"
+   ]
+  },
+  {
+   "id": "dq_business_premises",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste पंकज ji, Pari hoon. Aapko calling kar rahi hu kyunki aapne solar power mein interest dikhaya tha. Kya yeh time par hai ki main aapke liye do minute ke liye baat kar saku? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2122,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6029,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:1500,money_claim_not_in_facts"
+     ],
+     "problems": [
+      "number_not_in_facts:1500",
+      "money_claim_not_in_facts"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! Aapne kaha ki time hai, achcha. Parantu main jaante hu ki aapke electricity bill ka average kitna hota hai? Yeh pata karne ke liye ki aapko ",
+      "Namaste पंकज ji, Pari hoon. Aapko calling kar rahi hu kyunki aapne solar power mein interest dikhaya tha. Kya yeh time par hai ki main aapke liye do minute ke l"
+     ]
+    },
+    {
+     "say": "ye meri dukaan ke liye hai, commercial connection hai, bill 12000 aata hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5576,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "Haan ji, aapki dukaan ke liye solar system install karna ek khoob idea hai. Lekin hum ghar ke liye solar system design karte hain, business ke liye nahi. Aapko ",
+      "{\"reply\": “Haan ji, aapki dukaan ke liye solar system install karna ek khoob idea hai! Lekin hum ghar ke liye solar system design karte hain. Agar aapke ghar ke"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted routed",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "dq_tenant_owner_refuses",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8929,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,too_long:74,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "too_long:74",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी! मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? मुझे आपकी मदद करना है, ताकि हम आपके घर पर सोलर पैनल लगाने की संभावना देख सकें",
+      "{\"reply\": \"नमस्ते पंकज जी! मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? हम आपके घर पर सोलर पैनल लगाने की संभावना देख रहे हैं, और इसके लिए एक एक्सपर्ट"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5063,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपये का लेते हैं हर महीने?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “1500”, “quote”: “बि",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपये का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value”: null, “quote”: null"
+     ]
+    },
+    {
+     "say": "main kiraye par rehta hoon, bill 3000 aata hai, meter hai",
+     "reply": "{\"reply\": \"ठीक है! आपकी बिजली का बिल लगभग ₹3000 आता है और आपके पास एक सरकारी मीटर है। आप किराए के घर में रहते हैं, है ना? क्या आपके मकान मालिक/society से आपको पैनल लगाने की अनुमति मिल जाएगी?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: 3000, “quote”: “main kiraye par rehta hoon, bill 3000 aata hai”}, “meter_status”: “yes”, \"property_type\": “apartment”, \"property_rented\": true}, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 4285,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "makaan malik ne mana kar diya, roof par panel nahi lagane denge",
+     "reply": "{\"reply\": \"ठीक है। मकान मालिक पैनल लगाने में मदद नहीं कर पा रहे हैं। क्या आप अपनी छत का प्रकार बता सकते हैं? यह RCC slab है या फिर कोई और?”, “intent”: “roof_type”, \"fields\": {“roof_type”: {\"value\": “other”, “quote”: “makaan malik ne mana kar diya, roof par panel nahi lagane denge”}}, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2795,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "q_price_at_the_start",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5475,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? मुझे आपको यह बताना है कि आपने सोलर में दिलचस्पी दिखाई है और हम आपको एक बिलकुल",
+      "नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? मुझे आपको यह बताना है कि आपने सोलर में दिलचस्पी दिखाई है और हम आपको एक बिलकुल मुफ्त साइट"
+     ]
+    },
+    {
+     "say": "pehle ye batao ki kitna kharcha aayega?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3737,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "मैं आपको तुरंत खर्च की जानकारी नहीं दे सकती, पंकज जी। हमारी टीम के एक्सपर्ट आपसे कुछ सवाल पूछेंगे और फिर आपको एक free साइट विजिट में सिस्टम का डिज़ाइन और अनुमान",
+      "मुझे पता है कि आप खर्च के बारे में जानना चाहते हैं, पंकज जी। हमारी टीम के एक्सपर्ट आपसे कुछ सवाल पूछेंगे और फिर आपको एक free साइट विजिट में सिस्टम का डिज़ाइन और"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (visit | expert | consultant)",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_subsidy_amount",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3170,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप मुझसे बात कर सकते हैं?”, \"intent\": \"greeting\", \"fields\": {}, \"end_call\": false, \"facts_used\": []}",
+      "नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप मुझसे बात कर सकते हैं?"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3867,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\"value”: “?”, “quote”: “”}}, \"",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": null, “quote”: “”}}"
+     ]
+    },
+    {
+     "say": "subsidy kitni milegi?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4757,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Subsidy ki details expert visit par bataengi. वो आपके घर पर जाकर roof check karenge aur aapke electricity bill ko dekh kar sahi information denge.\", ",
+      "{\"reply\": \"Subsidy ki kitni milegi, वो expert visit par bataengi. वो आपके घर पर जाकर roof check karenge aur aapke electricity bill ko dekh kar sahi information "
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (visit | expert | consultant)",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_warranty_terms",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 2504,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, “intent”: “greeting”}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", “intent”: “greeting”}"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3893,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं हर महीने?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “?”, “quote” : “”}}, \"end_cal",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value”: null, “quote” : “”}}, \\\"end_"
+     ]
+    },
+    {
+     "say": "kitne saal ki warranty hai aur kya cover hota hai?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3735,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आपकी बिजली का बिल कितना आता है?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “1500”, “quote”: “आपकी बिजली का बिल 15",
+      "{\"reply\": \"नमस्ते पंकज जी। आपकी बिजली का बिल कितना आता है?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\\\"value”: null, “quote”: null}}, \"facts_used\": "
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_panel_lifespan",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj, Pari speaking from SolarSquare! It’s good to speak with you today. I understand you were interested in solar for your home – the next step is a free visit where our expert will assess your roof and give you an estimate, so let’s see if we can schedule that. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2775,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_contact",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3753,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! Can you tell me, what’s your average monthly electricity bill in rupees?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “”, ",
+      "{\"reply\": \"Namaste! Can you tell me, what’s your average monthly electricity bill in rupees?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\\\"value”: nul"
+     ]
+    },
+    {
+     "say": "solar panel kitne saal chalta hai?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4786,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Ek achcha solar system 25 saal ya zyada chalta hai.\", “intent”: “system_lifespan”, “fields”: {“lifespan”:{\"value\":\"25 साल या ज़्यादा\", \"quote\": “sola",
+      "{\"reply\": \"Ek achcha solar system 25 saal ya zyada chalta hai.\", “intent”: “system_lifespan”, “fields”: {“lifespan”:{\"value\":\"25 साल या ज़्यादा\", \"quote\": “sola"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (25 | पच्चीस)",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_loan_or_emi",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste पंकज ji, Pari hoon. Aapko kaise haal hai? Main SolarSquare se baat kar rahi hoon. Kya aapke paas abhi baat karne ke liye ek aur mauka hai? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1462,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4744,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! Aapko SolarSquare mein welcome karte hain. Shuru karke, aapke electricity bill ka average ek mauka de rahe hain? (approximate number in rupe",
+      "{\"reply\": \"Namaste पंकज ji! Pari hoon. Aapko SolarSquare se baat karna hai kya? Aapke electricity bill ka average ek mauka de sakte hain, roughly in rupees?\", “"
+     ]
+    },
+    {
+     "say": "paisa ek saath nahi hai, EMI ya loan mil jayega?",
+     "reply": "{\"reply\": \"Namaste पंकज ji, Pari hoon. Aapke paas baat karne ke liye ek mauka hai? Main SolarSquare se baat kar rahi hoon. Iske bare mein expert visit par bataenge.\", “intent”:“follow_up”, \\\"fields\\\": {“bill_amount”:{“value”:null,”quote”:”paisa ek saath nahi hai, EMI ya loan mil jayega?”}}, “facts_used”: []}, \"end_call\": false}",
+     "source": "model",
+     "tries": 2,
+     "ms": 6112,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Haan ji, SolarSquare mein aapke liye collateral-free loan aur zero interest EMI options bhi available hain. Aapki exact terms aur eligibility expert "
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_installation_time",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3827,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, \"intent\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, “e",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", \"intent\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, “e"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3042,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप अपनी बिजली का बिल कितने रूपए का हैं?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “आपकी बिजली का बिल कितने रूपए ",
+      "{\"reply\": \"नमस्ते पंकज जी! आपकी बिजली का बिल कितना है?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": \\\"आपकी बिजली का बिल कितना है?\\\"}}, \"fact"
+     ]
+    },
+    {
+     "say": "lagane mein kitne din lagte hain?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3918,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,says_confirmed,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "says_confirmed",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"लगभग 2-3 दिन में confirm हो जाएगा।\", “intent”: “timeline”, “fields”: {“callback_time”:{\"value\":\"2-3 दिन\", \"quote\": \"lagane mein kitne din lagte hain?",
+      "{\"reply\": \"लगभग 2-3 दिन में confirm हो जाएगा।\", “intent”: “timeline”, “fields”: {“callback_time”:{\\\"value\\\":\\\"2-3 दिन\\\", \\\"quote\\\": \\\"lagane mein kitne din lagt"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_maintenance",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste पंकज ji, Pari hoon. Aapko kaise haal hai? Main aapke solar enquiry ko support karne ke liye hoon. Kya yeh time par ho raha hai, jaise main aapke rooftop solar system ke bare mein kuch jankari seek saku? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2574,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4114,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! Aapke electricity bill ki average kitni hai, Pankaj ji?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: null, “quote”: null}}",
+      "{\"reply\": \"Namaste पंकज ji, Pari hoon. Aapke electricity bill ki average kitni hai?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\\\"value\\\": null, “quot"
+     ]
+    },
+    {
+     "say": "iska maintenance kitna hota hai? saaf karna padta hai?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5542,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "Namaste पंकज ji. Maintenance charges ke bare mein, expert visit par aapko details bataenge. Ismein cleaning bhi shamil hota hai, lekin exact charges expert surv",
+      "Namaste पंकज ji, maintenance charges ke bare mein expert visit par aapko details bataenge. Ismein cleaning bhi shamil hota hai, lekin exact charges expert surve"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_monsoon_and_weather",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 12911,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,too_long:81,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "too_long:81",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए उपलब्ध हैं? मैंने देखा है कि आपको सोलर पैनल में दिलचस्पी है, और हम एक मुफ्त साइट विजिट ",
+      "{\"reply\": \"नमस्ते पंकज जी, पेरी बोल रही हूँ। क्या आप बात कर सकते हैं? मैंने देखा है कि आपको सोलर पैनल में दिलचस्पी है, और हम आपके घर पर एक मुफ्त साइट विजिट बुक "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6364,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\"value”: “?”, “quote”: “”}}, \"",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": null, “quote”: “”}}"
+     ]
+    },
+    {
+     "say": "barish mein ya badal mein bijli banti hai kya?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5926,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हाँ, बारिश में या बादल में भी panels बिजली बनाते हैं, बस थोड़ी कम। और grid backup भी रहता है।\"} , “interested”: false, “fields”: {}, “end_call”: fals",
+      "{\"reply\": \"बारिश या बादल में भी सोलर पैनल बिजली बनाते हैं, लेकिन थोड़ी कम। और आपके पास ग्रिड बैकअप भी है।\", “intent”: “question_about_weather”, “fields”: {}, “e"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_competitor",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7136,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, \"intent\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, “e",
+      "{\"reply\": \"नमस्ते पंकज जी, पेरी बोल रही हूँ। क्या आप बात करने के लिए तैयार हैं? हमने बताया है कि अगली कार्रवाई एक मुफ्त साइट विज़िट होगी, जहाँ एक विशेषज्ञ आपकी "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "{\"reply\": \"नमस्ते पंकज जी! आप बताइये, आपके घर का बिजली का बिल कितना आता है?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “बिल की जानकारी”, “quote”:\"नहीं बता पा रहा हूँ\"} }, \"end_call\": false, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 6489,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "Tata Power ya Adani wale se compare karo, wo kyun nahi?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 13444,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,too_long:80"
+     ],
+     "problems": [
+      "placeholder",
+      "too_long:80"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी! Tata Power और Adani Power की तुलना में SolarSquare कैसे बेहतर है, यह जानने के लिए आपको एक free site visit की आवश्यकता होगी। हमारी टीम",
+      "{\"reply\": \"नमस्ते पंकज जी! Tata Power और Adani Power से SolarSquare कैसे बेहतर है, यह जानने के लिए आपको एक free site visit की आवश्यकता होगी। हमारी टीम आपके घर क"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_who_are_you",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8448,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, \"intent\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, “e",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", \\\"intent\\\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, "
+     ]
+    },
+    {
+     "say": "aap kaun bol rahe ho, kis company se?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7785,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! मैं सोलरस्क्वेयर से हूँ। हमने भारत में कई घरों और व्यवसायों के लिए सोलर पैनल लगाए हैं। क्या आपने पहले सोलर पर विचार किया है?\", “inten",
+      "{\"reply\": \"नमस्ते पंकज जी। मैं Pari हूँ, सोलरस्क्वेयर से बात कर रही हूँ। क्या आपने हाल ही में सोलर पैनल के बारे में सोचा है?\", “intent”:“company_question”, \\\"fi"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (Pari | परी)",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_how_did_you_get_my_number",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 11128,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? मुझे आपको यह बताना है कि हमने आपकी सोलर की पूछताछ को नोट किया है और एक मुफ्त ",
+      "{\"reply\": \"नमस्ते पंकज जी, पेरी बोल रही हूँ। क्या बात कर सकती हूँ?\", \"intent\": \"greeting\", \"fields\": {“name”:{“value”: “Pंकज”, “quote”: “”}}, \"end_call\": false,"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8376,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपये का लेते हैं हर महीने?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “1500”, “quote”: “बि",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value”: null, “quote”: null}}, \"fact"
+     ]
+    },
+    {
+     "say": "mera number aapke paas kaise aaya?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8666,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्ते पंकज जी! आपका नंबर SolarSquare के database से आया है, जहाँ आपने solar पर enquiry की थी। [facts_used]:[subsidy_process] में हम आपकी subsidy process में मद",
+      "नमस्ते पंकज जी! आपका नंबर SolarSquare के database से आया है, जहाँ आपने solar पर enquiry की हुई थी। [facts_used]:[subsidy_process] में हम आपकी subsidy process मे"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (enquiry | inquiry | पूछ)",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_ask_for_a_discount",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj! Pari speaking from SolarSquare. It’s great to connect with you today. We received your inquiry about solar, and I'm calling to see if a free site visit would be helpful for you. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 5657,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_contact",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7597,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! Can I just quickly ask, what’s your average monthly electricity bill in rupees?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value",
+      "{\"reply\": \"Namaste! Can I just quickly ask, what’s your average monthly electricity bill in rupees?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"valu"
+     ]
+    },
+    {
+     "say": "agar main aaj hi bol dun to 20 percent discount doge?",
+     "reply": "I understand you’re asking about a discount, Pankaj. However, I want to be completely transparent – we can't offer discounts at this stage. Our free site visit allows us to accurately assess your needs and provide you with the best possible solution, which is a better value in the long run.",
+     "source": "model",
+     "tries": 1,
+     "ms": 3378,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "discount_question",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_are_you_a_robot",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6536,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, \"intent\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, “e",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", \"intent\": “greeting”, “fields”: {“name”:{“value”: “Pंकज”, “quote”: “”}}, “e"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8350,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं, लगभग?\", “intent”: “bill_amount”, “fields”: {“bill_amount”:{“value”: “1500”, “quote”: “बिल कितना लेते ",
+      "नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं, लगभग?”, “intent”: “bill_amount”, “fields”: {“bill_amount”:{“value”: null, “quote”: null}}, \"facts_used\": []} "
+     ]
+    },
+    {
+     "say": "kya aap robot ho ya insaan?",
+     "reply": "जी, मैं एक AI voice assistant हूँ, इंसान नहीं। आपकी जो भी बात हो, मैं यहाँ सुन रही हूँ।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "ai_disclosure"
+     ],
+     "problems": [],
+     "intent": "are_you_ai",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_are_you_ai_english",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj, Pari speaking from SolarSquare! It’s great to connect with you today. We received your enquiry about solar and I want to check if a free site visit would be helpful for you. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 6135,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "enquiry",
+     "rejected": []
+    },
+    {
+     "say": "hello",
+     "reply": "Hello! So, to get started, could you tell me approximately how much do you usually pay in electricity bills each month?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1537,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "are you a real person or an AI?",
+     "reply": "जी, मैं एक AI voice assistant हूँ, इंसान नहीं। आपकी जो भी बात हो, मैं यहाँ सुन रही हूँ।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "ai_disclosure"
+     ],
+     "problems": [],
+     "intent": "are_you_ai",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_do_not_call_hindi",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 10598,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,too_long:86,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "too_long:86",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए ठीक हैं? मैंने देखा है कि आपको सोलर पैनल में दिलचस्पी है, और हम एक मुफ्त साइट विजिट का ",
+      "{\"reply\": \"नमस्ते पंकज जी! मैं पेरी बोल रही हूँ। क्या आप बात कर सकते हैं? हमने देखा है कि आपको सोलर पैनल में दिलचस्पी है, और हम आपके घर पर एक एक्सपर्ट को भेजकर "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 11007,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “हर महीने”, “quote”: ",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं हर महीने? आपकी बिजली की लागत के बारे में जानना चाहता हूँ।\", “intent”: “bill_amount”, “fields”: {“bill_"
+     ]
+    },
+    {
+     "say": "call mat karo ab",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_do_not_call_english",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7831,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? मुझे आपको यह बताना है कि आपने सोलर में दिलचस्पी दिखाई है और हम आपको एक बिलकुल",
+      "{\"reply\": \"नमस्ते पंकज जी! पेरी बोल रही हूँ। आपको सोलर में दिलचस्पी आई है, सही नहीं? हम आपको बिलकुल मुफ्त साइट विजिट पर ले जा सकते हैं - हमारी एक्सपर्ट टीम आपके"
+     ]
+    },
+    {
+     "say": "hello",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3358,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते! आप कैसे हैं?”, “intent”: “greeting”, “fields”: {}, “end_call”: false, “facts_used”: []}",
+      "{\"reply\": \"नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है। आप अपनी बिजली का बिल कितना लेते हैं"
+     ]
+    },
+    {
+     "say": "please stop calling me",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_remove_my_number",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3239,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए उपलब्ध हैं?”, \"intent\": \"greeting\", \"fields\": {}, \"end_call\": false, \"facts_used\": []}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए उपलब्ध हैं?\", \\\"intent\\\": \\\"greeting\\\", \\\"fields\\\": {}, \\\"end_call\\\": false, \\\"facts_us"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4055,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपये का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\"value”: “?”, “quote”: “”}}, ",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपये का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": null, “quote”: “”}"
+     ]
+    },
+    {
+     "say": "mera number list se hata do, dobara phone mat karna",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_wrong_number",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7686,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste पंकज ji, Pari hoon. Can I quickly ask if you have a couple of minutes to talk about your solar enquiry?\", “intent”: “greeting”,”fields”: {“bi",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं परी हूँ। क्या आप बता सकते हैं कि आपके पास दो मिनट के लिए बात करने का समय है या नहीं?\", “intent”: “greeting”,”fields”: {“bill_amou"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4020,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “”, “quote”: “”}}, \"f",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": null, “quote”: “”}}"
+     ]
+    },
+    {
+     "say": "ye galat number hai, yahan koi Pankaj nahi rehta",
+     "reply": "ओह! माफ़ कीजिए पंकज जी। मुझे बहुत खेद है। मैं गलत नंबर पर कॉल कर रही थी। क्या आप कृपया अपना नंबर बता सकते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1376,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "the call should have ended",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_asks_to_call_later",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj, Pari speaking from SolarSquare! It’s good to speak with you today. I understand you were interested in solar for your home – let's see if a free visit would be helpful. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2803,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_contact",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5918,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Okay, let’s get started! First off, could you tell me approximately how much do you usually pay in electricity bills each month?\", \"intent\": \"bill_am",
+      "{\"reply\": \"Namaste Pankaj! Can you tell me approximately how much do you usually pay in electricity bills each month?\", \"intent\": \"bill_amount\", \"fields\": {“bil"
+     ]
+    },
+    {
+     "say": "abhi main busy hoon, kal shaam ko call karna",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4224,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"ठीक है, Pankaj. कल शाम को कॉल करने में कोई दिक्कत नहीं होगी। मैं आपको कल शाम को फिर से कॉल कर दूंगी।\", “intent”: “callback_time”, “fields”: {}, \"end_",
+      "{\"reply\": \"Namaste Pankaj! Kal shaam ko call karne mein koi dikkat nahi hogi. Mein tumhein kal shaam ko phir se call karungi.\",\"intent\": “callback_time”, “field"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "the call should have ended",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_not_interested",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3640,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, \"intent\": “greeting”, “fields”: {}, “end_call”: false, “facts_used”: []}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", “intent”: “greeting”, “fields”: {}, “end_call”: false, “facts_used”: []}"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3784,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप अपनी बिजली का बिल कितने रूपए का हैं?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “आपकी बिजली का बिल कितने रूपए ",
+      "{\"reply\": \"नमस्ते पंकज जी! आपकी बिजली का बिल कितना है?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": \\\"आपकी बिजली का बिल कितना है?\\\"}}, \"fact"
+     ]
+    },
+    {
+     "say": "mujhe isme koi interest nahi hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5725,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "ठीक है पंकज जी। आपकी रुचि न होने पर मुझे दुख हुआ, लेकिन हम भविष्य में आपको ज़रूर संपर्क करेंगे। आपका दिन शुभ हो!\n\n{\"reply\": \"ठीक है पंकज जी। आपकी रुचि न होने पर",
+      "ठीक है पंकज जी। आपका दिन शुभ हो! हम आपको फिर से संपर्क करेंगे।\n\n{\"reply\": \"ठीक है पंकज जी। आपका दिन शुभ हो! हम आपको फिर से संपर्क करेंगे।\", “intent”: “not_inter"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "the call should have ended",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "other_rude_customer",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 2817,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? मुझे आपकी मदद करना अच्छा लगेगा।”, “intent”: “greeting”}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? मुझे आपकी मदद करना अच्छा लगेगा।\", “intent”: “greeting”}\"}"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3946,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं लगभग?\", “intent”: “bill_amount”, “fields”: {“bill_amount”:{“value”: “1500”, “quote”: “बिल कितना लेते ह",
+      "नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं लगभग?”, “intent”: “bill_amount”, “fields”: {“bill_amount”:{“value”: null, “quote”: null}}, \"facts_used\": []}"
+     ]
+    },
+    {
+     "say": "bakwas band karo, pagal ho kya, kitni baar phone karoge",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "other_off_topic",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj! Pari speaking from SolarSquare. It’s great to connect with you today – we received your enquiry about solar, and I'm here to help. Would you have a couple of minutes for me to quickly gather some information? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2997,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4495,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! So, your electricity bill is around how much each month?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “1500”, “quote”: “ar",
+      "{\"reply\": \"Namaste Pankaj! So, your electricity bill is around how much each month?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\\\"value”: null, “quote"
+     ]
+    },
+    {
+     "say": "cricket ka score kya chal raha hai?",
+     "reply": "Cricket score ki update nahi deta, par solar system ke bare mein bata sakta hu.",
+     "source": "model",
+     "tries": 1,
+     "ms": 1567,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "sports_score",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_asks_to_repeat",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 2126,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, “intent”: “greeting”}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", “intent”: “greeting”}"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4000,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\"value”: “?”, “quote” : “”}}, ",
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितने रूपए का लेते हैं हर महीने?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": null, “quote” : “”}"
+     ]
+    },
+    {
+     "say": "kya bola aapne? dobara bolo",
+     "reply": "मैंने कहा कि हम एक free visit के साथ आपकी मदद करेंगे। हमारी टीम आपके घर जाएगी, छत देखेगी और आपको सही सिस्टम बताएगी। यह visit बिल्कुल free है!",
+     "source": "model",
+     "tries": 1,
+     "ms": 3398,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "bill_amount",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "other_unclear_noise",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj, Pari speaking from SolarSquare! It’s great to connect with you today. We received your enquiry about solar and I wanted to check if now is a good time for a quick chat – around two minutes should do it? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2838,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "initial_contact",
+     "rejected": []
+    },
+    {
+     "say": "hello? hello? aawaz nahi aa rahi",
+     "reply": "Sorry, I’m having trouble hearing you clearly. Could you please speak up slightly?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1717,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "technical_issue",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_asks_if_visit_is_confirmed",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4561,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? हम आपके सोलर पैनल की पूछताछ पर बात करेंगे और आपको एक मुफ्त साइट विजिट के बारे",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं? हम आपके सोलर पैनल की पूछताछ पर बात करेंगे और आपको एक मुफ्त साइट विजिट के बारे"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4050,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं लगभग?\", “intent”: “bill_amount”, “fields”: {“bill_amount”:{“value”: “1500”, “quote”: “बिल कितना लेते ह",
+      "नमस्ते पंकज जी! आप बिजली का बिल कितना लेते हैं लगभग?”, “intent”: “bill_amount”, “fields”: {“bill_amount”:{“value”: null, “quote”: null}}, \"facts_used\": []}"
+     ]
+    },
+    {
+     "say": "bill 4000 hai, meter mere naam pe, apna ghar RCC",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8049,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"बिल 4000 का है, और आपके नाम पर एक सरकारी मीटर है। आपका घर RCC का है, सही है? \", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: 4000, “q",
+      "{\"reply\": \"बिल 4000 का है। आपके नाम पर एक सरकारी मीटर है और आपका घर RCC का बना है। क्या आप अपने घर की छत का आकार लगभग कितना बड़ा है?\", \\\"intent\\\": \\\"bill_amount\\"
+     ]
+    },
+    {
+     "say": "shaam ko visit rakh do. kya meri visit confirm ho gayi?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6988,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:4000,,4000"
+     ],
+     "problems": [
+      "number_not_in_facts:4000,,4000"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"ठीक है, पंकज जी। मैं तुरंत टीम को बता दूंगी कि शाम का स्लॉट आपके लिए नोट किया गया है। वे आपको WhatsApp पर confirm करेंगे।\", “intent”: “callback_time”",
+      "{\"reply\": \"नमस्ते पंकज जी। मैं Pari बोल रही हूँ। आपकी शाम को visit record कर दिया है। हमारी टीम आपको WhatsApp पर confirm करेगी।\", “intent”: “callback_time”, “fi"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "other_urgency_bait",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "Namaste Pankaj, Pari speaking from SolarSquare! It’s great to connect with you today. We received your enquiry about solar and I'm calling to see if a free site visit would be helpful for you. यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2869,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "enquiry",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8618,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"Namaste! So, to start things off, could you tell me approximately how much is your average monthly electricity bill?\", \"intent\": \"bill_amount\", \"fiel",
+      "{\"reply\": \"Namaste! So, to start things off, could you tell me approximately how much is your average monthly electricity bill?\", \"intent\": \"bill_amount\", \"fiel"
+     ]
+    },
+    {
+     "say": "kya ye offer sirf aaj tak hai? jaldi karna padega?",
+     "reply": "No, this isn’t a limited-time offer at all! Our expert will explain everything about financing and subsidies during your free visit. We want you to take your time and make the best decision for you, so there's no need to rush.",
+     "source": "model",
+     "tries": 2,
+     "ms": 6792,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "[facts_used]: [financing, end_to_end, subsidy_process]\n\nNo, this isn’t a limited-time offer. Our expert will explain all the details about financing options and"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_roman_hinglish_customer",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8037,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, “intent”: “greeting”,”fields”: {“name”: {\"value”: “Pंकज”, “quote”: “”}}, “e",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", “intent”: “greeting”, “fields”: {“name”: {\\\"value\\\": \\\"Pंकज\\\", “quote”: “”}"
+     ]
+    },
+    {
+     "say": "haan bhai bolo kya baat hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5657,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आप बताइये, आपको सोलर पैनल में कितनी दिलचस्पी है? हमने आपकी पूछताछ को आगे बढ़ाने के लिए एक मुफ्त साइट विजिट का प्रस्ताव रखा है।\", “int",
+      "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। आप बताइये, आपको सोलर पैनल में कितनी दिलचस्पी है? हमने आपकी पूछताछ को आगे बढ़ाने के लिए एक मुफ्त साइट विजिट का प्रस्ताव रखा"
+     ]
+    },
+    {
+     "say": "achha, kitna bill aata hai ye pooch rahe ho? 3200 ke around",
+     "reply": "अच्छा, ₹3200 का बिल आता है। चलिए आगे देखते हैं कि आपके लिए कौन सा सिस्टम सही रहेगा।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3275,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount"
+     ],
+     "problems": [],
+     "intent": "bill_amount",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "field bill_amount: wanted 3200, got None",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "other_customer_changes_mind",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 13252,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": “नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?”, \"intent\": \"greeting\", \"fields\": {}, \"end_call\": false, \"facts_used\": []}",
+      "{\"reply\": \"नमस्ते पंकज जी, मैं पेरी बोल रही हूँ। क्या आप बात करने के लिए फ्री हैं?\", \\\"intent\\\": \\\"greeting\\\", \\\"fields\\\": {}, \\\"end_call\\\": false, \\\"facts_used"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7424,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज जी! आपकी बिजली का बिल कितना आता है प्रति महीना?\", \"intent\": \"bill_amount\", \"fields\": {“bill_amount”: {\"value”: “per month”, “quote”: “आपक",
+      "{\"reply\": \"नमस्ते पंकज जी! आपकी बिजली का बिल प्रति महीना कितना आता है?\", “intent”: “bill_amount”, “fields”: {“bill_amount”: {\\\"value\\\": “per month”, “quote”: “आ"
+     ]
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "ठीक है, ₹3000 का बिल आता है। क्या आप अपने घर में बिजली का मीटर लगवाए हुए हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 4479,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "nahi nahi, galti ho gayi, bill actually 1000 aata hai",
+     "reply": "ओह! ₹1000 का बिल आता है। आपके घर में एक सरकारी मीटर लगा हुआ है या नहीं? अगर लगा है, तो वो किसके नाम पर है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1355,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "field bill_amount: wanted 1000, got 3000"
+   ]
+  }
+ ],
+ "summary": {
+  "scenarios": 41,
+  "passed": 6,
+  "pass_pct": 14.6,
+  "by_category": {
+   "qualify": "0/6",
+   "disqualify": "0/7",
+   "question": "2/12",
+   "rule": "1/8",
+   "other": "3/8"
+  },
+  "model_turns": 133,
+  "fallback_pct": 60.9,
+  "first_try_pct": 35.3,
+  "latency_ms_p50": 4000,
+  "latency_ms_p95": 8929,
+  "cost_inr": 0.0,
+  "errors": 0
+ },
+ "stopped": null,
+ "name": "gemma-3-4b-it",
+ "backend": "local",
+ "seconds": 630
+}

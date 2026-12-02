@@ -51,7 +51,7 @@ def serve(repo: str, wait_s: int = 1500) -> subprocess.Popen:
     else:
         raise RuntimeError(f"{repo}: the server did not come up in {wait_s}s")
     body = json.dumps({"messages": [{"role": "user", "content": "नमस्ते"}], "max_tokens": 8}).encode()  # warm-up: the first request is slow
-    urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", data=body, headers={"Content-Type": "application/json"}), timeout=300).read()
+    urllib.request.urlopen(urllib.request.Request(f"http://127.0.0.1:{PORT}/v1/chat/completions", data=body, headers={"Content-Type": "application/json"}), timeout=1500).read()  # the server answers /v1/models before the weights are downloaded and loaded
     return proc
 
 

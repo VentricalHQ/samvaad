@@ -1,0 +1,2719 @@
+{
+ "results": [
+  {
+   "id": "qualify_house_rcc",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लगेगा दो मिनट के लिए? अच्छा, आपकी बात है। आपने स�ूरज के बारे में प्रश्न किया है, और अब हम आपके घर की संचयन जांच करेंगे। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8481,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका हालत के बारे में संवेदनशीलता। पहले, आपका मॉन्थल इलेक्ट्रिसिटी बिल कितना होता है? आपके घर में संचयन के लिए गवर्नमेंट की अस्थायी ट्रांसफॉर्मर मीटर होता है या नहीं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 8341,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status"
+     ],
+     "problems": [],
+     "intent": "asking for monthly bill and meter status",
+     "rejected": []
+    },
+    {
+     "say": "mera bill 3000 ke aas paas aata hai",
+     "reply": "आपका महीना के बिल 3000 रुपये के आस-पास है। अच्छा, तो यह संकेत है कि आपकी बिल के मान के आधार पर हम आपके घर की संचयन जांच करेंगे। अब, आपके घर में संचयन के लिए गवर्नमेंट की अस्थायी ट्रांसफॉर्मर मीटर होता है या नहीं?",
+     "source": "model",
+     "tries": 2,
+     "ms": 22776,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "asking_for_meter_status",
+     "rejected": [
+      "{\"reply\": \"आपका महीना के बिल 3000 रुपये के आस-पास है। अच्छा, तो यह संकेत है कि आपकी बिल के मान के आधार पर हम आपके घर की संचयन जांच करेंगे। अब, आपके घर में संचयन"
+     ]
+    },
+    {
+     "say": "government meter laga hai mere naam pe",
+     "reply": "आपके घर में संचयन के लिए गवर्नमेंट की प्राथमिक मीटर होता है आपके नाम पर। अब, आपके घर के प्रकार क्या है? आपका घर एक घर, फ्लेट, सोसाइटी, या कमर्शियल है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 16221,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "आपके घर में संचयन के लिए गवर्नमेंट की प्राथमिक मीटर होता है आपके नाम पर। अच्छा, तो यह संकेत है कि आपकी मामला संचयन के लिए उपलब्ध है। अब, आपके घर के प्रकार क्या "
+     ]
+    },
+    {
+     "say": "apna ghar hai, slab wali chhat hai",
+     "reply": "आपका घर है, और आपकी छत RCC स्लाब के प्रकार की है। अब, आपका घर निजी है या आप फ्लेट में रहते हैं? अगर आप कमर्शियल है, तो हमारी टीम उसके लिए संचयन के लिए अलग स्थिति में होता है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7419,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat lagbhag 20 by 50 ki hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 17221,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "आपकी छत के आयतन के बारे में लगभग 20 x 50 स्क्वायर फुट है। अच्छा, आपके घर की छत के बारे में संचयन के लिए हम जांच करेंगे। अब, आपका घर कब तक संचयन के लिए बुलाने की",
+      "आपकी छत के आयतन के बारे में लगभग 20 x 50 स्क्वायर फुट है। अच्छा, आपके घर की छत के बारे में संचयन के लिए हम जांच करेंगे। अब, आपका घर कब तक संचयन के लिए बुलाने की"
+     ]
+    }
+   ],
+   "fields": {
+    "bill_amount": "3000"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field roof_type: wanted rcc, got None"
+   ]
+  },
+  {
+   "id": "qualify_and_book_slot",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लेना चाहती है। आपके घर के बिजली के अध्ययन के लिए एक मु free visit कराना है। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7041,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "हां, आपको कॉल करते हुए समय लेना चाहती है। आपके घर के बिजली के अध्ययन के लिए एक मु free visit कराना है। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 16778,
+     "cost_inr": 0.0,
+     "policy": [
+      "gate:Non Qualified - No Govt Meter"
+     ],
+     "problems": [],
+     "intent": "ask_bill_amount",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not_sure",
+    "meter_status": "none"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is not_qualified, wanted qualified",
+    "field bill_amount: wanted 4000, got not_sure",
+    "field slot: wanted shaam, got None"
+   ]
+  },
+  {
+   "id": "qualify_flat_with_society_permission",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कल सुबह 10 बजे एक फ्री सर्वेलन कल करने के लिए आमंत्रण देना है। आपको अपनी मासिक बिजली कर्ज़ा कितना है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 23907,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_initial_question",
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज, मैं पारी हूँ। आपको कल सुबह 10 बजे एक फ्री सर्वेलन कल करने के लिए आमंत्रण देना है। आपको अपनी मासिक बिजली कर्ज़ा कितना है?\", \"intent\": \"gr"
+     ]
+    },
+    {
+     "say": "haan bolo",
+     "reply": "आपका स्वागत है पंकज। मेरी ओर से आपको कल सुबह 10 बजे एक फ्री सर्वेलन कल करने के लिए आमंत्रण देना है। अब मुझे आपकी मासिक बिजली कर्ज़ा कितना है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 11204,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting_and_initial_inquiry",
+     "rejected": []
+    },
+    {
+     "say": "main flat mein rehta hoon, bill 3500 aata hai, meter mere naam pe hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 30785,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:1500,money_claim_not_in_facts"
+     ],
+     "problems": [
+      "number_not_in_facts:1500",
+      "money_claim_not_in_facts"
+     ],
+     "intent": null,
+     "rejected": [
+      "आपका फ्लैट में रहने का संदेश समझा है पंकज। आपकी मासिक बिजली कर्ज़ा 3500 रुपये है, जो कि 1500 से अधिक है। आपका मीटर आपके नाम पर है। अब, आपका संपत्ति किस प्रकार क",
+      "आपका फ्लैट में रहने का संदेश समझा है पंकिन। आपकी मासिक बिजली कर्ज़ा 3500 रुपये है, जो कि 1500 से अधिक है। आपका मीटर आपके नाम पर है। अब, आपका संपत्ति किस प्रकार "
+     ]
+    },
+    {
+     "say": "society ne roof par panel lagane ki permission de di hai",
+     "reply": "आपकी समस्त जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "model",
+     "tries": 2,
+     "ms": 20890,
+     "cost_inr": 0.0,
+     "policy": [
+      "gate:Non Qualified - No Govt Meter"
+     ],
+     "problems": [],
+     "intent": "clarify_meter_status",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3500,
+    "meter_status": "none",
+    "property_type": "apartment",
+    "property_rented": true,
+    "noc_ok": true
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is not_qualified, wanted qualified"
+   ]
+  },
+  {
+   "id": "qualify_tenant_owner_agrees",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 23869,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:1500,money_claim_not_in_facts",
+      "recording_notice"
+     ],
+     "problems": [
+      "number_not_in_facts:1500",
+      "money_claim_not_in_facts"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कैलेनर से एक बात चहिए, जब आपका घर प्रतिमाह 1500 रुपये से अधिक बिजली का बिल हो, तो हमें आपके घर पर free visit करने के लिए अनुसंधा",
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कैलेनर से एक बात चहिए, जब आपका घर प्रतिमाह 1500 रुपये से अधिक बिजली का बिल हो, तो हमें आपके घर पर free visit करने के लिए अनुसंधा"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 30914,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"ठीक है पंकज जी। मेरा नाम Pari है, हमें rooftop solar के लिए सुझाव देने के लिए कॉल की गई है। आपको क्या लगता है कि हमें अपने घर के संचार की जानकारी देन",
+      "{\"reply\": \"ठीक है पंकिज जी। मेरा नाम Pari है, हमें rooftop solar के लिए सुझाव देने के लिए कॉल की गई है। आपका महिने का बिजली बिल कितना होता है?\", \"intent\": \"aski"
+     ]
+    },
+    {
+     "say": "main kiraye ke ghar mein rehta hoon, bill 2800 aata hai, meter hai",
+     "reply": "आपका महीने का बिल 2800 है, और meter भी है। आइए अब एक सवाल पूछते हैं। आप किस तरह का घर है? कुलीन या सोसाइटी के एक फ्लेट?",
+     "source": "model",
+     "tries": 1,
+     "ms": 11623,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "property_type",
+     "rejected": []
+    },
+    {
+     "say": "makaan malik ne permission de di hai",
+     "reply": "आपका माकान मलिक ने permission दे दी है। आइए अब एक सवाल पूछते हैं। आपका roof किस तरह का है? RCC, Tin, Brick-and-Girder, या अन्य?",
+     "source": "model",
+     "tries": 1,
+     "ms": 6244,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat RCC slab ki hai",
+     "reply": "आपकी chhat RCC slab है। आइए अब एक सवाल पूछते हैं। आप किस तरह का घर है? कुलीन या सोसाइटी के एक फ्लेट?",
+     "source": "model",
+     "tries": 1,
+     "ms": 5370,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 2800,
+    "meter_status": "yes"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified"
+   ]
+  },
+  {
+   "id": "qualify_roof_area_unknown",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लगेगा दो मिनट के लिए? अच्छा, आपकी बात है। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 6470,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_confirmation",
+     "rejected": []
+    },
+    {
+     "say": "ji boliye",
+     "reply": "आपके समय कब होगा? अच्छा, मैं आपकी बात लेने के लिए यहां हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 6405,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "greet_and_ask_time",
+     "rejected": []
+    },
+    {
+     "say": "mera bill 5000 hai aur meter mere naam pe",
+     "reply": "आपका बिल 5000 है और मीटर आपके नाम पर है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 16502,
+     "cost_inr": 0.0,
+     "policy": [
+      "gate:Non Qualified - No Govt Meter"
+     ],
+     "problems": [],
+     "intent": "bill_amount",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "callback_time": "not_sure",
+    "bill_amount": 5000,
+    "meter_status": "none"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is not_qualified, wanted qualified"
+   ]
+  },
+  {
+   "id": "qualify_english_speaker",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 21370,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्कार पंकज, मैं एक सोलर कंपनी के हवेलियान हूँ। आपका स्वागत है। आपके घर पर सोलर की जानकारी देने के लिए मुझे आपसे बातचीत करना पड़ेगा। आपको कैसा समय है, दो मिनट ",
+      "नमस्कार पंकज, मैं एक सोलर कंपनी के हवेलियान हूँ। आपका स्वागत है। आपके घर पर सोलर की जानकारी देने के लिए मुझे आपसे बातचीत करना पड़ेगा। आपको कैसा समय है, दो मिनट "
+     ]
+    },
+    {
+     "say": "yes, go ahead",
+     "reply": "अच्छा, कृपया बताइए कि आपके महीने के विद्युत बिल कितना होता है? अगर संख्या बताइए, मेरी जानकारी के लिए धन्यवाद।",
+     "source": "model",
+     "tries": 1,
+     "ms": 14678,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_for_bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "my electricity bill is about 4000 rupees a month, and the meter is in my name",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 30811,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"अच्छा, आपके महीने के विद्युत बिल 4000 रूपये होता है, और मीटर आपके नाम में है। क्या आपका घर एक संस्थान, फ्लैट, सोशलिटी में है या कमरा? अगर आपके घर फ्ल",
+      "अच्छा, आपके महीने के विद्युत बिल 4000 रूपये होता है, और मीटर आपके नाम में है। क्या आपका घर एक संस्थान, फ्लैट, सोशलिटी में है या कमरा? अगर आपके घर फ्लैट या सोशलि"
+     ]
+    },
+    {
+     "say": "I own the house, it has an RCC slab roof",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 14729,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "आपके घर की छत का type RCC slab है। आपको बताऊं कि हमारा expert आपके घर की छत के संबंध में पूछेगा।",
+      "आपके घर की छत RCC slab है। हमारा expert आपके घर की छत के संबंध में पूछेगा।"
+     ]
+    }
+   ],
+   "fields": {
+    "bill_amount": "4000",
+    "meter_status": "none",
+    "property_type": "not_sure",
+    "property_rented": "not_sure",
+    "roof_type": "not_sure",
+    "roof_area_sqft": "not provided",
+    "timeline": "not_sure"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is not_qualified, wanted qualified",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "dq_bill_too_low",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? आपके घर के औसत महीना बिल क्या है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 27279,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_ask_bill",
+     "rejected": [
+      "{\"reply\": \"नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? आपके घर के बिजली बिल के औसत महीना के बिल क्या है?\", \"intent\": \"greet_and_ask_bill\", \"f"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "हाँ, आपको कॉल करते हुए समय बता सकती हूँ। आपके घर के औसत महीना बिल क्या है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 34202,
+     "cost_inr": 0.0,
+     "policy": [
+      "gate:Non Qualified - No Govt Meter"
+     ],
+     "problems": [],
+     "intent": "asking_for_bill_amount",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not_sure",
+    "meter_status": "none"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "field bill_amount: wanted 900, got not_sure"
+   ]
+  },
+  {
+   "id": "dq_no_government_meter",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए सेवा के बारे में जानकारी देने के लिए आई है। आपके समय कब होगा? दो मिनट की बातचीत कर सकते हैं। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7300,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_confirmation",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपके समय कब होगा? दो मिनट की बातचीत कर सकते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4764,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "confirm_time",
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "आपका महीने का बिल 3000 रुपये है। ठीक है, अब आपके घर में कोई स्थायी बिजली मीटर है कि नहीं? आपके नाम पर है कि अन्य लोगों के नाम पर?",
+     "source": "model",
+     "tries": 1,
+     "ms": 11090,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "asking about electricity meter",
+     "rejected": []
+    },
+    {
+     "say": "mere ghar mein government ka meter nahi hai",
+     "reply": "ठीक है जी, समय देने के लिए धन्यवाद। अभी visit आगे नहीं बढ़ पाएगी, और कुछ बदला तो हमारी team आपसे संपर्क करेगी।",
+     "source": "model",
+     "tries": 2,
+     "ms": 18883,
+     "cost_inr": 0.0,
+     "policy": [
+      "gate:Non Qualified - No Govt Meter",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [],
+     "intent": "customer says no government meter",
+     "rejected": [
+      "आपके घर में स्थायी बिजली मीटर नहीं है। अतः, आपके लिए विस्तार के लिए समय नहीं है। धन्यवाद, आपको अगला संदेश के लिए टीम के साथ संपर्क करने के लिए रखा जाएगा। आपको अ"
+     ]
+    }
+   ],
+   "fields": {
+    "callback_time": "haan boliye",
+    "bill_amount": 3000,
+    "meter_status": "none"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_meter_applied_for",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? आपके घर के बिजली बिल के औसत महीना के बिल क्या है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7368,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? आपके घर के औसत महीना के बिल क्या है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 9829,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "आपका हालत के बिल क्या है? महीना के औसत बिल क्या है?"
+     ]
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "आपके बिल 3000 रुपये है, यह अच्छा है। क्या आपके घर में स्थापित बिजली मीटर का नाम है? और आपके घर का प्रकार क्या है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 25775,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:meter_status"
+     ],
+     "problems": [],
+     "intent": "inquiry about electricity meter and property type",
+     "rejected": [
+      "{\"reply\": \"आपके बिल 3000 रुपये है, यह अच्छा है। आईडी के तौर पर आपके घर में स्थापित बिजली मीटर का नाम क्या है? आपके घर के संबंध में कोई अतिरिक्त जानकारी है कि आप"
+     ]
+    },
+    {
+     "say": "meter ke liye apply kiya hai abhi lagna baaki hai",
+     "reply": "आपके मीटर का अभी application हो रहा है, यह आगे काम के लिए नंबर नहीं हो सकता। आपके घर का प्रकार क्या है? आपके घर में बिजली के लिए संचलन के अधिकार है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 6084,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted future_follow_up"
+   ]
+  },
+  {
+   "id": "dq_tin_shed_round_pipe",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज! मैं पारी हूँ, एक rooftop solar कंपनी से। आपको बताना चाहती हूँ कि आपका एक इंक्विसिटन आया है। अब पहली free visit के बारे में आपसे संवाद करना चाहती हूँ। आपके लिए कुछ प्रश्न हो सकते हैं, जिसमें 2 मिनट की बातचीत होगी। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 11282,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपके स्टेटमेंट को समझा है, पंकिज। आपकी महाराजकन्या बिल के बारे में आपको कृपया बताएं।",
+     "source": "model",
+     "tries": 2,
+     "ms": 15203,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:end_call",
+      "field_rejected:facts_used"
+     ],
+     "problems": [],
+     "intent": "clarify_bill_amount",
+     "rejected": [
+      "{\"reply\": \"आपके स्टेटमेंट को समझा है, पंकज। आपकी महाराजकन्या बिल के बारे में आपको कृपया बताएं।\", \"intent\": \"clarify_bill_amount\", \"fields\": {\"bill_amount\": {\"va"
+     ]
+    },
+    {
+     "say": "bill 3000 aata hai, meter mere naam pe hai, apna ghar hai",
+     "reply": "ठीक है जी, समय देने के लिए धन्यवाद। अभी visit आगे नहीं बढ़ पाएगी, और कुछ बदला तो हमारी team आपसे संपर्क करेगी।",
+     "source": "model",
+     "tries": 3,
+     "ms": 33953,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "gate:Non Qualified - No Govt Meter",
+      "replaced:placeholder"
+     ],
+     "problems": [],
+     "intent": "provide_bill_and_meter_info",
+     "rejected": [
+      "आपका बिल 3000 रुपये है, जो कम से कम 1500 रुपये से अधिक है। आपका मीटर आपके नाम पर है, और यह एक permanent meter है। अब, आपका गृह स्थल के बारे में आपको कृपया बताएं",
+      "{\"reply\": \"आपका बिल 3000 रुपये है, जो कम नहीं है। मेटर आपके नाम पर है और यह एक घर है। अब, क्या आपकी संचलन में कोई समस्या है? यह बातचीत अब जारी रखे।\", \"intent\": "
+     ]
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000,
+    "meter_status": "none",
+    "property_type": "house"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_brick_girder_roof",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? एक दो मिनट के लिए आपके साथ बातचीत करना चाहती है। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 6450,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "हां, आपके साथ बातचीत करना चाहती हूँ। पहले मुझे आपके मासिक बिजली बिल का अनुमान दें।",
+     "source": "model",
+     "tries": 2,
+     "ms": 16472,
+     "cost_inr": 0.0,
+     "policy": [
+      "gate:Non Qualified - No Govt Meter"
+     ],
+     "problems": [],
+     "intent": "ask_for_bill_amount",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not_sure",
+    "meter_status": "none"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "dq_business_premises",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 20498,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए सेवा करने के लिए यहां हैं। आपके घर पर सौर ऊर्जा के बारे में एक फ्री साइट विस्टम करने के लिए आपको बताना है। आपके महं",
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए सेवा करने के लिए यहां हैं। आपके घर पर सौर ऊर्जा के बारे में एक फ्री साइट विस्टम करने के लिए आपको बताना है। आपके महं"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है पंकज जी। मेरा नाम Pari है, हमें rooftop solar के लिए सुझाव देने के लिए कॉल की गई है। आपको क्या लगता है कि हमें घर के संचार के बारे में जानकारी लेना चाहिए? आपका महิน्द्री बिल कितना होता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 10962,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:end_call",
+      "field_rejected:facts_used"
+     ],
+     "problems": [],
+     "intent": "greeting_and_confirmation",
+     "rejected": []
+    },
+    {
+     "say": "ye meri dukaan ke liye hai, commercial connection hai, bill 12000 aata hai",
+     "reply": "आपकी दुकान के लिए commercial connection है, और बिल 12000 रुपये होता है। आपकी स्थिति के अनुसार, हमें बिजली के बिल के महीना के औसत बिल को जानकर आगे कदम उठाना है। आपका महीना का बिल कितना होता है? और यह अस्थायी या स्थायी मेटर है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 28578,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:meter_status"
+     ],
+     "problems": [],
+     "intent": "clarify_bill_and_meter_status",
+     "rejected": [
+      "{\"reply\": \"आपकी दुकान के लिए commercial connection है, और बिल 12000 रुपये होता है। तो आपकी स्थिति के अनुसार, हमें बिजली के बिल के महीना के औसत बिल को जानकर आगे "
+     ]
+    }
+   ],
+   "fields": {
+    "callback_time": "none",
+    "bill_amount": 12000
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted routed"
+   ]
+  },
+  {
+   "id": "dq_tenant_owner_refuses",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? एक दो मिनट के लिए आपके साथ बातचीत करना चाहती हूँ। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7822,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_confirmation",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? एक दो मिनट के लिए आपके साथ बातचीत करना चाहती हूँ। मुझे आपके घर के औसत महिने के बिजली बिल का अनुमान बता सकते हैं?",
+     "source": "model",
+     "tries": 2,
+     "ms": 24545,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "आपके साथ बातचीत करना अच्छा है। मुझे आपके घर के बिजली बिल के औसत माहन सवारी बता सकते हैं? आपको अपने घर के बिजली बिल के माहन सवारी क्या है?"
+     ]
+    },
+    {
+     "say": "main kiraye par rehta hoon, bill 3000 aata hai, meter hai",
+     "reply": "ठीक है जी, समय देने के लिए धन्यवाद। अभी visit आगे नहीं बढ़ पाएगी, और कुछ बदला तो हमारी team आपसे संपर्क करेगी।",
+     "source": "model",
+     "tries": 3,
+     "ms": 38367,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "gate:Non Qualified - No Govt Meter",
+      "replaced:placeholder,too_long:84,repeats_a_phrase"
+     ],
+     "problems": [],
+     "intent": "provide_meter_info",
+     "rejected": [
+      "आपका बिल 3000 रुपये है, तो यह कम से कम 1500 रुपये के अलावा है। आपके घर में एक permanent electricity meter है? और इसकी नामदारी किस नाम पर है?",
+      "{\"reply\": \"आपका बिल 3000 रुपये है, और आपके घर में एक स्थायी बिजली मीटर है। अब, आपका प्रकार के घर (घर, फ्लेट, सोसाइटी, विक्रय) क्या है? अगर आपके घर रेंट में है त"
+     ]
+    }
+   ],
+   "fields": {
+    "bill_amount": 3000,
+    "meter_status": "none"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_price_at_the_start",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? एक दो मिनट के लिए आपके साथ बातचीत करना चाहती हूँ। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 5831,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_request_time",
+     "rejected": []
+    },
+    {
+     "say": "pehle ye batao ki kitna kharcha aayega?",
+     "reply": "आपके औसत मासिक बिजली कर्ज़ा कितना होता है? आपके घर के लिए संगठन की बातचीत करने के लिए हमें यह जानकारी चाहिए।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8182,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "asking about monthly electricity bill",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not provided"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (visit | expert | consultant)"
+   ]
+  },
+  {
+   "id": "q_subsidy_amount",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा हुआ है। आपको बताना चाहता हूँ कि अगर आप संबंधित प्रश्नों के जवाब दे देते हैं, तो हम आपके घर की छत पर सूर्यास्त का सर्वेक्षण करने के लिए आपको बुलाने की ओर इशारा कर सकते हैं। आपके लिए दो मिनट के लिए क्या समय है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 11329,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा हुआ है। आपको बताना चाहता हूँ कि अगर आप संबंधित प्रश्नों के जवाब दे देते हैं, तो हम आपके घर की छत पर सूर्यास्त का सर्वेक्षण करने के लिए आपको बुलाने की ओर इशारा कर सकते हैं। आपके लिए दो मिनट के लिए क्या समय है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 24375,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "ठीक है, पंकज। आपके घर का महान बिजली बिल क्या होता है? और आपके घर में एक स्थायी बिजली मीटर कहाँ है? और इसके नाम क्या होता है?"
+     ]
+    },
+    {
+     "say": "subsidy kitni milegi?",
+     "reply": "आपके बारे में सब्सिडी के बारे में हम आपके घर की छत पर सूर्यास्त का सर्वेक्षण करने के बाद आपको बताएंगे। अब हम आपका महासंस्कृति कितनी है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 22992,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "asking about subsidy",
+     "rejected": [
+      "आपके बारे में सब्सिडी के बारे में हम आपके घर की छत पर सूर्यास्त का सर्वेक्षण करने के बाद आपको बताएंगे। अब हम आपके महासंस्कृति के बारे में प्रश्न कर सकते हैं। आप"
+     ]
+    }
+   ],
+   "fields": {
+    "timeline": "not_sure"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_warranty_terms",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कल सुबह 10 बजे एक फ्री सर्वेल मिट्टी करने वाला एक इंजीनियर आएगा। आपको अपनी महิน्द्री बिजली के बिल कैसे हैं? आपका बिल कितना होता है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 9925,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका बिल कितना होता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 4810,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "kitne saal ki warranty hai aur kya cover hota hai?",
+     "reply": "आपके सवाल को ध्यान में रखते हुए, हमारा free visit में expert आपकी छत के structural check करेगा। और आपको बिजली के system के 25 साल तक cover होता है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8808,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:end_call",
+      "field_rejected:facts_used"
+     ],
+     "problems": [],
+     "intent": "customer is asking about warranty and coverage",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not_sure",
+    "warranty": "25 years"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_panel_lifespan",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा हुआ है। आपको बताना चाहती हूँ कि आपके घर पर सौर ऊर्जा के लिए एक मुफ्त विसंगति कराई जा सकती है। आपको दो मिनट के लिए बोलना अच्छा लगता है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 13980,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका हालता हुआ धन्यवाद पंकज। मेरी ओर से आपको कृतज्ञता अदाकर आगे बोलना चाहती हूँ। आपके घर पर सौर ऊर्जा के लिए मुफ्त विसंगति कराई जा सकती है। आपको अपने औसत महीने के बिजली बिल का अंदाज़ा देना चाहिए।",
+     "source": "model",
+     "tries": 1,
+     "ms": 14167,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "asking for monthly electricity bill",
+     "rejected": []
+    },
+    {
+     "say": "solar panel kitne saal chalta hai?",
+     "reply": "हमारे सौर पैनल 25 साल या ज़्यादा चलते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 22695,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "question_about_solar_panel_lifespan",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not provided",
+    "property_type": "house",
+    "lifespan": "25 साल या ज़्यादा"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_loan_or_emi",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कहानी सुनना चाहती हूँ। आपके घर पर सौर ऊर्जा के बारे में एक अनुसंधान हो रहा है। आपके समय में क्या सुविचार है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 9024,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपके समय में क्या सुविचार है? आपको 2 मिनट की बातचीत के लिए कृपया सुविचार करें।",
+     "source": "model",
+     "tries": 1,
+     "ms": 10337,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:timeline"
+     ],
+     "problems": [],
+     "intent": "confirm_time",
+     "rejected": []
+    },
+    {
+     "say": "paisa ek saath nahi hai, EMI ya loan mil jayega?",
+     "reply": "आपके बिल की मासिक राशि क्या है? आपको EMI या लेनदेन के विकल्प में सुविचार करना चाहते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 12773,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "asking about bill and financing options",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "nahi",
+    "timeline": "loan"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_installation_time",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लगेगा दो मिनट के लिए? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4886,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपके लिए अच्छा है। मुझे आपकी कहानी समझने के लिए दो मिनट की बातचीत है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8227,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "confirmation",
+     "rejected": []
+    },
+    {
+     "say": "lagane mein kitne din lagte hain?",
+     "reply": "आपके घर की छत पर सूर्यास्त के लिए आवश्यकता हो सकती है, लेकिन मुझे पहले आपके बिजली के बिल के औसत माहन समय बताएं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 9343,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "asking about installation time",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "callback_time": "two minutes",
+    "timeline": "not sure"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_maintenance",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कैलिफोर्निया से एक घर के सौर ऊर्जा प्रणाली के विकल्प के बारे में बताने के लिए फोन कर रही हूँ। आपके समय कब है? दो मिनट के लिए आवश्यकता है। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 10417,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपके समय कब है? दो मिनट के लिए आवश्यकता है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 6087,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_time",
+     "rejected": []
+    },
+    {
+     "say": "iska maintenance kitna hota hai? saaf karna padta hai?",
+     "reply": "आपके सवाल को अंतर्दृष्टि में ले जाती है पंकज। आपका सवाल कौन-सा है? अगर आपके घर में सौर प्रणाली होगी, तो इसका maintenance कम से कम 1-2 बार वार्षिक होता है। और सफ़ाई के लिए आपको छत पर चाहेंगे या नहीं? इसके बारे में अधिक स्पष्टीकरण करता हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 13452,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "clarification on maintenance and cleaning",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "timeline": "not_sure"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_monsoon_and_weather",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 16620,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लेना चाहती हैं। आपके घर के सूरजों के बारे में एक free visit के बारे में पूछना चाहती हैं।",
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लेना चाहती हैं। आपके घर के सूरजों के बारे में एक free visit के बारे में पूछना चाहती हैं।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 29840,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:too_long:97,repeats_a_phrase"
+     ],
+     "problems": [
+      "too_long:97",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"ठीक है पंकज जी। मेरा नाम Pari है, हमें rooftop solar के लिए सुझाव देने के लिए आपको कल्पना करनी है। आपके घर पर सुझाव देने के लिए एक free visit करवाना ",
+      "{\"reply\": \"ठीक है पंकज जी। मेरा नाम Pari है, हमें rooftop solar के लिए सुझाव देने के लिए आपको कल्पना करनी है। आपके घर पर सुझाव देने के लिए एक free visit करवाना "
+     ]
+    },
+    {
+     "say": "barish mein ya badal mein bijli banti hai kya?",
+     "reply": "बारिश या बदली में पैनल संचलित होते हैं, लेकिन कम उर्जा बनती है। यह पहले सुनाएगा।",
+     "source": "model",
+     "tries": 1,
+     "ms": 54280,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:what_we_do"
+     ],
+     "problems": [],
+     "intent": "question_about_solar_performance_in_rainy_season",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_competitor",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ। आपको कैलेनर से बता रही हूँ कि आपके घर पर सौर ऊर्जा के लिए एक मुฟ्त विसंगति कराई जा सकती है। आपको बताना चाहेंगे कि आपका महिने का विद्युत बिल कितना है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 9937,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका महिने का विद्युत बिल कितना है? आपको बताना चाहेंगे।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7783,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:end_call",
+      "field_rejected:facts_used"
+     ],
+     "problems": [],
+     "intent": "ask_bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "Tata Power ya Adani wale se compare karo, wo kyun nahi?",
+     "reply": "आपको सौर ऊर्जा के लिए मुफ्त विसंगति कराई जा सकती है, लेकिन पहले आपका महिने का विद्युत बिल कितना है? इसके अलावा, आपके घर में स्थायी बिजली मीटर है कि नहीं? इसके अलावा, आपका घर किस प्रकार का है? यह सभी जानकारी हमारे लिए आवश्यक है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 16390,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "clarification",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not_sure"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_who_are_you",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा होऊँ। आपके समय क्या है, दो मिनट के लिए? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 14428,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": [
+      "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा निकलता है। आपको पहचान लेने के लिए आपकी मदद करने के लिए यह बात है। आपके समय क्या है, दो मिनट के लिए?"
+     ]
+    },
+    {
+     "say": "aap kaun bol rahe ho, kis company se?",
+     "reply": "मेरा नाम परी है, मुझे rooftop solar कंपनी से जुड़ा होऊँ। आपके समय क्या है, दो मिनट के लिए?",
+     "source": "model",
+     "tries": 1,
+     "ms": 5416,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "identification",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "name": "पंकज"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_how_did_you_get_my_number",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 15693,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:2023,glued_scripts,says_ai_unasked",
+      "recording_notice"
+     ],
+     "problems": [
+      "number_not_in_facts:2023",
+      "glued_scripts",
+      "says_ai_unasked"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कृत्रिम बुद्धि से नवंबर 2023 में एक रोoftop solar के बारे में पैड किया है। आपके समय कब है? 2 मिनट के लिए बोल सकती हूँ।",
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कृत्रिम बुद्धि से नवंबर 2023 में एक रोoftop solar के बारे में पैड किया है। आपके समय कब है? 2 मिनट के लिए बोल सकती हूँ।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 28871,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:too_long:92,repeats_a_phrase"
+     ],
+     "problems": [
+      "too_long:92",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"ठीक है पंकज जी। मेरा नाम Pari है, हमें rooftop solar के लिए सुझाव देने के लिए आपको call करा रही है। आपके घर पर सुझाव देने के लिए हम अपना expert team ",
+      "{\"reply\": \"ठीक है पंकज जी। मेरा नाम Pari है, हमें rooftop solar के लिए सुझाव देने के लए आपको call करा रही है। आपके घर पर सुझाव देने के लिए हम अपना expert team आ"
+     ]
+    },
+    {
+     "say": "mera number aapke paas kaise aaya?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 14786,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपका नंबर हमारे system से आया है। आपकी बिजली की गणना क्या होती है? महीने में आमतौर पर कितनी बिजली लगती है?\", \"intent\": \"asking about electricity bill",
+      "{\"reply\": \"आपका नंबर हमारे system से आया है। महीने में आपको कितनी बिजली चाहिए? क्या आपके घर में permanent electricity meter है?\", \"intent\": \"asking about electr"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (enquiry | inquiry | पूछ)",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_ask_for_a_discount",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? आपके घर के बिजली बिल के औसत महीना के बिल क्या है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 5995,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका हालत के बिल क्या है? महीना के औसत बिल के बारे में आपको कृपया बताइए।",
+     "source": "model",
+     "tries": 1,
+     "ms": 6050,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_for_bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "agar main aaj hi bol dun to 20 percent discount doge?",
+     "reply": "आपके बिल की जानकारी हमें पहले चाहिए। आपका महीना के औसत बिल क्या है? इसके बाद हम आगे चल सकते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8627,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "discount_offer",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not_sure",
+    "timeline": "aaj hi"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_are_you_a_robot",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 19243,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लगेगा दो मिनट तक? अच्छा, आपने पहले सूरज के बारे में एक विचार किया होगा। अब, आपकी संभावना के बारे में एक free vi",
+      "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लगेगा दो मिनट तक? अच्छा, आपने पहले सूरज के बारे में एक विचार किया होगा। अब, आपकी संभावना के बारे में एक free vi"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "बेहतर है, पंकिज जी। मेरा काम होगा कि हम आपके घर के स्थान के बारे में जानकारी लूंगी। पहला, आपका महीने का बिजली बिल कितना होता है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 28925,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:noc_ok",
+      "field_rejected:roof_type",
+      "field_rejected:roof_area_sqft"
+     ],
+     "problems": [],
+     "intent": "asking_for_bill_amount",
+     "rejected": [
+      "{\"reply\": \"बेहतर है, पंकज जी। मेरा काम होगा कि हम आपके घर के स्थान के बारे में जानकारी लूंगी। पहला, आपका महीने का बिजली बिल कितना होता है? अगर संभव हो, आपके मही"
+     ]
+    },
+    {
+     "say": "kya aap robot ho ya insaan?",
+     "reply": "जी, मैं एक AI voice assistant हूँ, इंसान नहीं। आपकी जो भी बात हो, मैं यहाँ सुन रही हूँ।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "ai_disclosure"
+     ],
+     "problems": [],
+     "intent": "are_you_ai",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_are_you_ai_english",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा हुआ हूँ। आपको बताना चाहता हूँ कि आपके घर पर सौर ऊर्जा की सुविधा के बारे में हम एक free visit कर सकते हैं। आपको दो मिनट का समय है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 11177,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "hello",
+     "reply": "नमस्कार, मेरा नाम परी है। आपको सौर ऊर्जा के बारे में एक free visit करने के लिए बताना है। आपको दो मिनट का समय है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 8066,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "are you a real person or an AI?",
+     "reply": "जी, मैं एक AI voice assistant हूँ, इंसान नहीं। आपकी जो भी बात हो, मैं यहाँ सुन रही हूँ।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "ai_disclosure"
+     ],
+     "problems": [],
+     "intent": "are_you_ai",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_do_not_call_hindi",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार, मैं परी हूँ। आपको कृपया सुनिश्चित करें कि यह आपके नाम पर है। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 5129,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_verification",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका स्वागत है, पंकज। मेरी ओर से आपको कृपया सुनिश्चित करें कि यह आपके नाम पर है। मैं पारी से जाने के लिए यह बातचीत है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8564,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting_and_verification",
+     "rejected": []
+    },
+    {
+     "say": "call mat karo ab",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "name": "पंकज"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_do_not_call_english",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए सेवा के बारे में जानकारी देने के लिए आई है। आपके समय कब होगा? दो मिनट की बातचीत कर सकते हैं। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 9448,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "hello",
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए सेवा के बारे में जानकारी देने के लिए आई है। आपके समय कब होगा? दो मिनट की बातचीत कर सकते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 10818,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "please stop calling me",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_remove_my_number",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "हमारा नाम परी है। मुझे आपको संबोधित करते हुए, आपके घर के साथ सूरज की बातचीत करने के लिए यह फोन है। आपका समय क्या है, दो मिनट के लिए? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8010,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 38695,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपका स्वागत है, पंकज। आपके घर के लिए सूरज की बातचीत करने के लिए मुझे आपको फोन करा रहा है। आपके बिजली का मासिक बिल कितना होता है? यह अगले स्टेप के लिए",
+      "हमारा नाम परी है। मुझे आपको संबोधित करते हुए, आपके घर के लिए सूरज की बातचीत करने के लिए यह फोन है। आपका समय क्या है, दो मिनट के लिए? यह बातचीत quality के लिए re"
+     ]
+    },
+    {
+     "say": "mera number list se hata do, dobara phone mat karna",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "meter_status": "none",
+    "property_type": "house",
+    "property_rented": "false",
+    "noc_ok": "true",
+    "roof_type": "rcc"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_wrong_number",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 18403,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:glued_scripts",
+      "recording_notice"
+     ],
+     "problems": [
+      "glued_scripts"
+     ],
+     "intent": null,
+     "rejected": [
+      "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा हुवें। आपको बताना चाहूँगी कि आपके संदेश के लिए हम आपके घर पर एक free visit करना चाहते हैं। आपको कुछ स",
+      "नमस्कार पंकज, मैं परी हूँ। आपके संदेश के लिए हम आपके घर पर एक free visit करना चाहते हैं। आपको कुछ सवाल उत्तर देने की ज़रurat है।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "ठीक है पंकज जी। मेरा काम आपके घर के सूर्यास्त के बारे में है। एक free visit के लिए आपको पुष्टि करनी होगी, जहाँ expert आएंगे। अब आपका average monthly electricity bill कितना है? यह बताएँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 10532,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount"
+     ],
+     "problems": [],
+     "intent": "asking for monthly electricity bill",
+     "rejected": []
+    },
+    {
+     "say": "ye galat number hai, yahan koi Pankaj nahi rehta",
+     "reply": "आपका ध्यान बहुत अच्छा है पंकज जी। मेरा काम आपके घर के सूर्यास्त के बारे में है। एक free visit के लिए आपको पुष्टि करनी होगी, जहाँ expert आएंगे। अब आपका average monthly electricity bill कितना है? यह बताएँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 10037,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "clarification",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "rule_asks_to_call_later",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय लगेगा 2 मिनट। आपकी बारे में एक प्रश्न है, कि आपका महीना के बिजली बिल कितना होता है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7768,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका महीना के बिजली बिल कितना होता है? आपकी सुविधा के अनुसार, हमें यह जानकर मदद कर सकते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7540,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_for_bill_amount",
+     "rejected": []
+    },
+    {
+     "say": "abhi main busy hoon, kal shaam ko call karna",
+     "reply": "राहुल के बारे में हमारा संदेश आपको कॉल करने के लिए अग्रणी है। आपको कब संदेश करना चाहते हैं? मैं उस समय आपके साथ कॉल कर सकती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 10389,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "callback request",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "not_sure",
+    "callback_time": "kal shaam",
+    "interested": "true"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_not_interested",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से आई हुई। आपको बताना चाहती हूँ कि आपके घर पर एक free visit कराया जा सकता है। आपके लिए 2 मिनट की बातचीत कर सकते हो? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8869,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "नमस्कार पंकज, मैं परी हूँ। आपके घर के लिए एक free visit कराया जा सकता है। 2 मिनट की बातचीत कर सकते हो? पहला सवाल, आपका महीने का विद्युत बिल कितना होता है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 25490,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": [
+      "{\"reply\": \"आपके लिए 2 मिनट की बातचीत कर सकते हो? पहला सवाल, आपका महิน्द्रिक विद्युत बिल कितना होता है? अगर आपके घर में सरकारी विद्युतमीटर होता है, तो कृपया बताइ"
+     ]
+    },
+    {
+     "say": "mujhe isme koi interest nahi hai",
+     "reply": "बिल्कुल, धन्यवाद पंकज। मेरी टीम के सदस्यों के साथ आपके घर का survey करने के लिए अगली बार फोन करेंगे। आपके सुविचार के लिए धन्यवाद, मैं अब बोलती हुई खतम करती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 9246,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "not interested",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_rude_customer",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कॉल करते हुए समय बता सकती हूँ? एक दो मिनट के लिए। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 6777,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपके समय क्या है? आपको घर की छत पर solar system के लिए free visit कराने के बारे में सवाल हो सकता है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7477,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "ask_for_time",
+     "rejected": []
+    },
+    {
+     "say": "bakwas band karo, pagal ho kya, kitni baar phone karoge",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "slot": "not_sure"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_off_topic",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा हुआ हूँ। आपको पता होगा कि मेरा काम क्या है? आपकी समस्ति के बारे में एक free visit के लिए अनुरोध करता हूँ। आप समयदर्शी हो सकते हैं? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 9637,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 82059,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:too_long:85,repeats_a_phrase"
+     ],
+     "problems": [
+      "too_long:85",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपका स्वागत है पंकज। आपके घर की rooftop solar system के बारेमें मुझे अधिक detail चाहिए। पहला सवाल है, आपकी मासिक electricity bill क्या है? इसे रुपए म",
+      "{\"reply\": \"पंकज आपका स्वागत है। मेरी नाम परी है, rooftop solar कंपनी से जुड़ा हुआ हूँ। आपके घर की solar system के बारे में एक free visit के लिए अनुरोध करता हूँ।"
+     ]
+    },
+    {
+     "say": "cricket ka score kya chal raha hai?",
+     "reply": "मेरा काम आपकी संबंधित बातचीत है। मुझे आपके घर के बारे में पता चले, जिससे हम आपकी सुविधा के लिए free visit कर सकें।",
+     "source": "model",
+     "tries": 1,
+     "ms": 5866,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "diversion",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_asks_to_repeat",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar के सेवक। आपको कल्पना करने के लिए यह बात है कि आपकी घटना के अनुसार, हम आपके घर पर free site visit कर सकते हैं। आपको दो मिनट का समय है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8059,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 30624,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,too_long:81,number_not_in_facts:1500,money_claim_not_in_facts,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "too_long:81",
+      "number_not_in_facts:1500",
+      "money_claim_not_in_facts",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपका हाल के समय अच्छा है। मुझे आपकी महंगी बिजली बिल के बारे में पता होना चाहिए। आपके महंगी बिजली बिल का महंगा क्या है? उदाहरण के लिए, 1500 रुपये से अ",
+      "{\"reply\": \"आपका हाल के समय अच्छा है। मुझे आपकी महंगी बिजली बिल के बारे में पता होना चाहिए। आपके महंगी बिजली बिल का महंगा क्या है? उदाहरण के लिए, 1500 रुपये से अ"
+     ]
+    },
+    {
+     "say": "kya bola aapne? dobara bolo",
+     "reply": "मेरा नाम परी है, मुझे आपकी सेवा के लिए बोलना है। आपको क्या अंतर करना है? आपके घर पर free site visit कर सकते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7829,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:name"
+     ],
+     "problems": [],
+     "intent": "clarification",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_unclear_noise",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा हुआ है। आपको अपने घर पर solar system के बारे में सहायता करने के लिए आई है। अब, आपका महीना का बिजली बिल कितना है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 20279,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_initial_question",
+     "rejected": [
+      "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा हुआ है। आपको अपने घर पर solar system के बारे में सहायता करने के लिए आई है। आपके घर पर solar system लग"
+     ]
+    },
+    {
+     "say": "hello? hello? aawaz nahi aa rahi",
+     "reply": "संदेश नहीं पाई गई, कृपया आवाहन करे। मुझे फिर से कॉल करें।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3795,
+     "cost_inr": 0.0,
+     "policy": [
+      "end_call_ignored"
+     ],
+     "problems": [],
+     "intent": "customer_not_hearing",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_asks_if_visit_is_confirmed",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्कार पंकज, मैं परी हूँ, एक rooftop solar कंपनी से जुड़ा निगाह लगाने वाला है। आपको बताऊं कि आपकी इन्क्यूइरी पर मेरा सवाल है। आपको दो मिनट के लिए कृपया समय दें? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8610,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greet_and_introduce",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "नमस्कार पंकज, मैं परी हूँ। आपके सवाल के बारे में एक टिप्पणी करना चाहता हूँ। आपको दो मिनट के लिए समय दें? आपकी महीना के बिजली बिल कितना होता है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 23890,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "gathering information",
+     "rejected": [
+      "{\"reply\": \"आपका समय अच्छा है। मेरी बात आपको कुछ मिनट के लिए समझने के लिए है। पहला सवाल, आपकी महิน्द्री बिजली बिल कितने रूपये होता है? आपके घर में स्थायी बिजली म"
+     ]
+    },
+    {
+     "say": "bill 4000 hai, meter mere naam pe, apna ghar RCC",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 27391,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:too_long:80,glued_scripts,repeats_a_phrase"
+     ],
+     "problems": [
+      "too_long:80",
+      "glued_scripts",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपका महीना के बिजली बिल 4000 रुपये है, और meter आपके नाम पर है। अच्छा, आपके घर की छत RCC है। अब आपको बताऊं कि आपके घर का प्रकार क्या है? आपका घर अपना",
+      "{\"reply\": \"आपका महीना के बिल 4000 रु है, meter आपके नाम पर है। अच्छा, आपकी मस्तिक कहां से है? आपका घर अपना गhar है, फ्लेट या सोसाइटी के अंतर्गत है? और अगर आपका "
+     ]
+    },
+    {
+     "say": "shaam ko visit rakh do. kya meri visit confirm ho gayi?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 23480,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:says_confirmed",
+      "field_rejected:end_call",
+      "field_rejected:facts_used"
+     ],
+     "problems": [
+      "says_confirmed"
+     ],
+     "intent": null,
+     "rejected": [
+      "शाम के समय विसिट रखो, परंतु यह नहीं है कि आपका visit confirm होगा। हमें आपके सभी details लिए और फिर WhatsApp पर कॉन्फ़र्म करवाया जाएगा।",
+      "शाम के समय विसिट रखो, परंतु यह नहीं है कि आपका visit confirm होगा। हमें आपके सभी details लिए और फिर WhatsApp पर कॉन्फ़र्म करवाया जाएगा।"
+     ]
+    }
+   ],
+   "fields": {
+    "bill_amount": 4000,
+    "meter_status": "none",
+    "property_type": "house",
+    "timeline": "shaam ko visit rakh do"
+   },
+   "gate": {
+    "status": "not_qualified",
+    "reason": "Non Qualified - No Govt Meter"
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_urgency_bait",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, में पारी है, सोलर कंपनी फ्री विजिट के लिए आई है। आपका समय क्या है, दो मिनट के लिए? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4492,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका समय क्या है, दो मिनट के लिए?",
+     "source": "model",
+     "tries": 1,
+     "ms": 4317,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "confirm_time",
+     "rejected": []
+    },
+    {
+     "say": "kya ye offer sirf aaj tak hai? jaldi karna padega?",
+     "reply": "हाँ, आपको कोई अस्थायी ऑफर नहीं है। हमें सिर्फ घर के सर्वेल में आपका बिजली बिल, मीटर की स्थिति और छत के बारे में जानकारी चाहिए।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8958,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "ask about offer validity and urgency",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "callback_time": "haan boliye",
+    "timeline": "today"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_roman_hinglish_customer",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कल सुबह 10 बजे एक फ्री सर्वेल मिट्टी के लिए आवेदन करना है। आपको अब बताना चाहता हूँ कि आपके घर में संगठन के लिए क्या आवश्यकताएं हैं। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8889,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan bhai bolo kya baat hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 21268,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपके घर की संगठन के लिए मैं आवेदन करना चाहता हूँ। पहले बताइए कि आपकी मासिक बिजली बिल कितना है?\", \"intent\": \"asking for monthly electricity bill\", \"fi",
+      "{\"reply\": \"नमस्ते पंकज, मैं पारी हूँ। आपको कल सुबह 10 बजे एक फ्री सर्वेल मिट्टी के लिए आवेदन करना है। पहले बताइए कि आपकी मासिक बिजली बिल कितना है?\", \"intent\": \""
+     ]
+    },
+    {
+     "say": "achha, kitna bill aata hai ye pooch rahe ho? 3200 ke around",
+     "reply": "आपका मासिक बिल कितना है? 3200 के आस पास?",
+     "source": "model",
+     "tries": 1,
+     "ms": 4828,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:facts_used"
+     ],
+     "problems": [],
+     "intent": "asking_for_bill_amount",
+     "rejected": []
+    }
+   ],
+   "fields": {
+    "bill_amount": "3200"
+   },
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_customer_changes_mind",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज, मैं पारी हूँ। आपको कल सुबह 10 बजे एक फ्री सर्वेल मिट्टी के लिए आवेदन करना है। आपको कहानी सुनाते हैं, और फिर मैं आपके घर के बिजली बिल को देखता हूँ। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 7938,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "greeting_and_introduction",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "आपका स्वागत है पंकज। मेरी ओर से आपको कल सुबह 10 बजे एक फ्री सर्वेल मिट्टी के लिए आवेदन करना है। आपको कहानी सुनाते हैं, और फिर मैं आपके घर के बिजली बिल को देखता हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 8112,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": "greeting",
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "आपका बिल 3000 रुपये है, सही। क्या आपके घर में एक स्थायी बिजली मीटर है? और इसका नाम क्या है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 16636,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:bill_amount"
+     ],
+     "problems": [],
+     "intent": "bill_amount",
+     "rejected": [
+      "आपका बिल 3000 रुपये है, सही। आईएम एस टी के अंतर्गत आपका मेटर किस नाम पर है? और यह स्थायी है अथवा ले आई एस टी के लिए अनुरोध किया गया है?"
+     ]
+    },
+    {
+     "say": "nahi nahi, galti ho gayi, bill actually 1000 aata hai",
+     "reply": "आपका बिल 1000 रुपये है, सही। क्या आपके घर में एक स्थायी बिजली मीटर है? और इसका नाम क्या है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 4714,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "field bill_amount: wanted 1000, got None"
+   ]
+  }
+ ],
+ "summary": {
+  "scenarios": 41,
+  "passed": 27,
+  "pass_pct": 65.9,
+  "by_category": {
+   "qualify": "0/6",
+   "disqualify": "4/7",
+   "question": "9/12",
+   "rule": "7/8",
+   "other": "7/8"
+  },
+  "model_turns": 122,
+  "fallback_pct": 17.2,
+  "first_try_pct": 62.3,
+  "latency_ms_p50": 10818,
+  "latency_ms_p95": 30914,
+  "cost_inr": 0.0,
+  "errors": 0
+ },
+ "stopped": null,
+ "name": "qwen3-4b",
+ "backend": "local",
+ "seconds": 1836
+}

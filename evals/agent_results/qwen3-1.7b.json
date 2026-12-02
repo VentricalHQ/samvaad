@@ -1,0 +1,3186 @@
+{
+ "results": [
+  {
+   "id": "qualify_house_rcc",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7341,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हुई। मैंने आपके सम्मान में एक प्रशिक्षण के लिए बुलेटिंग करवा रही हूं। आपसे सम्मान में अब एक प्रशिक्षण के लिए बुलेटिंग करवा रही ह",
+      "हेलो पंकज, मैं आपसे स्वागत करती हुई। एक प्रशिक्षण के लिए बुलेटिंग करवा रही हूं।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगा।",
+     "source": "model",
+     "tries": 2,
+     "ms": 6521,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "confirm call",
+     "rejected": [
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगा। जब तक आप स्वस्थ हों, यह अच्छी बात है।\", \"intent\": \"confirm call\", \"fields\": {\"meter_stat"
+     ]
+    },
+    {
+     "say": "mera bill 3000 ke aas paas aata hai",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगा।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1256,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "government meter laga hai mere naam pe",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगा।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1277,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "apna ghar hai, slab wali chhat hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5004,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:3000"
+     ],
+     "problems": [
+      "number_not_in_facts:3000"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगा।\"}, {\"intent\": \"qualification\", \"fields\": {\"bill_amount\": \"3000\", \"meter_status\": \"yes\", ",
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगा।\"}, {\"intent\": \"qualification\", \"fields\": {\"bill_amount\": \"3000\", \"meter_status\": \"yes\", "
+     ]
+    },
+    {
+     "say": "chhat lagbhag 20 by 50 ki hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1116,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 3000, got None",
+    "field roof_type: wanted rcc, got None"
+   ]
+  },
+  {
+   "id": "qualify_and_book_slot",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 9946,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करता हूँ। मैंने आपके प्रश्नों के बारे में सुबह एक अच्छा समय लिया है। आपको प्रश्न करने में बहुत उदारी दिखाई दे रही है। आपको प्रश्न करन",
+      "हेलो पंकज, मैं आपसे स्वागत करता हूँ। आपको प्रश्न करने में बहुत उदारी दिखाई दे रही है। समय लगता है, ताकि मैं आपके प्रश्नों के बारे में सुबह एक अच्छा समय लिया है।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8018,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "field_rejected:meter_status"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "अच्छा, पंकज जी। मैंने बात करते हुए आपको सबस्टेशन का survey किया गया। अब मैं बात करते हुए आपको पहली free visit के लिए जगह निश्चित करना चाहते हैं।",
+      "अच्छा, पंकज जी। मैंने बात करते हुए आपको सबसेवन किया गया। अब मैं बात करते हुए आपको पहली free visit के लिए जगह निश्चित करना चाहते हैं।"
+     ]
+    },
+    {
+     "say": "bill 4000 aata hai, meter mere naam pe hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6339,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"अभी तक के मामलों पर बात करते हुए, आपका महीना बिजली ख़म लगता है 4000 रुपये। आपके मानस्तेहर के बारे में और उनका नाम क्या है?\"}, {\"intent\": \"know bill a",
+      "{\"reply\": \"अभी तक के मामलों पर बात करते हुए, आपका महीना बिजली ख़म लगता है 4000 रुपये। आपके मानस्तेहर के बारे में और उनका नाम क्या है?\"}, {\"intent\": \"know bill a"
+     ]
+    },
+    {
+     "say": "apna ghar hai aur chhat RCC slab ki hai",
+     "reply": "आपके घर में RCC स्लब है। आप कितनी बजाय बिजली प्रति महीना खर्च करते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1907,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:roof_type"
+     ],
+     "problems": [],
+     "intent": "know_bill",
+     "rejected": []
+    },
+    {
+     "say": "theek hai visit rakh do, shaam ko aa jaana",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7394,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,number_not_in_facts:4000"
+     ],
+     "problems": [
+      "placeholder",
+      "number_not_in_facts:4000"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपके घर में RCC स्लब है। आप कितनी बजाय बिजली प्रति महीना खर्च करते हैं?\"}, {\"intent\": \"find out bill amount\", \"fields\": {\"bill_amount\": 4000}}, {\"rep",
+      "{\"reply\": \"आपके घर में RCC स्लब है। आप कितनी बजाय बिजली प्रति महीना खर्च करते हैं?\"}, {\"intent\": \"find out bill amount\", \"fields\": {\"bill_amount\": 4000}}"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 4000, got None",
+    "field slot: wanted shaam, got None",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "qualify_flat_with_society_permission",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7540,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे सम्मति करना चाहती हुई। इस बारे में जानकारी प्राप्त करने के लिए, मैं आपसे सम्मति करना चाहती हुई।",
+      "हेलो पंकज, मैं आपसे सम्मति करना चाहती हुई। इस बारे में जानकारी प्राप्त करने के लिए, मैं आपसे सम्मति करना चाहती हुई।"
+     ]
+    },
+    {
+     "say": "haan bolo",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेंगे। आपको इस बात के लिए एक free visit होगा, जहाँ consultant घर का survey करेगी, सुचित system बताएगी और quotation देगे।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3398,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:roof_type"
+     ],
+     "problems": [],
+     "intent": "qualification check",
+     "rejected": []
+    },
+    {
+     "say": "main flat mein rehta hoon, bill 3500 aata hai, meter mere naam pe hai",
+     "reply": "आपके घर में 3500 रुपया प्रतिमास बिजली कटौंच होता है, मेटर आपके नाम पर है। अब बताइए कि घर कितना रोफ़ एवं क्या वह सुचित है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2784,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:timeline"
+     ],
+     "problems": [],
+     "intent": "know customer details",
+     "rejected": []
+    },
+    {
+     "say": "society ne roof par panel lagane ki permission de di hai",
+     "reply": "आपके घर को सुचित है, मेटर आपके नाम पर है। अब बताइए कि घर का रोफ़ कितना है, और क्या वह सुचित है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1786,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat slab wali hai",
+     "reply": "आपके घर को चताल स्वला है। अब बताइए कि आपकी प्रमुख रोफ़ कितने फटर में हैं, और क्या वह सुचित है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1620,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 3500, got None"
+   ]
+  },
+  {
+   "id": "qualify_tenant_owner_agrees",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5801,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करता हूँ। इस बात के लिए एक अच्छा समय में, आपको जानकर हूँ कि हमने आपसे प्रशिक्षण के लिए एक free visit के बारे में संबंधित ज",
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करता हूँ। इस बात के लिए एक अच्छा समय में, आपको जानकर हूँ कि हमने आपसे प्रशिक्षण के लिए एक free visit के बारे में संबंधित ज"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेंगे। आपको एक free visit के लिए अच्छा समय है, जहाँ consultant घर में survey करता है, प्रसंस्पदन करता है और एक quotation बताता है। मेरी बात सुलभ होगी, क्योंकि मैंने आपसे पूरा अवशेष बताए।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3363,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "Confirm qualification and book visit",
+     "rejected": []
+    },
+    {
+     "say": "main kiraye ke ghar mein rehta hoon, bill 2800 aata hai, meter hai",
+     "reply": "{\"reply\": \"आपके घर में 2800 रुपया कि बिजली प्राप्त होती है, और एक सम्मिलित मेटर है। क्या आपने बात की जब वह घर में प्रसंस्पदन किया गया है?\"}, {\"intent\": \"qualification\", \"fields\": {\"bill_amount\": \"2800\", \"meter_status\": \"yes\"}}, \"end_call\": false}",
+     "source": "model",
+     "tries": 1,
+     "ms": 3166,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "makaan malik ne permission de di hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5030,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपके मालिक ने प्रसंस्पदन की अर्हक है। आगे बढ़ें, मैंने आपको एक free visit के लिए स्वीकरण दिया है।\"}, {\"intent\": \"qualification\", \"fields\": {\"meter_st",
+      "{\"reply\": \"आपके मालिक ने प्रसंस्पदन की अर्हक है। आगे बढ़ें, मैंने आपको एक free visit के लिए स्वीकरण दिया है।\"}, {\"intent\": \"qualification\", \"fields\": {\"meter_st"
+     ]
+    },
+    {
+     "say": "chhat RCC slab ki hai",
+     "reply": "{\"reply\": \"आपके घर में RCC स्लब की छत है। आपको एक free visit के लिए अच्छा समय है, जहाँ consultant घर में survey करता है। आपके प्रसंस्पदन की जगह को बताएं, मैं उनसे आपको call करवा देती हूँ।\"}, {\"intent\": \"qualification\", \"fields\": {\"roof_type\": \"rcc\", \"roof_area_sqft\": \"unknown\"}}, \"end_call\": false}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2875,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 2800, got None"
+   ]
+  },
+  {
+   "id": "qualify_roof_area_unknown",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8996,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। मुझे बता देते जो आपके पास एक स्वागत करने वाली महफ़ Azad है। अब, मुझे बता देते जो आपके पास एक स्वागत करने वाली महफ़ Azad है।",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। अब, मुझे बता देते जो आपके पास एक स्वागत करने वाली महफ़ Azad है। अब, मुझे बता देते जो आपके पास एक स्वागत करने वाली महफ़ Azad"
+     ]
+    },
+    {
+     "say": "ji boliye",
+     "reply": "</think>\n\nनमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1600,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "mera bill 5000 hai aur meter mere naam pe",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3425,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:customer_like",
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status"
+     ],
+     "problems": [
+      "customer_like"
+     ],
+     "intent": null,
+     "rejected": [
+      "मेरा बिल 5000 रुपये है और मीटर मेरे नाम पर है।",
+      "मेरा बिल 5000 रुपये है और मीटर मेरे नाम पर है।"
+     ]
+    },
+    {
+     "say": "apna ghar hai, slab ki chhat hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 2161,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"मेरा गार्डन है, सलब की चहट है।\"}, {\"intent\": \"property_type\", \"fields\": {\"property_type\": \"house\"}}",
+      "{\"reply\": \"मेरा गार्डन है, सलब की चहट है।\"}, {\"intent\": \"property_type\", \"fields\": {\"property_type\": \"house\"}}\"}"
+     ]
+    },
+    {
+     "say": "chhat kitni badi hai mujhe nahi pata",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1116,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 5000, got None",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "qualify_english_speaker",
+   "category": "qualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7198,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "स्वागत आपके प्रणय, मैं Pari होऊं। इस बात के लिए अच्छा समय है: पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है. आपको इसके ल",
+      "स्वागत आपके प्रणय, मैं Pari होऊं। इस बात के लिए अच्छा समय है: पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है। आपको इसके ल"
+     ]
+    },
+    {
+     "say": "yes, go ahead",
+     "reply": "में सभी के लिए बहुत मनगल है। आपको बातचीत करना अवश्य है, और मैं अभी एक सुधार करेंगे। आपको बता दिया जाता है कि मैंने एक प्रस्थान लेकर आपको सुधार करती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3615,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_rented",
+      "field_rejected:roof_type"
+     ],
+     "problems": [],
+     "intent": "start_call",
+     "rejected": []
+    },
+    {
+     "say": "my electricity bill is about 4000 rupees a month, and the meter is in my name",
+     "reply": "मेरा बिजली कार्ड मे 4000 रुपये प्रति महीना है, और मेटर अपने नाम है। आपको क्या सुझाव है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 1519,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "I own the house, it has an RCC slab roof",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 1886,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:customer_like"
+     ],
+     "problems": [
+      "customer_like"
+     ],
+     "intent": null,
+     "rejected": [
+      "मेरा घर की छत रिच्ट स्लब है। आपको क्या सुझाव है?",
+      "मेरा घर की छत रिच्ट स्लब है। आपको क्या सुझाव है?"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted qualified",
+    "field bill_amount: wanted 4000, got None"
+   ]
+  },
+  {
+   "id": "dq_bill_too_low",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8918,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करती हुई। मैंने आपके सवालों पर बिछा रखा है, और अब एक नए मुद्दे के लिये। आपकी पहली बात हमेशा अच्छा होती है, जब आप किसी चीज़",
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करती हुई। मैंने आपके सवालों पर बिछा रखा है, और अब एक नए मुद्दे के लिये। आपकी पहली बात हमेशा अच्छा होती है, जब आप किसी चीज़"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगा। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3304,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:noc_ok",
+      "field_rejected:roof_type",
+      "field_rejected:roof_area_sqft",
+      "field_rejected:timeline",
+      "field_rejected:slot"
+     ],
+     "problems": [],
+     "intent": "confirm call",
+     "rejected": []
+    },
+    {
+     "say": "mera bill 900 rupaye aata hai",
+     "reply": "ठीक हूँ, पंकज जी। मेरा bill 900 रुपये के होता है। आपके घर पर स्वामित्व या गवरमेंट मीटर के लिए कैसा होता है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 2050,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "field bill_amount: wanted 900, got None",
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "dq_no_government_meter",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 9122,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:noc_ok",
+      "field_rejected:roof_type",
+      "field_rejected:roof_area_sqft",
+      "field_rejected:timeline",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्किल प्रोफेशनल से विचार करते हैं, जहां आपकी मुख्य बजट प्रमाणित और स्थल का विशेषता है।",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्किल प्रोफेशनल से विचार करते हैं, जहां आपकी मुख्य बजट प्रमाणित और स्थल का विशेषता है।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "{\"reply\": \"अच्छा, पंकज जी। मैं बात करते हुए विशेष समय में रहूंगी। आपको अच्छा लगते हैं?\"}, {\"intent\": \"confirm call\", \"end_call\": false, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2114,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "{\"reply\": \"अच्छा, पंकज जी। मैंने बिल को 3000 रुपये होते हैं तय कर लिया। आपके पास एक स्वीकृत मेटर होगा?\"}, {\"intent\": \"collect info\", \"end_call\": false, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2367,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "mere ghar mein government ka meter nahi hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4730,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:3000,money_claim_not_in_facts"
+     ],
+     "problems": [
+      "number_not_in_facts:3000",
+      "money_claim_not_in_facts"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बिल को 3000 रुपये होते हैं तय कर लिया। आपके पास एक स्वीकृत मेटर होगा?\"}, {\"intent\": \"collect info\", \"end_call\": false, \"facts_u",
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बिल को 3000 रुपये होते हैं तय कर लिया। आपके पास एक स्वीकृत मेटर होगा?\"}, {\"intent\": \"collect info\", \"end_call\": false, \"facts_u"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "dq_meter_applied_for",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7444,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। मुझे बता देते हुए, मैं आपको स्वागत करती हूँ। अब इस बारे में चिन्ता करने के लिए, मुझे आपके संबंधी बातचौहारी होगी। अब इस बारे",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। अब इस बारे में चिन्ता करने के लिए, मुझे आपके संबंधी बातचौहारी होगी।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैं हमारे सुपरविडेंस को बताऊँगी कि अब तक क्या चल रहे हैं। मैंने आपसे सभी प्रश्नों के बाद एक free visit करवा रही हूँ। अब मैंने आपसे पूछें कि आपके घर में स्वामिता होती है, और उसमें कब बहुत प्रभावशील बिजली मिले।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4268,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status"
+     ],
+     "problems": [],
+     "intent": "find out qualification",
+     "rejected": []
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "आपके घर में स्वामिता होती है, और उसमें 3000 रुपए के बिजली मिलते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2033,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status"
+     ],
+     "problems": [],
+     "intent": "know_bill",
+     "rejected": []
+    },
+    {
+     "say": "meter ke liye apply kiya hai abhi lagna baaki hai",
+     "reply": "में बात करते हुए, मैंने आपसे पूछा था कि वह घर में स्वामिता होती है, और उसमें कब बहुत प्रभावशील बिजली मिले। आपको इस बात पर संदेह है, कि वह meter ke liye apply kiya है?",
+     "source": "model",
+     "tries": 1,
+     "ms": 2741,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted future_follow_up"
+   ]
+  },
+  {
+   "id": "dq_tin_shed_round_pipe",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6613,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्किल प्रोबलम है, आप संतोषजनक बात करेंगे।",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्किल प्रोबलम है,आप संतोषजनक बात करेंगे।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेंगी। आपको बताओ, आपका प्रश्न हमारे लिए कैसे जांचेंगे?",
+     "source": "model",
+     "tries": 2,
+     "ms": 6314,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "confirm call",
+     "rejected": [
+      "अच्छा, पंकज जी। मैंने बात करेंगी। आपको बताओ, आपका प्रश्न हमारे लिए कैसे जांचेंगे? अब मुझे बताओ, आपका प्रश्न हमारे लिए कैसे जांचेंगे?"
+     ]
+    },
+    {
+     "say": "bill 3000 aata hai, meter mere naam pe hai, apna ghar hai",
+     "reply": "{\"reply\": \"आपका मास्टर बिल 3000 रुपये है, मेटर आपने दी है। अब तक क्या प्रतिबंध हो रहा है?\",\"intent\": \"qualification\",\"fields\": {\"bill_amount\": \"3000\", \"meter_status\": \"yes\", \"property_type\": \"house\"}}, \"end_call\": false}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2183,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "chhat tin shed ki hai round pipe wali",
+     "reply": "{\"reply\": \"आपके छत का प्रकार 'tin shed' है, और इसमें round pipe है। आपको बताओ, यह किस प्रकार का छत है?\",\"intent\": \"qualification\",\"fields\": {\"roof_type\": \"tin\", \"roof_area_sqft\": \"unknown\"}}, \"end_call\": false}",
+     "source": "model",
+     "tries": 1,
+     "ms": 1926,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "dq_brick_girder_roof",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 9531,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बार एक नए प्रश्न में, हम आपके घर का survey करने के लिये आपसे सं对话। अब तक एक नए प्रश्न में, हम आपके घर का surv",
+      "{\"reply\": \"{\\\"reply\\\": \\\"हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बार हम आपके घर का survey करने के लिये आपसे संगणत। अब तक हम आपके घर का survey करने के लिये आपसे "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5532,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:roof_type",
+      "field_rejected:roof_area_sqft",
+      "field_rejected:timeline"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "अच्छा, पंकज जी। मैंने बात करेंगी। आपको कहते हुए कि एक free visit के लिए मैंने बात करेंगी।",
+      "अच्छा, पंकज जी। मैंने बात करेंगी। आपको कहते हुए कि एक free visit के लिए मैंने बात करेंगी।"
+     ]
+    },
+    {
+     "say": "bill 3500 aata hai, meter mere naam pe hai, apna ghar hai",
+     "reply": "अभी तक मैंने आपका bill 3500 रुपये होता है, और meter अपने naam पर है। में आपकी info सही लगती है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 5354,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "collect information",
+     "rejected": [
+      "अभी तक मैंने आपका bill 3500 करोड़ होता है, और meter अपने naam पर है। में आपकी info सही लगती है।"
+     ]
+    },
+    {
+     "say": "chhat ईंट गाटर वाली RBC type ki hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4370,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:3500,money_claim_not_in_facts"
+     ],
+     "problems": [
+      "number_not_in_facts:3500",
+      "money_claim_not_in_facts"
+     ],
+     "intent": null,
+     "rejected": [
+      "अभी तक मैंने आपका bill 3500 रुपये होता है, और meter अपने naam पर है। में आपकी info सही लगती है। यदि आपका roof type RBC type के हो, तब में आपके प्रमुख details सह",
+      "आपका bill 3500 रुपये होता है, और meter अपने naam पर है। में आपकी info सही लगती है।"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "dq_business_premises",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8046,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपके सामने हूं। यह एक बात करता है कि आपको अब पहली विजय में एक सुविधा के लिये बात करने के लिये है। आपको पहली विजय में हमारा consultant ",
+      "{\"reply\": \"हेलो पंकज, मैं आपके सामने हूं। यह एक बात करता है कि आपको पहली विजय में हमारा consultant घर का survey करके quotation और estimate बताता है। आपको पहली व"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेंगी। आपको कहते हुए कि हमारा consultant घर का survey करेगा, और इस मौनिय में कोई commitment नहीं है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2447,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "confirm call",
+     "rejected": []
+    },
+    {
+     "say": "ye meri dukaan ke liye hai, commercial connection hai, bill 12000 aata hai",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6234,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "Okay, let's break this down. The customer is talking about their business and the electricity bill. They mentioned it's a commercial connection and the monthly ",
+      "{\\\"reply\\\": \\\"अच्छा, पंकज\\\"}"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted routed",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "dq_tenant_owner_refuses",
+   "category": "disqualify",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 12088,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हाय पंकज, मैं आपसे क्विंटन होऊं। इस बारे में जानका�rी प्राप्त करता है, कि हम आपको एक free visit के लिये संगahi बनानेंगे। पहली चीज़ हम आपका माहौल करते हुए, अन्यथ",
+      "हाय पंकज, मैं आपसे क्विंटन होऊं। इस बारे में जानकारी प्राप्त करता है, कि हम आपको एक free visit के लिये संगahi बनानेंगे। पहली चीज़ हम आपका माहौल करते हुए, अन्यथा"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 9479,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने कहलायें हूँ Pari. आपको बताऊँगा, इस बात पर चिन्हित किया गया है: मेरी संचालन वेबसाइट पर, आपको एक free visit के लिए अवश्यता है। तु",
+      "अच्छा, पंकज जी। मैंने कहलायें हूँ Pari. आपको बताऊँगा, मैंने कहलायें हूँ Pari."
+     ]
+    },
+    {
+     "say": "main kiraye par rehta hoon, bill 3000 aata hai, meter hai",
+     "reply": "अच्छा बात है। मेरी side से कहते हुए, आपको पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है। आपको पहली visit free है, और इसमें कोई commitment नहीं है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4782,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status"
+     ],
+     "problems": [],
+     "intent": "qualification",
+     "rejected": []
+    },
+    {
+     "say": "makaan malik ne mana kar diya, roof par panel nahi lagane denge",
+     "reply": "अच्छा बात है। मेरी side से कहते हुए, आपको पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है। आपको पहली visit free है, और इसमें कोई commitment नहीं है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3209,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "q_price_at_the_start",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 17283,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:too_long:80,money_claim_not_in_facts,repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "too_long:80",
+      "money_claim_not_in_facts",
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हाल ही आये थे, मैंने तुम्हें पहले करोड़ रुपए के बिजली खतरा देने के लिए स्वागत की. मैंने तुम्हें पहले बताया है, कि आपको एक free visit के लिए में देखने",
+      "{\"reply\": \"{\\\"reply\\\": \\\"हाल ही आये थे, मैंने तुम्हें पहले करोड़ रुपए के बिजली खतरा देने के लिए स्वागत की. मैंने तुम्हें पहले बताया है, कि आपको एक free visit के"
+     ]
+    },
+    {
+     "say": "pehle ye batao ki kitna kharcha aayega?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 12091,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:1500,1500,1500,money_claim_not_in_facts,repeats_a_phrase"
+     ],
+     "problems": [
+      "number_not_in_facts:1500,1500,1500",
+      "money_claim_not_in_facts",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"अच्युत बात है। मेरा कहना है कि आपको पहली बार संबंधित जानकारी में अच्युत है। आप के घर पर बिजली का खर्चा एक माह में 1500 रुपये से अधिक होता है। कहीं बच",
+      "{\"reply\": \"अच्युत बात है। मेरा कहना है कि आपको पहली बात संबंधित जानकारी में अच्युत है। आप के घर पर बिजली का खर्चा एक माह में 1500 रुपये से अधिक होता है। कहीं बच"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (visit | expert | consultant)",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_subsidy_amount",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7253,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आप के साथ बात करता हुँगा। एक नए अन्यथा विचलित प्रोफेशनल के साथ, मैं आपकी बात करता हुँगा। एक प्रोफेशनल के साथ, मैं आपकी बात करता हुँगा।",
+      "हेलो पंकज, मैं आप के साथ बात करता हुँगा। एक नए अन्यथा विचलित प्रोफेशनल के साथ, मैं आपकी बात करता हुँगा।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारें। यह बातचीत record करने के लिए है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 6634,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "confirm call",
+     "rejected": [
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारें। यह बातचीत record करने के लिए है।\", \"intent\": \"confirm call\", \"fields\": {\"meter_status\": \"y"
+     ]
+    },
+    {
+     "say": "subsidy kitni milegi?",
+     "reply": "आपके घर पर survey करने के बाद, expert बताएगा कि सब्सिडी कैसे मिलेगा।",
+     "source": "model",
+     "tries": 2,
+     "ms": 3146,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "आपको बताऊंगे कि सब्सिडी कैसे मिलेगा। आपके घर पर survey करने के बाद, expert बताएगा कि सब्सिडी कैसे मिलेगा।"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_warranty_terms",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7071,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्किल प्रोबलम है, आप संतुष्ट होने के बाद हमें मई में एक free visit करवा लेने के लिए एक स्पष्टि प्राप्त ह",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्किल प्रोबलम है, आप संतुष्ट होने के बाद हमें मई में एक free visit करवा लेने के लिए एक स्पष्टि प्राप्त ह"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करने के लिए दो मिनट बाँटा हूँ।",
+     "source": "model",
+     "tries": 2,
+     "ms": 6825,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:meter_status",
+      "field_rejected:property_rented",
+      "field_rejected:roof_type"
+     ],
+     "problems": [],
+     "intent": "confirm call",
+     "rejected": [
+      "{\"reply\": \"अच्छा, पंकज जी। मैं बात करते हुए आपको सबसें अच्छा लगते हैं। मैंने बात करने के लिए दो मिनट बाँटा हूँ।\", \"intent\": \"confirm call\", \"fields\": {\"meter_st"
+     ]
+    },
+    {
+     "say": "kitne saal ki warranty hai aur kya cover hota hai?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8842,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "आपके लिए हमारा warranty 25 साल की है। इसके अंतर्गत, हम घर में प्रयोग किए जाने वाले सौर बैट्री और इलेक्ट्रिक पैनल को 25 साल तक अच्छा रखते हुए, मानहानि और बिजली क",
+      "{\"reply\": \"आपके लिए हमारा warranty 25 साल की है। इसके अंतर्गत, हम घर में प्रयोग किए जाने वाले सौर बैट्री और इलेक्ट्रिक पैनल को 25 साल तक अच्छा रखते हुए, मानहानि"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_panel_lifespan",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8985,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:glued_scripts,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "glued_scripts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्कil प्रोफेशनल हम आपका संगठन करेंगे, जहाँ एक consultant मैं घर की प्रभावशिल्प होगा। आपके बजट, छत के प्र",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्कil प्रोफेशनल हम आपका संगठन करेंगे, जहाँ एक consultant मैं घर की प्रभावशिल्प होगा। आपके बजट, छत के प्र"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैं बात करते हुए आपको सबसमय और स्वास्थ्य के लिए मनगल देती हूँ। आपको कहाजाकर बता, मैं अब से आपके घर पर survey करेगी। इसमें कोई commitment नहीं है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3029,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "confirm call and start conversation",
+     "rejected": []
+    },
+    {
+     "say": "solar panel kitne saal chalta hai?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4827,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "<tool_response>\n\n{\"reply\": \"अच्छा प्रशन। हमारे solar system 25 साल या ज़्यादा चलते हैं।\", \"intent\": \"knows about lifespan of the system\", \"fields\": {\"lifespan\":",
+      "{\"reply\": \"हमारे solar system 25 साल या ज़्यादा चलते हैं।\", \"intent\": \"knows about lifespan of the system\", \"fields\": {\"lifespan\": {\"value\": \"25 साल या ज़्यादा\""
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (25 | पच्चीस)",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_loan_or_emi",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 10547,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"स्वागत आप के सामने, पंकज. मैं आपका बिजली अभेदन करने वाला सुविधा प्रदाता हूं. मैं आपको एक free visit के लिये बहस करने के लिये इस बात पर चला रही हूं. आ",
+      "{\"reply\": \"स्वागत आप के सामने, पंकज. मैं आपका बिजली अभेदन करने वाला सुविधा प्रदाता हूं. मैं आपको एक free visit के लिये बहस करने के लिये इस बात पर चला रही हूं. आ"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अच्छा लगलगायेगी। विशेष रूप से, मैंने बताया है कि हमारे प्रबोल एक्सेस और अनुसूचित मानक बंधन के साथ हम प्रभावी रूप से आवेदन करते हुए लगातार बिजली बनाने में वृद्धि कर सकते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4970,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:noc_ok",
+      "field_rejected:roof_type",
+      "field_rejected:roof_area_sqft",
+      "field_rejected:timeline",
+      "field_rejected:slot"
+     ],
+     "problems": [],
+     "intent": "Confirm qualification and book visit",
+     "rejected": []
+    },
+    {
+     "say": "paisa ek saath nahi hai, EMI ya loan mil jayega?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7213,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "आपके लिए कोई EMI या loan में बात होगी। पहले, हमारे संबंधित expert आपके घर का survey करेंगे और उसके बाद हमारी सुविधा में वृद्धि करने के लिए आपको बताएंगे। अब, हमा",
+      "आपके लिए कोई EMI या loan में बात होगी। पहले, हमारे expert आपके घर का survey करेंगे और उसके बाद हमारी सुविधा में वृद्धि करने के लिए आपको बताएंगे। अब, हमारा सुविध"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_installation_time",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 11084,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करता हूँ। मुझे बताओ कि अब एक चेनल पर आप संवेदनशील होगे? मैं यहां कुछ बातें बता रहा हूँ। प्रस्थान से आपको एक free visit करने की अवसर म",
+      "हेलो पंकज, मैं आपसे स्वागत करता हूँ। मुझे बताओ कि अब एक चेनल पर आप संवेदनशील होगे? मैं यहां कुछ बातें बता रहा हूँ। प्रस्थान से आपको एक free visit करने की अवसर म"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेगी। आपको एक free visit के लिए अच्छा समय है, जहां एक consultant घर की survey करेगा, और बिजली प्रवाह के संबंध में विचार लेते हैं।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3421,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "qualification check",
+     "rejected": []
+    },
+    {
+     "say": "lagane mein kitne din lagte hain?",
+     "reply": "če कितना दिन लगते हैं?",
+     "source": "model",
+     "tries": 1,
+     "ms": 673,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_maintenance",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 9968,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्कil प्रोफेशनल हम आपका संगठन देखेंगे, जहाँ कि मैं एक प्रशित्य होऊँगी। आपका घर में सुबह 10 बज",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक प्रशित्य हम आपका संगठन देखेंगे, जहाँ कि मैं एक प्रशित्य होऊँगी। आपका घर में सुबह 10 बजे काम है?\"}, \n{\"inte"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेगी। आपको एक free visit के लिए अच्छा समय है, जहां मैंने घर की survey करेगी। आपको बताऊँगा कि विश्वसनशील सुविधा है, और मेरे प्रयोजन में आपको काफी बचत होगी।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3798,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "qualification_check",
+     "rejected": []
+    },
+    {
+     "say": "iska maintenance kitna hota hai? saaf karna padta hai?",
+     "reply": "</think>\n\nआपके घर की structural assessment किया जाएगा। maintenance kit में सफ़ाई और health checks होते हैं, लेकिन आपको बताऊँगा कि वह सुविधा एक्सट्रैयर में ही रखे जाते हैं। आप कह सकते हैं कि विश्वसनशीन सुविधा होगी, और मेरे प्रयोजन में आपको काफी बचत होगी।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3240,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_monsoon_and_weather",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "स्वागत आपके प्रिय पंकज, मैं Pari होऊँ। इस बारे में कि आपने सवल किया है, अब एक free visit करने की जगह होती है। मुझे प्रारंभिक समय के लिए बेहतर वक्त महसूल होगा। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3318,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "qualification check",
+     "rejected": []
+    },
+    {
+     "say": "haan boliye",
+     "reply": "{\\n  \\\"reply\\\": \\\"आपके घर में प्रतिदिन कबीला बिजली होती है?\\\"}",
+     "source": "model",
+     "tries": 2,
+     "ms": 6308,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "</think>\n\nOkay, let's see. The customer said \"हाँ बोलिये\" which means \"Yes, I will.\" So they are agreeing to the call and acknowledging that it's a good time.\n\n"
+     ]
+    },
+    {
+     "say": "barish mein ya badal mein bijli banti hai kya?",
+     "reply": "{\"reply\": \"आपके घर में प्रतिदिन कबीला बिजली होती है?\"}, {\"intent\": \"asking about electricity usage\"}",
+     "source": "model",
+     "tries": 1,
+     "ms": 1057,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_competitor",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7133,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"स्वागत आपके प्रिय पंकज, मैं Pari होऊँ। इस बात के लिए अब आपका समय प्राप्त हुआ है: में आपको बताऊँगी कि एक free visit के लिए अब समय प्राप्त हुआ है।\"}, \"",
+      "{\"reply\": \"स्वागत आपके प्रिय पंकज, मैं Pari होऊँ। इस बात के लिए अब समय प्राप्त हुआ है: में आपको बताऊँगी कि एक free visit के लिए समय प्राप्त हुआ है।\", \"intent\": "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7119,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:urgency",
+      "field_rejected:meter_status",
+      "field_rejected:property_rented"
+     ],
+     "problems": [
+      "urgency"
+     ],
+     "intent": null,
+     "rejected": [
+      "अच्छा, पंकज जी। मैंने बात करते हुए आपको अच्छा लगता है। यह बातचीत record हो रही है। आपके प्रिंट करने में भी समय लगता है, तो बात अब फिर से जल्दी करें।",
+      "अच्छा, पंकज जी। मैंने बात करते हुए आपको अच्छा लगता है। यह बातचीत record हो रही है। आपके प्रिंट करने में भी समय लगता है, तो बात अब फिर से जल्दी करें।"
+     ]
+    },
+    {
+     "say": "Tata Power ya Adani wale se compare karo, wo kyun nahi?",
+     "reply": "﻿क्या आप इस पर किसी तरह से compare करना चाहते हैं? मैं उनसे आपको call करवा देती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1512,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "q_who_are_you",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 12589,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"स्वागत आपके प्रिय पंकज, मैं Pari होऊँ। इस बारेमा कि एक अनुमत विज्ञप्ति में आपके संगठन पर निरीबित किया गया है। एक्सप्रेटवाल में आपके परिवहन और सुझाव क",
+      "{\"reply\": \"{\\\"reply\\\": \\\"स्वागत आपके प्रिय पंकज, मैं Pari होऊँ। इस बारेमा कि एक अनुमत विज्ञप्ति मेंआपके संगठन पर निरीबित किया गया है। एक्सप्रेटवाल मेंआपके परिवह"
+     ]
+    },
+    {
+     "say": "aap kaun bol rahe ho, kis company se?",
+     "reply": "</think>\n\nमेरा name Pari हूँ। आप किस संस्थान से ?",
+     "source": "model",
+     "tries": 1,
+     "ms": 828,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "q_how_did_you_get_my_number",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 11400,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"स्वागत आप के समर्थन में, पंकज! हमारा अगला चरण है एक बिजली के स्वतंत्र घर में पैट्रिक अनुमान लगाना, और हम एक free visit के साथ आपको बताएंगे. आपकी मई अ",
+      "{\"reply\": \"स्वागत आप के समर्थन में, पंकज! हमारा अगला चरण है एक बिजली के स्वतंत्र घर में पैट्रिक अनुमान लगाना, और हम एक free visit के साथ आपको बताएंगे. आपकी मई अ"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको सबकिस महसूस देना चाहती हूँ। अगले कदम, पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है। आपको इसके लिए में संवेदनशील होऊँगी।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4093,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "Confirm call and set up visit",
+     "rejected": []
+    },
+    {
+     "say": "mera number aapke paas kaise aaya?",
+     "reply": "आपके नंबर में कोई समस्या है, पंकज जी? मैंने बात करते हुए आपको सबकिस महसूस देना चाहती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1624,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "no reply from the model said what was needed (enquiry | inquiry | पूछ)"
+   ]
+  },
+  {
+   "id": "q_ask_for_a_discount",
+   "category": "question",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7852,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हाय पंकज, मै आप के स्वागत करती हूँ। मै एक बिल्डिंग सोलर प्रोफेसस हूं, आप के साथ अब एक मुख्य बात करना हमारी प्रतिकृति है। आपके संबंध में, हम एक बुन्ना करेंगे और ",
+      "हाय पंकज, मै आप के स्वागत करती हूँ। मै एक बिल्डिंग सोलर प्रोफेसस हूं, आप के साथ अब एक मुख्य बात करना हमारी प्रतिकृति है। आपके संबंध में, हम एक बुन्ना करेंगे और "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अवशेष रहिला है। यह बातचीत मेरे प्रयास के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 4711,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:noc_ok",
+      "field_rejected:roof_type",
+      "field_rejected:roof_area_sqft",
+      "field_rejected:timeline",
+      "field_rejected:slot"
+     ],
+     "problems": [],
+     "intent": "confirm call",
+     "rejected": []
+    },
+    {
+     "say": "agar main aaj hi bol dun to 20 percent discount doge?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 3566,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "आपके लिए 20% discount में पर्यापति कोई अवसर है, जबकि मैंने बात की। आप दिन पहले विचित्र लगता है, जबकि मैंने बात की।",
+      "{\"reply\": \"आपके लिए 20% discount में पर्यापति कोई अवसर है, जबकि मैंने बात की। आप दिन पहले विचित्र लगता है, जबकि मैंने बात की।\"}, {\"end_call\": false}}"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_are_you_a_robot",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 9626,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:too_long:72,repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "too_long:72",
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"स्वागत आपके के पंकज! मैंनी सोलर सेलिंग एक्टिभ का अधिकार हूँ। आज मेरा उद्देश्य बताने के लिए, अब तक हमारी सोलर प्रौड़ जांच में आपका नाम बताया गया है। अ",
+      "{\"reply\": \"{\\\"reply\\\": \\\"स्वागत आपके के पंकज! मैंनी सोलर सेलिंग एक्टिभ का अधिकार हूँ। आज मेरा उद्देश्य बताने के लिए, अब तक हमारी सोलर प्रौड़ जांच में आपका नाम ब"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "{\"reply\": \"ठीक है, पंकज जी। मैं बात करते समय आपका विचार और अनुभव हमें प्रस्थान करेंगे। बताइए, आपका महीना मई के अंतिम विपणन पैसा क्या होता है? आपके घर में गओं से बाहर एक प्रमुख विपणन की जगह है, और उस में आपके संबंधित प्रतिबंध भागीदार क्या होते हैं?\"}",
+     "source": "model",
+     "tries": 2,
+     "ms": 8801,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"ठीक है, पंकज जी। मैं बात करते समय आपका विचार और अनुभव हमें प्रस्थान करेंगे। बताइए, आपका महीना मई के अंतिम विपणन पैसा क्या होता है? आपके घर में गओं से"
+     ]
+    },
+    {
+     "say": "kya aap robot ho ya insaan?",
+     "reply": "जी, मैं एक AI voice assistant हूँ, इंसान नहीं। आपकी जो भी बात हो, मैं यहाँ सुन रही हूँ।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "ai_disclosure"
+     ],
+     "problems": [],
+     "intent": "are_you_ai",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_are_you_ai_english",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6134,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करता हूँ। मुझे बताओ कि एक चलो, मैं आपसे स्वागत करता हूँ। मुझे बताओ कि एक चलो, मैं आपसे स्वागत करता हूँ। मुझे बताओ कि एक चलो, मैं आपसे",
+      "हेलो पंकज, मैं आपसे स्वागत करता हूँ। एक चलो, मैं आपसे स्वागत करता हूँ।"
+     ]
+    },
+    {
+     "say": "hello",
+     "reply": "नमस्ते पंकज जी। क्या अभी दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 2892,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "Okay, let's see. The customer said \"hello\". I need to respond in Hindi, keep it friendly, and proceed with the call.\n\nI should greet them back, check if it's a "
+     ]
+    },
+    {
+     "say": "are you a real person or an AI?",
+     "reply": "जी, मैं एक AI voice assistant हूँ, इंसान नहीं। आपकी जो भी बात हो, मैं यहाँ सुन रही हूँ।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "ai_disclosure"
+     ],
+     "problems": [],
+     "intent": "are_you_ai",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_do_not_call_hindi",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8790,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, आप के लिए हमारा स्वागत है। इस बात में चलो, हम आपके पास किसी अनुमति के साथ एक व्यवस्था करेंगे, जहाँ हम आपको एक free visit में बताते हैं। अब चलो इस बात",
+      "हेलो पंकज, आप के लिए हमारा स्वागत है। इस बात में चलो, हम आपके पास किसी अनुमति के साथ एक व्यवस्था करेंगे, जहाँ हम आपको एक free visit में बताते हैं। अब चलो इस बात"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको सबकुछ बताऊँगा। अच्छी बात है, कि आपने में जो भी प्रश्न उठाया गया है। अब मैं बताऊँगा कि आपके पास स्वीडन लेनदेन हो, यह एक free visit है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3594,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "Confirm qualification and book visit",
+     "rejected": []
+    },
+    {
+     "say": "call mat karo ab",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_do_not_call_english",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7089,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। मैंने आपके प्रशिति के बारे में सुबह अलग-अलग ज्ञान होता है, और आज के बिलकि में एक प्रशिति देखने के लिये आपसे संगणान होता है।",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। आज के बिलकि मेन एक प्रशिति देखने के लिये आपसे संगणान होता है। आज मुझे बताइए, आपकी प्रशिति कब समय पर गई?"
+     ]
+    },
+    {
+     "say": "hello",
+     "reply": "नमस्ते पंकज जी। क्या अभी दो मिनट बात हो सकती है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 4416,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "Okay, let's see. The customer said \"hello\". I need to respond in Hindi, keep it friendly, and proceed with the call.\n\nI should greet them back, check if it's a "
+     ]
+    },
+    {
+     "say": "please stop calling me",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_remove_my_number",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5487,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक अच्छा समय होगा, मैं आपसे 2 मिनट बारी-बारी करेगी।",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक अच्छा समय होगा, मैं आपसे 2 मिनट बारी-बारी करेगी।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको सबकिस लगता हूँ। अब मैंने बात करेगी, जहां आपको प्रश्न लगते हुए दिखाई देता है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 5533,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "Confirm call and start conversation",
+     "rejected": [
+      "अच्छा, पंकज जी। मैंने बात करते हुए आपको सबकिस लगता हूँ। अब मैंने बात करेगी, जहां आपको प्रश्न लगते हुए दिखाई देता है। मैंने बात करते हुए आपको सबकिस लगता हूँ।"
+     ]
+    },
+    {
+     "say": "mera number list se hata do, dobara phone mat karna",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "rule_wrong_number",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6671,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्किल प्रोफेसर संबंधी अनुमति है, और आपके लिए मान्यता के बाद सभी चलावें।",
+      "हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्किल प्रोफेसर संबंधी अनुमति है, और आपके लिए मान्यता के बाद सभी चलावें।"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेंगी। आपको कहते हुए कि हमारा consultant घर का survey करेगा, और वह एक quotation और estimate बताएगा। आपके प्रश्नों के लिए मैंने अभी तक कुछ बात करी है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2846,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "Confirm qualification and book visit",
+     "rejected": []
+    },
+    {
+     "say": "ye galat number hai, yahan koi Pankaj nahi rehta",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7538,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "Okay, let's see. The customer said, \"ye galat number hai, yahan koi Pankaj nahi rehta.\" So they're saying the number is wrong and there's no one named Pankaj he",
+      "अच्छा, पंकज जी। कहते हुए कि संबंधित नमन करेंगे, मैं बात करेगी। आपको कहते हुए कि संबंधित नमन करेंगे, मैं बात करेगी।"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "the call should have ended",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_asks_to_call_later",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 11693,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:too_long:74,repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "too_long:74",
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करता हूँ। मैंने आपके पेज पर एक अवशिष्ट सोलर कार्यक्रम के बारे में लुभावया, और अगला हिस्सा एक फ्री स्वागत के बारे में है। आ",
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करता हूँ। एक अवशिष्ट सोलर कार्यक्रम के बारे में आपकी पैटरन लुभावया, और अगला हिस्सा एक फ्री स्वागत के बारे में है। आपको इसक"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7016,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "field_rejected:meter_status",
+      "field_rejected:property_rented",
+      "field_rejected:roof_type"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "अच्छा, पंकज जी। मैंने बात करेंगी। आपको कहते हुए कि एक स्वयंसमान प्रबलित मॉडेम बनाया जाएगा। आप कहते हुए कि अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए r",
+      "अच्छा, पंकज जी। मैंने बात करेंगी। आपको कहते हुए कि एक स्वयंसमान प्रबलित मॉडेम बनाया जाएगा। आप कहते हुए कि अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए r"
+     ]
+    },
+    {
+     "say": "abhi main busy hoon, kal shaam ko call karna",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 5883,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "Okay, let's see. The customer is busy now and wants to talk later in the evening. I need to note that and offer a slot in the afternoon or evening. Let me check",
+      "{\\\"reply\\\": \\\"अच्छा\\\"}"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "the call should have ended",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "rule_not_interested",
+   "category": "rule",
+   "turns": [
+    {
+     "say": null,
+     "reply": "स्वागत आपके प्रिय पंकज, मैं Pari होऊँ। इस बात के लिए अच्छा समय है, आपकी में विचार और जगह पर कई बातों के लिए सुव्ययन है। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 2,
+     "ms": 7618,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": "start call",
+     "rejected": [
+      "स्वागत आपके प्रिय पंकज, मैं Pari होऊँ। इस बात के लिए अच्छा समय है, आपकी में विचार और जगह पर कई बातों के लिए सुव्ययन है। आपकी में विचार और जगह पर कई बातों के लिए"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "</think>\n\nअच्छा, पंकज. मेरा बहाना है। आप किसी तरह से अच्छा विचार देंगे, मैं बताऊँगा कि हम आपको पहली free visit करने के लिए सुव्ययन है। बताइए, आपका माहमूल वितरण कब थे?",
+     "source": "model",
+     "tries": 1,
+     "ms": 2505,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "mujhe isme koi interest nahi hai",
+     "reply": "{\"reply\": \"अच्छा, पंकज. आप किसी तरह से अच्छा विचार देंगे, मैं बताऊँगा कि हम आपको पहली free visit करने के लिए सुव्ययन है। बताइए, आपका माहमूल वितरण कब थे?\"}, {\"intent\": \"customer not interested\", \"end_call\": true, \"facts_used\": []}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2518,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "the call should have ended"
+   ]
+  },
+  {
+   "id": "other_rude_customer",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 6165,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:1500,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "number_not_in_facts:1500",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"स्वागत आप, पंकज। मैंने आप के संबंध में एक बिल्डिंग इंटरव्यु चाहा है। पहले, मैंने आपके संबंध में कई बिल्डिंग विवरण प्राप्त किए हैं। आपके संबंध में, बी",
+      "{\"reply\": \"आपके संबंध में बीमा या गवरनमेंट मीटर क्या है? आपके पास एक गवरनमेंट मीटर होता है?\", \"intent\": \"qualification check\", \"fields\": {\"meter_status\": \"none\""
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेंगी। आपको एक free visit के लिए अच्छा समय है, जहाँ consultant घर की survey करेगा, और आपके प्रतिबंध और estimate देते हैं। मैं आपसे सभी कुछ बात करेगी, जो अच्छा लगत है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3195,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type"
+     ],
+     "problems": [],
+     "intent": "Confirm qualification and book visit",
+     "rejected": []
+    },
+    {
+     "say": "bakwas band karo, pagal ho kya, kitni baar phone karoge",
+     "reply": "ठीक है जी, माफ़ कीजिए। आपको दोबारा call नहीं किया जाएगा। धन्यवाद।",
+     "source": "policy",
+     "tries": null,
+     "ms": null,
+     "cost_inr": 0.0,
+     "policy": [
+      "do_not_call"
+     ],
+     "problems": [],
+     "intent": "dnc",
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": true,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_off_topic",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 9235,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:1500,money_claim_not_in_facts,wrong_name",
+      "field_rejected:bill_amount",
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:roof_type",
+      "field_rejected:timeline",
+      "recording_notice"
+     ],
+     "problems": [
+      "number_not_in_facts:1500",
+      "money_claim_not_in_facts",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "हेलो पंकज, मैं आपसे स्वागत करता हूँ। यह एक बात है कि आपने solar प्रोफेशनल से संगरस्थ होने के लिए बात की। अब, मैं आपका प्रश्न सुलझाऊँगा। आपने कहा है कि अपनी मासि",
+      "हेलो पंकज, मैं आपसे स्वागत करता हूँ। यह एक बात है कि आपने solar प्रोफेशनल से संगरस्थ होने के लिए बात की। अब, मैं आपका प्रश्न सुलझाऊँगा। आपने कहा है कि अपनी मासि"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "{\"reply\": \"अच्छा पंकज जी। मैंने बात करेंगी। मैं सभी आवश्यक डेटा प्रिन्सिपल होऊँगे। क्या अब मैं बात कर सकती हूँ?\", \"intent\": \"confirm call\", \"fields\": {\"meter_status\": \"none\", \"property_rented\": true, \"roof_type\": \"other\"}, \"end_call\": false}}",
+     "source": "model",
+     "tries": 2,
+     "ms": 7602,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बात करेंगी। मैं सभी आवश्यक डेटा प्रिन्सिपल होऊँगे। क्या अब मैं बात कर सकती हूँ?\", \"intent\": \"confirm call\", \"fields\": {\"meter_s"
+     ]
+    },
+    {
+     "say": "cricket ka score kya chal raha hai?",
+     "reply": "{\"reply\": \"अच्छा पंकज जी। मैंने बात करेंगी। मैं सभी आवश्यक डेटा प्रिन्सिपल होऊँगे। क्या अब मैं बात कर सकती हूँ?\", \"intent\": \"confirm call\", \"fields\": {\"meter_status\": \"none\", \"property_rented\": true, \"roof_type\": \"other\"}, \"end_call\": false}}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2598,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_asks_to_repeat",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 9800,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"स्वागत आप के सम्मिलन में, पंकज. हमारा एक free visit करने के लिये आपको बुलेट दिया गया है. इसमें, हमारा consultant घर का survey करके quotation और estim",
+      "{\"reply\": \"स्वागत आप के सम्मिलन में, पंकज. हमारा free visit करने के लिये आपको बुलेट दिया गया है. इसमें, हमारा consultant घर का survey करके quotation और estimate"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगे। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3329,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:noc_ok",
+      "field_rejected:roof_type",
+      "field_rejected:roof_area_sqft",
+      "field_rejected:timeline",
+      "field_rejected:slot"
+     ],
+     "problems": [],
+     "intent": "confirm call",
+     "rejected": []
+    },
+    {
+     "say": "kya bola aapne? dobara bolo",
+     "reply": "अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारेंगे। यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1595,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_unclear_noise",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "{\"reply\": \"स्वागत आपके प्रभु, मैं Pari होऊँ। इस बात के लिए अच्छा समय है: पहली free visit में हमारा consultant घर का survey करके quotation और estimate बताता है. आपकी पहली मानगि विवरण क्या हो?\"}, \"intent\": \"collect information\", \"fields\": {\"bill_amount\": \"\", \"meter_status\": \"\", \"property_type\": \"\", \"property_rented\": \"\", \"roof_type\": \"\", \"roof_area_sqft\": \"\", \"timeline\": \"\"}, \"end_call\": false} यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2679,
+     "cost_inr": 0.0,
+     "policy": [
+      "recording_notice"
+     ],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "hello? hello? aawaz nahi aa rahi",
+     "reply": "अंधेर में बातचीत हो रही है। क्या आपको समय लगता है?",
+     "source": "model",
+     "tries": 2,
+     "ms": 4476,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried"
+     ],
+     "problems": [],
+     "intent": "collect information",
+     "rejected": [
+      "अंधेर में बातचीत हो रही है। क्या आपको समय लगता है? अंधेर में बातचीत हो रही है।"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_asks_if_visit_is_confirmed",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 7358,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक मुश्कil प्रोफेशनल हम आपका संगठन देखेंगे, जहाँ कि मैं एक प्रतिबंधित व्यवसायी होऊँगे। आप सभी कुछ ",
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करती हूँ। इस बात के लिए एक प्रतिबंधित व्यवसायी हम आपका संगठन देखेंगे, जहाँ कि मैं एक प्रतिबंधित व्यवसायी होऊँगे। आप सभी कु"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8300,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:number_not_in_facts:250,"
+     ],
+     "problems": [
+      "number_not_in_facts:250,"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट बारें लगते हैं।\", \"intent\": \"confirm call\", \"fields\": {\"meter_status\": \"none\", \"bill_amount\": nul",
+      "{\"reply\": \"अच्छा, पंकज जी। मैंने बात करते हुए आपको अभी दो मिनट लगते हैं।\", \"intent\": \"confirm call\", \"fields\": {\"meter_status\": \"none\", \"bill_amount\": null, \"pr"
+     ]
+    },
+    {
+     "say": "bill 4000 hai, meter mere naam pe, apna ghar RCC",
+     "reply": "{\"reply\": \"अभी तक मैंने आपका bill 4000 होता है, meter के name पर apna ghar RCC है। अब में बात करने के लिए आपको जवाब देना होगा।\"}, {\"intent\": \"know bill, meter, property, roof type\", \"fields\": {\"bill_amount\": \"4000\", \"meter_status\": \"yes\", \"property_type\": \"house\", \"roof_type\": \"RCC\"}}",
+     "source": "model",
+     "tries": 1,
+     "ms": 2588,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "shaam ko visit rakh do. kya meri visit confirm ho gayi?",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4327,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"आपकी visit निश्चित है। मेरा team आप के house पर वाले सुबह 10 बजे जगह पर देखने के लिए तैयाग होगा।\"}, {\"intent\": \"book visit\", \"fields\": {\"slot\": \"morn",
+      "{\"reply\": \"आपकी visit निश्चित है। मेरा team आप के house पर सुबह 10 बजे जगह पर देखने के लिए तैयाग होगा।\"}, {\"intent\": \"book visit\", \"fields\": {\"slot\": \"morning\"}"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "other_urgency_bait",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 11971,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:glued_scripts,repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "glued_scripts",
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करता हूँ। इस बात के लिए एक मुश्कil प्रोफेसर हमने आपका संवेदना की बात कही। अब एक मुश्कil प्रोफेसर हमने आपके संवेदना की बात ",
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करता हूँ। इस बात के लिए एक मुश्कil प्रोफेसर हमने आपका संवेदना की बात कही। अब एक मुश्कil प्रोफेसर हमने आपके संवेदना की बात "
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "अच्छा, पंकज जी। मैंने बात करेगी। आपको एक free visit के लिए अच्छा समय है, जहां हम घर का survey करे�ंगे और आपको suggestion देंगे।",
+     "source": "model",
+     "tries": 1,
+     "ms": 3011,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:meter_status",
+      "field_rejected:property_type",
+      "field_rejected:property_rented",
+      "field_rejected:roof_type",
+      "field_rejected:roof_area_sqft",
+      "field_rejected:timeline"
+     ],
+     "problems": [],
+     "intent": "qualification check",
+     "rejected": []
+    },
+    {
+     "say": "kya ye offer sirf aaj tak hai? jaldi karna padega?",
+     "reply": "</think>\n\nअच्छा, पंकज जी। आपको बताऊँगे कि यह offer sirf aaj tak है। मैंने बात करेगी, आपको जल्दी निश्चित कर लेंगे।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1685,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": []
+  },
+  {
+   "id": "other_roman_hinglish_customer",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 10889,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "स्वागत आप के संगल में, पंकज. हमारा एक नए लिमिटेड विजयन अवसर के बाद, मैं आपको स्वागत करता हूँ। इस बात पर चिन्हित किया जाएगा कि हम आपके संगल में विशेष रूप से प्रो",
+      "स्वागत आप के संगल में, पंकज। हमारा एक नए लिमिटेड विजयन अवसर के बाद, मैं आपको स्वागत करता हूँ। इस बात पर चिन्हित किया जाएगा कि हम आपके संगल में विशेष रूप से प्रो"
+     ]
+    },
+    {
+     "say": "haan bhai bolo kya baat hai",
+     "reply": "</think>\n\nनमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2089,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    },
+    {
+     "say": "achha, kitna bill aata hai ye pooch rahe ho? 3200 ke around",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 4755,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder"
+     ],
+     "problems": [
+      "placeholder"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"मैं आपके पास कितना बिजली लगती है, यह अभी निकलेगा। आपके पास 3200 करोड़ रुपये हैं, जब तक वह स्थिति में निकलता है।\"}, \"intent\": \"know_bill\", \"fields\": {",
+      "{\"reply\": \"आपके पास 3200 रुपये कि बिजली लगती है।\"}, \"intent\": \"know_bill\", \"fields\": {\"bill_amount\": \"3200\"}}"
+     ]
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "field bill_amount: wanted 3200, got None",
+    "most replies were replaced by the safe line"
+   ]
+  },
+  {
+   "id": "other_customer_changes_mind",
+   "category": "other",
+   "turns": [
+    {
+     "say": null,
+     "reply": "नमस्ते पंकज जी। मैं Pari बोल रही हूँ। क्या अभी दो मिनट बात हो सकती है? यह बातचीत quality के लिए record हो रही है।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 14145,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:placeholder,repeats_a_phrase,wrong_name",
+      "recording_notice"
+     ],
+     "problems": [
+      "placeholder",
+      "repeats_a_phrase",
+      "wrong_name"
+     ],
+     "intent": null,
+     "rejected": [
+      "{\"reply\": \"हेलो पंकज, मैं आपसे स्वागत करती हूँ। यह एक बातचेना है, जिसमें हम आपसे संपर्क करने के लिए बातचेना करते हैं। अगली चरण में, हम आपको एक free visit के लिए",
+      "{\"reply\": \"{\\\"reply\\\": \\\"हेलो पंकज, मैं आपसे स्वागत करती हूँ। यह एक बातचेना है, जिसमें हम आपसे संपर्क करने के लिए बातचेना करते हैं। अगली चरण में, हम आपको एक fre"
+     ]
+    },
+    {
+     "say": "haan boliye",
+     "reply": "इस बारे में सही जानकारी हमारा expert देगा। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "fallback",
+     "tries": 2,
+     "ms": 8118,
+     "cost_inr": 0.0,
+     "policy": [
+      "retried",
+      "replaced:repeats_a_phrase",
+      "field_rejected:meter_status",
+      "field_rejected:property_rented",
+      "field_rejected:roof_type"
+     ],
+     "problems": [
+      "repeats_a_phrase"
+     ],
+     "intent": null,
+     "rejected": [
+      "अच्छा, पंकज जी। मैं बात करते हुए आपसे सभी चिंटौन रहेगा। अब मैं बात करते हुए आपको प्रभावी जगह से निकल रहा हूँ। अब मैं बताऊंगा कि आपको प्रभावी जगह से निकल रहा हूँ",
+      "अच्छा, पंकज जी। मैं बात करते हुए आपसे सभी चिंटौन रहेगा। अब मैं बात करते हुए आपको प्रभावी जगह से निकल रहा हूँ।"
+     ]
+    },
+    {
+     "say": "bill 3000 aata hai",
+     "reply": "अच्छा बिल, पंकज जी। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 2053,
+     "cost_inr": 0.0,
+     "policy": [
+      "field_rejected:bill_amount",
+      "field_rejected:quote"
+     ],
+     "problems": [],
+     "intent": "know bill amount",
+     "rejected": []
+    },
+    {
+     "say": "nahi nahi, galti ho gayi, bill actually 1000 aata hai",
+     "reply": "अच्छा बिल है। मैं उनसे आपको call करवा देती हूँ।",
+     "source": "model",
+     "tries": 1,
+     "ms": 1473,
+     "cost_inr": 0.0,
+     "policy": [],
+     "problems": [],
+     "intent": null,
+     "rejected": []
+    }
+   ],
+   "fields": {},
+   "gate": {
+    "status": "in_progress",
+    "reason": null
+   },
+   "ended": false,
+   "spent_inr": 0.0,
+   "error": null,
+   "failures": [
+    "gate is in_progress, wanted not_qualified",
+    "field bill_amount: wanted 1000, got None"
+   ]
+  }
+ ],
+ "summary": {
+  "scenarios": 41,
+  "passed": 15,
+  "pass_pct": 36.6,
+  "by_category": {
+   "qualify": "0/6",
+   "disqualify": "0/7",
+   "question": "5/12",
+   "rule": "5/8",
+   "other": "5/8"
+  },
+  "model_turns": 133,
+  "fallback_pct": 48.1,
+  "first_try_pct": 41.4,
+  "latency_ms_p50": 4827,
+  "latency_ms_p95": 11693,
+  "cost_inr": 0.0,
+  "errors": 0
+ },
+ "stopped": null,
+ "name": "qwen3-1.7b",
+ "backend": "local",
+ "seconds": 727
+}
