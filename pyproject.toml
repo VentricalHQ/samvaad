@@ -7,7 +7,7 @@ name = "voice-agent"
 version = "2.5.0"
 requires-python = ">=3.11"
 dependencies = [
-  "sarvamai>=0.1.37",
+  "sarvamai>=0.1.50",
   "numpy",
   "scipy",
   "fastapi",
