@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { benchLabel, classChanges, dateText, deltaText, deltaTone, languageGroups, pctText, sourceItems, sourcesOf, text } from "./model";
+import { benchLabel, classChanges, dateText, deltaText, deltaTone, languageGroups, matchesSearch, monthGroups, pctText, pipelineStages, sourceItems, sourcesOf, text } from "./model";
 
 describe("number text", () => {
   it("shows fractions as percent and missing values as a dash", () => {
@@ -91,5 +91,21 @@ describe("normaliseAgreement", () => {
     const r = normaliseAgreement({ versions: [{ version: "2.1.0", calls: 3, intent: { n: 10, agree: 8 }, chooser: { n: 4, agree: 1, pct: 25, guessing: 2 } }, { version: "" }] });
     expect(r).toEqual([{ version: "2.1.0", calls: 3, intent: { n: 10, agree: 8, pct: 80, guessing: undefined }, chooser: { n: 4, agree: 1, pct: 25, guessing: 2 } }]);
     expect(normaliseAgreement(null)).toEqual([]);
+  });
+});
+
+describe("the release list and the pipeline", () => {
+  it("groups releases by month, keeping the order given", () => {
+    const g = monthGroups([{ d: "2026-12-01" }, { d: "2026-11-18" }, { d: "2026-11-09" }, { d: null }], (x) => x.d);
+    expect(g.map((x) => [x.label, x.items.length])).toEqual([["December 2026", 1], ["November 2026", 2], ["Undated", 1]]);
+  });
+  it("lays a release's components on the pipeline, with a gap where it has none", () => {
+    const s = pipelineStages([{ family: "intent", version: "2.3.0" }, { family: "reply-writer", version: "0.4.0" }]);
+    expect(s.map((x) => x.name)).toEqual(["Suno", "Samjho", "Chuno", "Likho", "Bolo"]);
+    expect(s.map((x) => x.component?.version ?? null)).toEqual([null, "2.3.0", null, "0.4.0", null]);
+  });
+  it("searches version, status and note", () => {
+    const m = { version: "2.4.0", status: "stable", note: "Hindi and Hinglish" };
+    expect([matchesSearch(m, ""), matchesSearch(m, "2.4"), matchesSearch(m, "STABLE"), matchesSearch(m, "hinglish"), matchesSearch(m, "3.0")]).toEqual([true, true, true, true, false]);
   });
 });

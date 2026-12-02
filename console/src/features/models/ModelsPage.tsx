@@ -19,9 +19,12 @@ import { newestFirst } from "@/lib/semver";
 import { useMedia } from "@/lib/useMedia";
 import { VersionDetail } from "./VersionDetail";
 import { VersionList } from "./VersionList";
-import { isStable } from "./model";
+import { ReleaseHero } from "./ReleaseHero";
+import { isStable, matchesSearch } from "./model";
 
-type Tab = "overview" | "components" | "perclass" | "compare";
+type Tab = "overview" | "components" | "perclass" | "compare" | "changelog";
+type Mode = "releases" | "components" | "experiments";
+const MODES: [Mode, string][] = [["releases", "Releases"], ["components", "Components"], ["experiments", "Experiments"]];
 
 // Samvaad releases as one product (an intent model + a chooser), newest first on the left; the selected version on the right.
 // "Components" switches to the per-family view, with experiments.
@@ -33,6 +36,8 @@ export function ModelsPage() {
   const stableOnly = params.get("stable") === "1";
   const family = params.get("family") ?? undefined; // none: the server's default (intent)
   const tab = (params.get("tab") as Tab | null) ?? "overview";
+  const focus = params.get("c"); // a component of the open release, picked on the pipeline
+  const [query, setQuery] = useState("");
   const desktop = useMedia("(min-width: 1024px)");
   const [families, setFamilies] = useState<Family[]>([]);
   const [list, setList] = useState<ModelList | null>(null);
@@ -53,7 +58,9 @@ export function ModelsPage() {
   const canSwitch = list?.view === "bundles" || list?.view === "components";
   const components = !bundles;
   const sorted = useMemo(() => newestFirst(list?.models ?? [], (m) => m.version, (m) => m.created_at), [list]);
-  const items = useMemo(() => (stableOnly ? sorted.filter((m) => isStable(m.status)) : sorted), [sorted, stableOnly]);
+  const items = useMemo(() => sorted.filter((m) => (!stableOnly || isStable(m.status)) && matchesSearch(m, query)), [sorted, stableOnly, query]);
+  const mode: Mode = bundles ? "releases" : all ? "experiments" : "components";
+  const pick = (m: Mode) => go({ view: m === "releases" ? null : "components", experiments: m === "experiments" ? "1" : null, v: null, tab: null, family: null, c: null });
 
   // The selection lives in the URL (?v=). On desktop the first one is open by default; on a phone the list comes first.
   const picked = params.get("v");
@@ -67,22 +74,26 @@ export function ModelsPage() {
       title="Models"
       description={bundles ? "Samvaad releases: what changed, how each scored, and what was tested." : `${familyName(list?.family ?? family)} versions and experiments.`}
       actions={<>
-        <Switch on={stableOnly} onChange={(v) => go({ stable: v ? "1" : null })} label="Stable only" />
-        {canSwitch && <Switch on={components} onChange={(v) => go({ view: v ? "components" : null, v: null, tab: null, experiments: null, family: null })} label="Components" />}
-        {components && <Switch on={all} onChange={(v) => go({ experiments: v ? "1" : null })} label="Show experiments" hint={!all && list?.experiments_hidden ? `${list.experiments_hidden} hidden` : undefined} />}
+        {canSwitch ? (
+          <div role="tablist" aria-label="What to show" className="inline-flex rounded-input border border-border bg-surface-2 p-0.5">
+            {MODES.map(([k, label]) => <button key={k} role="tab" type="button" aria-selected={mode === k} onClick={() => pick(k)} className={cn("rounded-[6px] px-3.5 py-1.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", mode === k ? "bg-surface font-semibold shadow-e-sm" : "text-muted hover:text-text")}>{label}</button>)}
+          </div>
+        ) : <Switch on={all} onChange={(v) => go({ experiments: v ? "1" : null })} label="Show experiments" hint={!all && list?.experiments_hidden ? `${list.experiments_hidden} hidden` : undefined} />}
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search a version…" aria-label="Search versions" className="w-52 rounded-input border border-border bg-surface px-3 py-1.5 text-sm placeholder:text-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
       </>}
     >
       {api.isMock && <p role="status" className="mb-3 rounded-input border border-warning-fg/30 bg-warning-bg px-3 py-1.5 text-xs text-warning-fg">Mock data: a built-in fake registry, not the server. Open <code>/models?mock=0</code> for the real one.</p>}
-      {list?.current && (() => {
+      {!bundles && list?.current && (() => {
         const cur = sorted.find((m) => m.is_current);
         const goldLeft = gold && !gold.active ? Math.max(0, gold.target - gold.confirmed) : null;
         return (
           <StateBanner icon={Cpu} tone={cur?.status === "stable" ? "success" : "info"}
-            title={<>{bundles ? "Samvaad" : familyName(list.family ?? family)} <span className="tabular">{list.current}</span> is current{cur?.status ? ` (${cur.status})` : ""}</>}
+            title={<>{familyName(list.family ?? family)} <span className="tabular">{list.current}</span> is current{cur?.status ? ` (${cur.status})` : ""}</>}
             detail={goldLeft != null ? `Scores are on real calls only. ${goldLeft} more gold lines to label before the gold check can run.` : gold?.active ? "The gold check is active: its scores are in each version below." : "Pick a version to see what changed and how it scored."}
             action={goldLeft != null ? <Link to="/gold" className={buttonVariants({ variant: "sun", size: "md" })}>Label the gold set</Link> : undefined} />
         );
       })()}
+      {bundles && open && <ReleaseHero model={open} focus={focus} onPick={(f) => go({ tab: "components", c: f })} goldLeft={gold && !gold.active ? Math.max(0, gold.target - gold.confirmed) : null} />}
     </PageHeader>
   );
 
@@ -96,12 +107,13 @@ export function ModelsPage() {
           })}
         </div>
       )}
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">{bundles ? "Releases · newest first" : "Versions · newest first"}</h4>
+        <Switch on={stableOnly} onChange={(v) => go({ stable: v ? "1" : null })} label="Stable only" />
+      </div>
       {!list ? <p className="text-sm text-muted">Loading the models…</p> : (
-        <VersionList items={items} selected={open?.version ?? null} onSelect={(v) => go({ v, tab: null })} name={(m) => (bundles ? (m.family_name ?? "Samvaad") : familyName(m.family, m.display_name))}
+        <VersionList items={items} selected={open?.version ?? null} onSelect={(v) => go({ v, tab: null, c: null })} searching={!!query.trim()}
           empty={stableOnly && sorted.length > 0 ? "No stable versions yet. Turn off “Stable only” to see the others." : bundles ? "No Samvaad releases are recorded on this server yet." : `No ${familyName(list.family ?? family)} releases are recorded on this server yet.`} />
-      )}
-      {bundles && canSwitch && list && items.length > 0 && (
-        <button type="button" onClick={() => go({ view: "components", v: null, tab: null })} className="px-1 text-xs text-muted hover:text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Older component versions →</button>
       )}
     </div>
   );
@@ -111,8 +123,8 @@ export function ModelsPage() {
       header={header}
       list={left}
       selected={!!open}
-      listWidth={260}
-      detail={open && <ErrorBoundary key={`${open.family}@${open.version}`} compact label={`Version ${open.version}`}><VersionDetail api={api} model={open} bundles={bundles} families={families} tab={tab} onTab={(t) => go({ tab: t === "overview" ? null : t })} onBack={() => go({ v: null, tab: null })} /></ErrorBoundary>}
+      listWidth={300}
+      detail={open && <ErrorBoundary key={`${open.family}@${open.version}`} compact label={`Version ${open.version}`}><VersionDetail api={api} model={open} bundles={bundles} families={families} tab={tab} focus={focus} onTab={(t, c) => go({ tab: t === "overview" ? null : t, c: c ?? null })} onBack={() => go({ v: null, tab: null, c: null })} /></ErrorBoundary>}
       empty={<div className="flex h-full min-h-[320px] flex-col items-center justify-center rounded-card border border-dashed border-border bg-surface px-6 py-16 text-center"><Boxes className="mb-3 h-7 w-7 text-subtle" aria-hidden /><p className="text-sm font-medium">Select a version</p><p className="mt-1 max-w-sm text-sm text-muted">Pick one on the left to see how it scored, what changed and what was tested.</p></div>}
     />
   );

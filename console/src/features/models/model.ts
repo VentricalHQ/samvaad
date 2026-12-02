@@ -98,3 +98,36 @@ export function languageSummary(l: { supported?: unknown; partial?: unknown; nam
   if (!ok.length && !part.length) return null;
   return { main: ok.join(" · ") || DASH, sub: part.join(" · ") };
 }
+
+// The pipeline in call order: what each part does and what it is called. Bolo is planned, so a release may not have it.
+export const STAGES = [
+  { family: "suno", stage: "Listen", name: "Suno" },
+  { family: "intent", stage: "Understand", name: "Samjho" },
+  { family: "reply-chooser", stage: "Choose", name: "Chuno" },
+  { family: "reply-writer", stage: "Write", name: "Likho" },
+  { family: "bolo", stage: "Speak", name: "Bolo" },
+] as const;
+
+// Each stage with the release's component for it (null when the release has none).
+export function pipelineStages<C extends { family: string }>(components: C[] | null | undefined) {
+  return STAGES.map((s) => ({ ...s, component: (components ?? []).find((c) => c.family === s.family) ?? null }));
+}
+
+// Items in the order given, split into runs of the same month: "December 2026". An item with no date goes in "Undated".
+export function monthGroups<T>(items: T[], dateOf: (t: T) => string | null | undefined): { label: string; items: T[] }[] {
+  const out: { label: string; items: T[] }[] = [];
+  for (const it of items) {
+    const d = dateOf(it) ? new Date(dateOf(it) as string) : null;
+    const label = d && !Number.isNaN(d.getTime()) ? d.toLocaleDateString("en-GB", { month: "long", year: "numeric" }) : "Undated";
+    const last = out[out.length - 1];
+    if (last?.label === label) last.items.push(it);
+    else out.push({ label, items: [it] });
+  }
+  return out;
+}
+
+// The search box: a version number, a status, or a word from the note.
+export const matchesSearch = (m: { version: string; status?: string | null; note?: string | null; bump_reason?: string | null }, q: string): boolean => {
+  const s = q.trim().toLowerCase();
+  return !s || [m.version, m.status, m.note, m.bump_reason].some((x) => (x ?? "").toLowerCase().includes(s));
+};
