@@ -1,15 +1,28 @@
 import { useMemo, useState, type ReactNode } from "react";
 import {
+  createSortedRowModel,
   flexRender,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
+  rowSortingFeature,
+  sortFn_alphanumeric,
+  sortFn_basic,
+  sortFn_text,
+  tableFeatures,
+  useTable,
   type ColumnDef,
+  type RowData,
   type SortingState,
 } from "@tanstack/react-table";
 import { ChevronDown, ChevronUp, ChevronsUpDown } from "lucide-react";
 import { cn } from "../../lib/cn";
 import { SkeletonRows } from "./states";
+
+// react-table v9 only includes the features a table registers. DataTable sorts and nothing else (no filtering, paging or selection), so that is all it registers. The three sort
+// functions are the ones the "auto" choice picks between for the strings and numbers a `sortValue` returns.
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text, basic: sortFn_basic },
+});
 
 // Column keeps the project's render-prop shape so existing call-sites work unchanged. Provide
 // `sortValue` to make a column sortable (UI-TRD §4.3 tables: sortable headers).
@@ -26,7 +39,7 @@ export type Column<T> = {
 // `footer` renders a single <tfoot> row whose cells align 1:1 with `columns` — used for the
 // report builder's totals. It lives inside the table rather than beside it so a total sits
 // under the column it totals; sorting never reorders columns, so index alignment holds.
-export function DataTable<T>({
+export function DataTable<T extends RowData>({
   columns,
   rows,
   onRowClick,
@@ -43,7 +56,7 @@ export function DataTable<T>({
 }) {
   const [sorting, setSorting] = useState<SortingState>([]);
 
-  const colDefs = useMemo<ColumnDef<T>[]>(
+  const colDefs = useMemo<ColumnDef<typeof features, T>[]>(
     () =>
       columns.map((c, i) => ({
         id: String(i),
@@ -56,14 +69,13 @@ export function DataTable<T>({
     [columns],
   );
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data: rows,
     columns: colDefs,
     state: { sorting },
     onSortingChange: setSorting,
     getRowId: (row) => rowKey(row),
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   if (loading) return <SkeletonRows rows={6} cols={columns.length || 4} />;
@@ -116,7 +128,7 @@ export function DataTable<T>({
                   onRowClick && "cursor-pointer transition-colors hover:bg-surface-2",
                 )}
               >
-                {row.getVisibleCells().map((cell) => (
+                {row.getAllCells().map((cell) => (
                   <td
                     key={cell.id}
                     className={cn("px-5 py-2 align-middle text-text", (cell.column.columnDef.meta as { className?: string })?.className)}
