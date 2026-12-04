@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # --- operator console (React) ---
-FROM node:20-alpine AS console
+FROM node:24-alpine AS console
 WORKDIR /build/console
 COPY console/package.json console/package-lock.json ./
 RUN npm ci
