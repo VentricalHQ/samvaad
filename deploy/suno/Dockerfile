@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Samvaad Suno (the listener) as an in-cluster service: IndicConformer (onnx-asr, ONNX Runtime) on the CPU, the model baked into the image (no volume, no hostPath, so the same
 # manifest runs on kind and on EKS). Whisper (--engine whisper, suno 0.1.0) needs mlx / Apple silicon and is host-only: not in this image.
-FROM python:3.12-slim
+FROM python:3.15-slim
 
 WORKDIR /app
 RUN pip install --no-cache-dir "onnx-asr[hub]==0.12.0" onnxruntime numpy scipy websockets
