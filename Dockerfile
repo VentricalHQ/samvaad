@@ -9,7 +9,7 @@ COPY console/ ./
 RUN npm run build
 
 # --- app ---
-FROM python:3.11-slim
+FROM python:3.15-slim
 
 # The code finds content/ relative to the source tree by default (CONTENT_DIR / ASSETS_DIR override it),
 # so the package is installed editable from /app/src and WORKDIR is /app.
